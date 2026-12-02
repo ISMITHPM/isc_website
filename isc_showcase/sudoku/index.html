@@ -1,24 +1,196 @@
 <!doctype html>
-<html lang="en-AU">
+<html xmlns="https://www.w3.org/1999/xhtml" lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Sudoku application by Ian Smith Consulting"
+    <link
+      rel="icon"
+      href="../../isc_images/isc_favicon.png"
+      sizes="16x16"
+      type="image/png"
     />
-    <title>Sudoku | Ian Smith Consulting</title>
-    <link rel="stylesheet" href="../../isc_css/styles.css" />
+    <link
+      rel="stylesheet"
+      media="screen"
+      type="text/css"
+      href="./assets/css/site.css"
+    />
+    <link rel="stylesheet" href="./assets/css/isc-theme.css" />
+    <title id="sitetitle">Something</title>
   </head>
+
   <body>
-    <main>
-      <section>
-        <h1>Sudoku</h1>
-        <p>The application files and assets will be added here.</p>
-        <a class="project-card-link" href="../../commuting-computing.html">
-          Back to Commuting Computing
+    <!--  header                                     -->
+    <header id="top_bar">
+      <div id="navlogo">
+        <img src="../../isc_images/isclogo.svg" alt="Ian Smith Consulting" />
+      </div>
+      <div id="navtitle">Something</div>
+      <div id="navhamburger" onclick="menutoggle()">
+        <div class="bar1"></div>
+        <div class="bar2"></div>
+        <div class="bar3"></div>
+      </div>
+    </header>
+
+    <!-- loader                                                          -->
+    <div id="overlay"><img id="loader" src="./assets/img/loader.gif" /></div>
+
+    <!--  MENU                                                           -->
+    <div id="navoverlay" onclick="menutoggle()" style="display: none">
+      <div id="navmenu" style="display: none">
+        <h3>Menu</h3>
+        <hr />
+
+        <!-- site specifics ------------------------------------------------------------------->
+        <label class="radiobox" onclick="changelevel()"
+          >Easy<input type="radio" name="radio1" id="rdoeasy" />
+          <span class="radiomark"></span
+        ></label>
+        <label class="radiobox" onclick="changelevel()"
+          >Normal<input type="radio" name="radio1" id="rdonormal" />
+          <span class="radiomark"></span
+        ></label>
+        <label class="radiobox" onclick="changelevel()"
+          >Hard<input type="radio" name="radio1" id="rdohard" />
+          <span class="radiomark"></span
+        ></label>
+        <!-- options -->
+        <hr />
+
+        <label class="checkbox" onclick="changehelpers()"
+          >Show Same<input type="checkbox" id="chksame" />
+          <span class="checkmark"></span>
+        </label>
+
+        <label class="checkbox" onclick="changehelpers()"
+          >Count Used<input type="checkbox" id="chkcount" />
+          <span class="checkmark"></span>
+        </label>
+
+        <hr />
+
+        <p id="menuheadertext1">Some text goes here.</p>
+        <div id="controls"></div>
+
+        <hr />
+
+        <div id="about"></div>
+
+        <p id="menuheadertext2">Some text goes here.</p>
+        <a class="btn btn_sml" id="linkmenu1" href="xxxxx">xxxx</a>
+        <a class="btn btn_sml" id="linkmenu2" href="xxxx">xxxx</a>
+        <a class="btn btn_sml" id="linkmenu3" href="xxxx">xxx</a>
+      </div>
+    </div>
+
+    <!-- back to top                                               -->
+    <div
+      id="btn_btt"
+      class="backtotop"
+      onclick="topFunction()"
+      style="display: none"
+    >
+      <div class="btt_inner">
+        <div class="arrowup"></div>
+        <p class="centerme">Back To Top</p>
+      </div>
+    </div>
+
+    <!-- Landing page html code-->
+    <section class="first-section">
+      <div class="selector-container" id="selector"></div>
+    </section>
+    <div class="sudoku-container container"></div>
+
+    <div class="undobutton" id="undobutton" onclick="undomove()">Undo</div>
+
+    <div class="levellabel" id="levellabel">Level: normal</div>
+    <section class="aboutpopup" style="display: none" id="aboutpopup">
+      <!-- include in each page as a popup -->
+
+      <div class="closex" onclick="showabout()">X</div>
+
+      <h1>About: SUDOKU</h1>
+      <p></p>
+      <ul>
+        <strong>Version V0.5 Prototype: SUDOKU</strong>
+        <li>Adding an Undo button.</li>
+        <li>Responsive fixes - Desktop.</li>
+      </ul>
+
+      <hr />
+
+      <ul>
+        <strong>Backlog</strong>
+        <li>Adding: 'Trial Values.</li>
+        <li>Fixing: validate on input and celebrate at end</li>
+      </ul>
+
+      <hr />
+
+      <ul>
+        <strong>Version V0.4 Prototype: SUDOKU</strong>
+        <li>Helpers now optional: Helpers made the game too easy.</li>
+        <li>All option choices stored locally.</li>
+      </ul>
+
+      <ul>
+        <strong>Version V0.3 Prototype: SUDOKU</strong>
+        <li>Ease of use - added helper to count as each value used.</li>
+        <li>Ease of use - added helper to highlight selected values.</li>
+      </ul>
+
+      <ul>
+        <strong>Version V0.2 Prototype: SUDOKU</strong>
+        <li>Ease of use - added selector buttons.</li>
+        <li>Touch screen rather than value entry</li>
+      </ul>
+
+      <ul>
+        <strong>Version V0.1 Prototype: SUDOKU</strong>
+        <li>Reasonably responsive design (mobile first).</li>
+        <li>Standard features imported from previous works.</li>
+      </ul>
+
+      <ul>
+        <strong>Credits</strong>
+        <li>JQuery 3.3.1.min.js: <a href="https://jquery.com/">Website</a></li>
+        <li>This site: <a href="../../index.html">Ian Smith Consulting</a></li>
+      </ul>
+    </section>
+
+    <footer class="site-footer" id="game-footer">
+      <div>&copy; 2026 Ian Smith Consulting</div>
+      <div class="footer-contact">
+        <a
+          class="linkedin-link"
+          href="https://www.linkedin.com/in/iansmithpm/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit Ian Smith's LinkedIn profile"
+        >
+          <span class="linkedin-icon" aria-hidden="true">in</span>
+          <span>LinkedIn</span>
         </a>
-      </section>
-    </main>
+        <span>ABN: 77 437 740 187</span>
+      </div>
+    </footer>
+
+    <!-- local copy of jquery                     -->
+    <script
+      type="text/javascript"
+      src="./assets/jquery/jquery-3.3.1.min.js"
+    ></script>
+
+    <!-- set titles and versions for this website -->
+    <script type="text/javascript" src="./assets/js/sitetitles.js"></script>
+
+    <!-- scroll function listenersw etc           -->
+    <script type="text/javascript" src="./assets/js/standard.js"></script>
+
+    <!-- site specific scripts                    -->
+    <script type="text/javascript" src="./assets/js/site.js"></script>
   </body>
 </html>

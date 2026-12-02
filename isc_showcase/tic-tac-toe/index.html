@@ -1,24 +1,247 @@
 <!doctype html>
 <html lang="en-AU">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Tic-Tac-Toe application by Ian Smith Consulting"
+      content="Play Tic-Tac-Toe by Ian Smith Consulting."
     />
     <title>Tic-Tac-Toe | Ian Smith Consulting</title>
-    <link rel="stylesheet" href="../../isc_css/styles.css" />
+    <link rel="icon" href="../../isc_images/isc_favicon.png" type="image/png" />
+    <link href="./assets/css/ttt.css" rel="stylesheet" />
+    <link href="./assets/css/tttMQ.css" rel="stylesheet" />
+    <link href="./assets/css/isc-theme.css" rel="stylesheet" />
   </head>
+
   <body>
-    <main>
-      <section>
-        <h1>Tic-Tac-Toe</h1>
-        <p>The application files and assets will be added here.</p>
-        <a class="project-card-link" href="../../commuting-computing.html">
-          Back to Commuting Computing
-        </a>
-      </section>
-    </main>
+    <div class="pageouter">
+      <div class="navbar">
+        <div class="title">Tic Tac Toe</div>
+
+        <div class="buttonbox">
+          <button
+            class="btn"
+            type="button"
+            title="Restart game"
+            aria-label="Restart game"
+            onclick="location.reload()"
+          >
+            <span class="icon btn_reload" aria-hidden="true"></span>
+          </button>
+
+          <button
+            class="btn"
+            type="button"
+            title="Game settings"
+            aria-label="Game settings"
+            onclick="
+              closedisplays('credits', 'start');
+              showdisplays('start');
+            "
+          >
+            <span class="icon btn_start" aria-hidden="true"></span>
+          </button>
+
+          <button
+            class="btn"
+            type="button"
+            title="About this game"
+            aria-label="About this game"
+            onclick="
+              closedisplays('credits', 'start');
+              showdisplays('credits');
+            "
+          >
+            <span class="icon btn_credits" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pageinner">
+        <section class="dropin" id="start" style="display: block">
+          <span class="close" onclick="closedisplays('start')">X</span>
+
+          <h2>New Game</h2>
+
+          <p>Choose your opponent, who starts, and your piece.</p>
+
+          <hr />
+
+          <div class="block">
+            <h3>Select game level:</h3>
+
+            <label class="radiobox" onclick=""
+              >Easy
+
+              <input type="radio" id="rl1" name="rdolevel" />
+
+              <span class="radiomark"></span>
+            </label>
+
+            <label class="radiobox" onclick=""
+              >Medium
+
+              <input type="radio" id="rl2" name="rdolevel" />
+
+              <span class="radiomark"></span>
+            </label>
+
+            <label class="radiobox" onclick=""
+              >Hard
+
+              <input type="radio" id="rl3" name="rdolevel" checked="" />
+
+              <span class="radiomark"></span>
+            </label>
+
+            <h3>Who starts the first game?</h3>
+
+            <label class="radiobox" onclick=""
+              >Player
+
+              <input type="radio" id="rf1" name="rdofirst" value="1" />
+
+              <span class="radiomark"></span>
+            </label>
+
+            <label class="radiobox" onclick=""
+              >Computer
+
+              <input
+                type="radio"
+                id="rf2"
+                name="rdofirst"
+                value="2"
+                checked=""
+              />
+
+              <span class="radiomark"></span>
+            </label>
+
+            <h3>Select your piece:</h3>
+            <div
+              class="box"
+              id="x"
+              onclick="
+                closedisplays('start');
+                setFig(this.id);
+              "
+            >
+              <div class="piece xpiece small"></div>
+            </div>
+            <div
+              class="box"
+              id="o"
+              onclick="
+                closedisplays('start');
+                setFig(this.id);
+              "
+            >
+              <div class="piece opiece small"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- content here -->
+
+        <section class="dropin" id="credits" style="display: none">
+          <span class="close" onclick="closedisplays('credits')">X</span>
+          <h2>About Tic-Tac-Toe</h2>
+          <p>
+            A classic three-in-a-row game, built as part of the Commuting
+            Computing project.
+          </p>
+          <hr />
+          <p>
+            Choose a difficulty, select who plays first, and pick X or O to
+            begin.
+          </p>
+          <p>Prototype v0.5P</p>
+        </section>
+
+        <div id="mainsection">
+          <div class="gcontainer">
+            <div class="grow">
+              <div id="c1" onclick="icon(this.id)" class="game-field"></div>
+
+              <div id="c2" onclick="icon(this.id)" class="game-field"></div>
+
+              <div id="c3" onclick="icon(this.id)" class="game-field"></div>
+            </div>
+
+            <div class="grow">
+              <div id="c4" onclick="icon(this.id)" class="game-field"></div>
+
+              <div id="c5" onclick="icon(this.id)" class="game-field"></div>
+
+              <div id="c6" onclick="icon(this.id)" class="game-field"></div>
+            </div>
+
+            <div class="grow">
+              <div id="c7" onclick="icon(this.id)" class="game-field"></div>
+
+              <div id="c8" onclick="icon(this.id)" class="game-field"></div>
+
+              <div id="c9" onclick="icon(this.id)" class="game-field"></div>
+            </div>
+          </div>
+
+          <div class="gameover block" id="gameover" style="display: none">
+            <span id="gameovertext">Gameover</span>
+          </div>
+
+          <section class="notifications">
+            <div class="scores">
+              <div class="label">
+                Lost:
+
+                <span class="score" id="computerscore">0</span>
+              </div>
+
+              <div class="label">
+                Won:
+
+                <span class="score" id="playerscore">0</span>
+              </div>
+
+              <div class="label">
+                Drawn:
+
+                <span class="score" id="drawscore">0</span>
+              </div>
+
+              <div class="label">
+                Level
+
+                <span class="score" id="level">Hard</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <footer class="site-footer">
+        <div>&copy; 2026 Ian Smith Consulting</div>
+        <div class="footer-contact">
+          <a
+            class="linkedin-link"
+            href="https://www.linkedin.com/in/iansmithpm/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit Ian Smith's LinkedIn profile"
+          >
+            <span class="linkedin-icon" aria-hidden="true">in</span>
+            <span>LinkedIn</span>
+          </a>
+          <span>ABN: 77 437 740 187</span>
+        </div>
+      </footer>
+    </div>
+
+    <div id="btn_btt" onclick="topFunction()" style="display: none"></div>
+
+    <script src="./assets/js/jquery.min.js"></script>
+    <script src="./assets/js/ttt.js"></script>
+    <script src="./assets/js/tttgame.js"></script>
   </body>
 </html>

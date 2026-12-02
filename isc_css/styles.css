@@ -167,6 +167,17 @@ section {
   object-fit: cover;
 }
 
+.project-card-image-link {
+  display: block;
+  color: inherit;
+  line-height: 0;
+}
+
+.project-card-image-link:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: -3px;
+}
+
 .project-card-image--contain {
   box-sizing: border-box;
   padding: 36px;
