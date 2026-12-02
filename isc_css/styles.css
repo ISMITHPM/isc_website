@@ -37,7 +37,7 @@ body {
 h1 {
   margin: 0;
   color: #16283f;
-  font-size: clamp(1.6rem, 5vw, 2.8rem);
+  font-size: clamp(1.44rem, 4.5vw, 2.52rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -99,7 +99,7 @@ h1 {
   position: absolute;
   z-index: 1001;
   top: calc(100% + 12px);
-  left: 0;
+  right: 0;
   display: none;
   flex-direction: column;
   min-width: 220px;
@@ -208,6 +208,13 @@ p {
   text-align: center;
 }
 
+.footer-contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
 .linkedin-link {
   display: inline-flex;
   align-items: center;
@@ -241,6 +248,11 @@ p {
     flex-basis: 100%;
     margin-left: 0;
     padding-left: 42px;
+  }
+
+  .showcase-dropdown {
+    right: auto;
+    left: 0;
   }
 
   main {
