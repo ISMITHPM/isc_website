@@ -38,7 +38,7 @@ body {
 
     margin: 5px;
 
-    background-image: url('../img/rima.png');
+    background-image: none;
 
     background-repeat: no-repeat;
 
@@ -1024,7 +1024,7 @@ header {
 
     margin: 3px;
 
-    background-image: url('../img/logo.jpg');
+    background-image: none;
 
     background-repeat: no-repeat;
 

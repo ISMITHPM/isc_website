@@ -1,7 +1,7 @@
 // initialise
 var currentnum = "";
-var moveSound = "./assets/sounds/move.mp3";
-var winSound = "./assets/sounds/win.mp3";
+var moveSound = "./assets/move.mp3";
+var winSound = "./assets/win.mp3";
 
 // moves array for undo feature
 var mcellref = "";
