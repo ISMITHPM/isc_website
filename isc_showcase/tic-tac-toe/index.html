@@ -12,50 +12,47 @@
     <link href="./assets/css/ttt.css" rel="stylesheet" />
     <link href="./assets/css/tttMQ.css" rel="stylesheet" />
     <link href="./assets/css/isc-theme.css" rel="stylesheet" />
+    <link href="../../isc_css/game-header.css" rel="stylesheet" />
   </head>
 
   <body>
     <div class="pageouter">
-      <div class="navbar">
-        <div class="title">Tic Tac Toe</div>
+      <header id="top_bar">
+        <a
+          id="navlogo"
+          href="../../commuting-computing.html"
+          aria-label="Back to Commuting Computing"
+        >
+          <img src="../../isc_images/isclogo.svg" alt="Ian Smith Consulting" />
+        </a>
+        <div id="navtitle">Tic Tac Toe</div>
+        <button
+          id="navhamburger"
+          type="button"
+          aria-controls="navmenu"
+          aria-expanded="false"
+          aria-label="Open menu"
+        >
+          <div class="bar1"></div>
+          <div class="bar2"></div>
+          <div class="bar3"></div>
+        </button>
+      </header>
 
-        <div class="buttonbox">
+      <div id="navoverlay" aria-hidden="true" style="display: none">
+        <nav id="navmenu" aria-label="Tic-Tac-Toe menu" style="display: none">
+          <h3>Game menu</h3>
           <button
-            class="btn"
+            class="game-menu-action"
             type="button"
-            title="Restart game"
-            aria-label="Restart game"
-            onclick="location.reload()"
-          >
-            <span class="icon btn_reload" aria-hidden="true"></span>
-          </button>
-
-          <button
-            class="btn"
-            type="button"
-            title="Game settings"
-            aria-label="Game settings"
             onclick="
-              closedisplays('credits', 'start');
+              setGameMenuOpen(false);
               showdisplays('start');
             "
           >
-            <span class="icon btn_start" aria-hidden="true"></span>
+            New game
           </button>
-
-          <button
-            class="btn"
-            type="button"
-            title="About this game"
-            aria-label="About this game"
-            onclick="
-              closedisplays('credits', 'start');
-              showdisplays('credits');
-            "
-          >
-            <span class="icon btn_credits" aria-hidden="true"></span>
-          </button>
-        </div>
+        </nav>
       </div>
 
       <div class="pageinner">
@@ -145,21 +142,6 @@
 
         <!-- content here -->
 
-        <section class="dropin" id="credits" style="display: none">
-          <span class="close" onclick="closedisplays('credits')">X</span>
-          <h2>About Tic-Tac-Toe</h2>
-          <p>
-            A classic three-in-a-row game, built as part of the Commuting
-            Computing project.
-          </p>
-          <hr />
-          <p>
-            Choose a difficulty, select who plays first, and pick X or O to
-            begin.
-          </p>
-          <p>Prototype v0.5P</p>
-        </section>
-
         <div id="mainsection">
           <div class="gcontainer">
             <div class="grow">
@@ -242,6 +224,7 @@
 
     <script src="./assets/js/jquery.min.js"></script>
     <script src="./assets/js/ttt.js"></script>
+    <script src="../../isc_js/game-menu.js"></script>
     <script src="./assets/js/tttgame.js"></script>
   </body>
 </html>

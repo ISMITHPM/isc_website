@@ -30,9 +30,9 @@ body {
   z-index: 99;
   top: 0;
   box-sizing: border-box;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
   width: 100%;
   min-height: 68px;
@@ -46,13 +46,15 @@ body {
 #navlogo {
   display: block;
   box-sizing: border-box;
-  flex: 0 0 90px;
+  justify-self: start;
+  grid-column: 1;
   width: 90px;
   height: 50px;
   margin: 0;
   padding: 3px;
   border-radius: 3px;
   background: var(--sudoku-white);
+  text-decoration: none;
 }
 
 #navlogo img {
@@ -65,16 +67,20 @@ body {
 
 #navtitle {
   position: static;
-  margin: 0 auto;
+  grid-column: 2;
+  min-width: 0;
+  margin: 0;
   color: var(--sudoku-white);
   font-size: 1.25rem;
   font-weight: 700;
+  text-align: center;
 }
 
 #navhamburger {
   position: static;
+  grid-column: 3;
   display: block;
-  flex: 0 0 36px;
+  justify-self: end;
   margin: 0;
 }
 
@@ -406,12 +412,13 @@ table.sudoku-container input:focus-visible {
 
 @media (max-width: 600px) {
   #top_bar {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     min-height: 60px;
+    gap: 0.5rem;
     padding: 0.5rem 0.75rem;
   }
 
   #navlogo {
-    flex-basis: 80px;
     width: 80px;
     height: 44px;
   }

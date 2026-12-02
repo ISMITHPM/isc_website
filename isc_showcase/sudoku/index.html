@@ -17,29 +17,40 @@
       href="./assets/css/site.css"
     />
     <link rel="stylesheet" href="./assets/css/isc-theme.css" />
+    <link rel="stylesheet" href="../../isc_css/game-header.css" />
     <title id="sitetitle">Something</title>
   </head>
 
   <body>
     <!--  header                                     -->
     <header id="top_bar">
-      <div id="navlogo">
+      <a
+        id="navlogo"
+        href="../../commuting-computing.html"
+        aria-label="Back to Commuting Computing"
+      >
         <img src="../../isc_images/isclogo.svg" alt="Ian Smith Consulting" />
-      </div>
+      </a>
       <div id="navtitle">Something</div>
-      <div id="navhamburger" onclick="menutoggle()">
+      <button
+        id="navhamburger"
+        type="button"
+        aria-controls="navmenu"
+        aria-expanded="true"
+        aria-label="Close menu"
+      >
         <div class="bar1"></div>
         <div class="bar2"></div>
         <div class="bar3"></div>
-      </div>
+      </button>
     </header>
 
     <!-- loader                                                          -->
     <div id="overlay"><img id="loader" src="./assets/img/loader.gif" /></div>
 
     <!--  MENU                                                           -->
-    <div id="navoverlay" onclick="menutoggle()" style="display: none">
-      <div id="navmenu" style="display: none">
+    <div id="navoverlay" aria-hidden="false" style="display: block">
+      <nav id="navmenu" aria-label="Sudoku menu" style="display: block">
         <h3>Menu</h3>
         <hr />
 
@@ -71,18 +82,8 @@
 
         <hr />
 
-        <p id="menuheadertext1">Some text goes here.</p>
         <div id="controls"></div>
-
-        <hr />
-
-        <div id="about"></div>
-
-        <p id="menuheadertext2">Some text goes here.</p>
-        <a class="btn btn_sml" id="linkmenu1" href="xxxxx">xxxx</a>
-        <a class="btn btn_sml" id="linkmenu2" href="xxxx">xxxx</a>
-        <a class="btn btn_sml" id="linkmenu3" href="xxxx">xxx</a>
-      </div>
+      </nav>
     </div>
 
     <!-- back to top                                               -->
@@ -192,5 +193,6 @@
 
     <!-- site specific scripts                    -->
     <script type="text/javascript" src="./assets/js/site.js"></script>
+    <script src="../../isc_js/game-menu.js"></script>
   </body>
 </html>
