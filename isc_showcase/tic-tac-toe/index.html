@@ -120,9 +120,16 @@
             <div
               class="box"
               id="x"
-              onclick="
-                closedisplays('start');
-                setFig(this.id);
+              role="button"
+              tabindex="0"
+              aria-label="Choose X"
+              aria-pressed="false"
+              onclick="setFig(this.id)"
+              onkeydown="
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  setFig(this.id);
+                }
               "
             >
               <div class="piece xpiece small"></div>
@@ -130,13 +137,30 @@
             <div
               class="box"
               id="o"
-              onclick="
-                closedisplays('start');
-                setFig(this.id);
+              role="button"
+              tabindex="0"
+              aria-label="Choose O"
+              aria-pressed="false"
+              onclick="setFig(this.id)"
+              onkeydown="
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  setFig(this.id);
+                }
               "
             >
               <div class="piece opiece small"></div>
             </div>
+
+            <button
+              class="maincta"
+              id="start-new-game"
+              type="button"
+              disabled
+              onclick="startNewGame()"
+            >
+              Start New Game
+            </button>
           </div>
         </section>
 

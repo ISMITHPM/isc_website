@@ -33,160 +33,177 @@ var curPlayer = '';
 var audio = new Audio('./assets/click.wav');
 
 var gameover = false;
+var gameEndTimer = null;
+var selectedPiece = '';
 
 showgameover(false);
-
-
-
-// win arrary sequence is important,...
-
 var winarray = [
-
     [0, 0, 0],
-
     [4, 6, 5],
-
     [2, 8, 5],
-
     [1, 9, 5],
-
     [7, 3, 5],
-
     [1, 2, 3],
-
     [7, 8, 9],
-
     [3, 6, 9],
-
     [1, 4, 7]
-
 ];
 
-gridid = [0, "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9"]; // 9 cell content
-
-matrix = [0, "", "", "", "", "", "", "", "", ""]; // 9 cell content
-
-smatrix = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; // 9 cell score
-
-winarrayscores = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; // score all 8 winarray lines.
-
+gridid = [0, "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9"];
+matrix = [0, "", "", "", "", "", "", "", "", ""];
+smatrix = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+winarrayscores = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 checkgrid();
 
-// ------------------------------------------------ //
-
-/* GAME FUNCTIONS */
-
-// ------------------------------------------------ //
-
-
-
-
-
-function setFig(id) { // start
-
+function setFig(id) {
     if (id === 'x') {
-
         game.user = '<div class="piece xpiece"></div>';
-
         game.computer = '<div class="piece opiece"></div>';
-
     } else if (id === 'o') {
-
         game.user = '<div class="piece opiece"></div>';
-
         game.computer = '<div class="piece xpiece"></div>';
-
+    } else {
+        return;
     }
 
-    setwhofirst();
-
-    // firstmove
-
+    selectedPiece = id;
+    $('.box').removeClass('selected').attr('aria-pressed', 'false');
+    $('#' + id).addClass('selected').attr('aria-pressed', 'true');
+    document.getElementById('start-new-game').disabled = false;
 }
 
+function startNewGame() {
+    if (selectedPiece === '') {
+        return;
+    }
 
+    if (gameEndTimer !== null) {
+        clearTimeout(gameEndTimer);
+        gameEndTimer = null;
+    }
+
+    reset();
+    closedisplays('start');
+    setGameMenuOpen(false);
+    setwhofirst();
+}
 
 function CompFirstMove() {
-
-    //  TODO:make random corner instead of c5 every time...
-
     setCurrPl('computer');
-
     icon("c5");
-
-    setCurrPl('user'); // so now its user turn
-
+    setCurrPl('user');
 }
 
-
-
-// Add icon to certain field
-
 function icon(id) {
-
     audio.play();
-
     smatrix[0] = game.moves;
-
-
-
-    //  identify the cell clicked by id
-
     x = gridid.indexOf(id);
 
     if (game.currentPlayer == 'user') {
-
         $('#' + id).html(game.user);
-
         $('#' + id).removeAttr('onClick');
-
         matrix[x] = game.user;
-
         smatrix[x] = -1;
-
         gameStatus();
-
         setCurrPl('computer');
-
     } else {
-
         $('#' + id).html(game.computer);
-
         $('#' + id).removeAttr('onClick');
-
         matrix[x] = game.computer;
-
         smatrix[x] = 1;
-
         gameStatus();
-
         setCurrPl('user');
-
     }
-
-
 
     checkgrid();
 
-
-
-    // dont do this if already game over!
-
-    if (!gameover) {
-
-        if (game.currentPlayer == 'computer') {
-
-            comp();
-
-        }
-
+    if (!gameover && game.currentPlayer == 'computer') {
+        comp();
     }
 
     game.moves++;
-
 }
 
+function findHardMove(board) {
+    var searchBoard = board.slice();
+    var bestMove = null;
+    var bestScore = -Infinity;
 
+    for (var cellIndex = 1; cellIndex <= 9; cellIndex++) {
+        if (searchBoard[cellIndex] !== "") {
+            continue;
+        }
+
+        searchBoard[cellIndex] = game.computer;
+        var score = minimax(searchBoard, false, 1);
+        searchBoard[cellIndex] = "";
+
+        if (score > bestScore) {
+            bestScore = score;
+            bestMove = cellIndex;
+        }
+    }
+
+    return bestMove;
+}
+
+function minimax(board, computerTurn, depth) {
+    var winner = findWinner(board);
+
+    if (winner === game.computer) {
+        return 10 - depth;
+    }
+
+    if (winner === game.user) {
+        return depth - 10;
+    }
+
+    var hasEmptyCell = false;
+    for (var cellIndex = 1; cellIndex <= 9; cellIndex++) {
+        if (board[cellIndex] === "") {
+            hasEmptyCell = true;
+            break;
+        }
+    }
+
+    if (!hasEmptyCell) {
+        return 0;
+    }
+
+    var bestScore = computerTurn ? -Infinity : Infinity;
+    var currentMark = computerTurn ? game.computer : game.user;
+
+    for (var nextCell = 1; nextCell <= 9; nextCell++) {
+        if (board[nextCell] !== "") {
+            continue;
+        }
+
+        board[nextCell] = currentMark;
+        var score = minimax(board, !computerTurn, depth + 1);
+        board[nextCell] = "";
+
+        if (computerTurn) {
+            bestScore = Math.max(bestScore, score);
+        } else {
+            bestScore = Math.min(bestScore, score);
+        }
+    }
+
+    return bestScore;
+}
+
+function findWinner(board) {
+    for (var lineIndex = 1; lineIndex < winarray.length; lineIndex++) {
+        var line = winarray[lineIndex];
+        var mark = board[line[0]];
+
+        if (mark !== "" && mark === board[line[1]] && mark === board[line[2]]) {
+            return mark;
+        }
+    }
+
+    return "";
+}
 
 function comp() {
 
@@ -225,131 +242,12 @@ function comp() {
 
 
 function comp3() {
-
-    // How computer thinks?
-
-    // needs a more elegant way to build score matrix
-
-    // and id the position
-
     checkgrid();
+    var bestMove = findHardMove(matrix);
 
-    targetline = 99; // which row is the best move in?
-
-    target = 99; // and which cell is it?
-
-
-
-    // score each cell 9 ignore array0
-
-    for (var i = 1; i < 10; i++) {
-
-        if (matrix[i] == game.computer) {
-
-            smatrix[i] = 1;
-
-        } else if (matrix[i] == game.user) {
-
-            smatrix[i] = -1;
-
-        } else {
-
-            smatrix[i] = 0;
-
-        }
-
+    if (bestMove !== null) {
+        icon(gridid[bestMove]);
     }
-
-
-
-    // score all 8 possible winlines
-
-    for (var i = 1; i < 9; i++) {
-
-        var thisset = winarray[i];
-
-        winarrayscores[i] = smatrix[thisset[0]] + smatrix[thisset[1]] + smatrix[thisset[2]];
-
-    }
-
-
-
-    // find win or block move (max\min)   use ... to convert array to number 
-
-    var scores = winarrayscores;
-
-    var imax = scores.indexOf(Math.max(...scores));
-
-    var imin = scores.indexOf(Math.min(...scores));
-
-    var max = Math.max(...scores);
-
-    var min = Math.min(...scores);
-
-
-
-    var minplus = min * -1;
-
-
-
-    if (minplus > max) {
-
-        targetline = imin;
-
-    } else if (max > 1) {
-
-        targetline = imax;
-
-    } else if (min < -1) {
-
-        targetline = imin;
-
-    }
-
-
-
-    // still no trarget found?
-
-    if (targetline == 99) {
-
-        comp2(); // lucky guess
-
-
-
-    } else {
-
-        // which cell in targetline? 1,2,3
-
-        var targets = winarray[targetline]; // 3 cells find the empty one! (can improve here)
-
-        for (var x = 0; x < 3; x++) {
-
-            if (matrix[targets[x]] == "") {
-
-                target = targets[x];
-
-                //   break; dont do this. want if there r 2 we want the last one
-
-            }
-
-        }
-
-
-
-        if (target == 99) {
-
-            comp2(); // try another method\guess
-
-        } else {
-
-            var x = 'c' + target;
-
-            icon(x);
-
-        }
-
-    }
-
 }
 
 
@@ -387,34 +285,23 @@ function comp2() {
 
 
 function comp1() {
-
-    // NOVICE: iD10t - level0 How computer thinks?
-
-    // gridid = [0, "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9"]; // 9 cell content
-
     checkgrid();
+    var availableCells = [];
 
-    var moves = [0, "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9"];
-
-    for (var i = 1; i < moves.length + 1; i++) {
-
-        var x = gridid.indexOf(moves[i]);
-
-        if (matrix[x] == '') {
-
-            icon(gridid[x]);
-
-            break;
-
+    for (var cellIndex = 1; cellIndex <= 9; cellIndex++) {
+        if (matrix[cellIndex] === '') {
+            availableCells.push(cellIndex);
         }
-
     }
 
-    // check for a draw
+    if (availableCells.length === 0) {
+        draw();
+        return;
+    }
 
-    draw();
-
-};
+    var randomIndex = Math.floor(Math.random() * availableCells.length);
+    icon(gridid[availableCells[randomIndex]]);
+}
 
 
 
@@ -518,7 +405,7 @@ function gameStatus() {
 
 function draw() {
 
-    if (game.moves >= 9) {
+    if (!gameover && game.moves >= 9) {
 
         drawscore += 1;
 
@@ -526,10 +413,30 @@ function draw() {
 
         showgameover(true);
 
-        setTimeout(reset, 1000);
+        scheduleMenuAfterGame();
 
     }
 
+}
+
+function scheduleMenuAfterGame() {
+    if (gameEndTimer !== null) {
+        return;
+    }
+
+    alternateStartingPlayer();
+    gameEndTimer = setTimeout(function () {
+        gameEndTimer = null;
+        reset();
+        setGameMenuOpen(false);
+        showdisplays('start');
+    }, 3000);
+}
+
+function alternateStartingPlayer() {
+    game.computerfirst = !game.computerfirst;
+    document.getElementById('rf2').checked = game.computerfirst;
+    document.getElementById('rf1').checked = !game.computerfirst;
 }
 
 
@@ -572,7 +479,7 @@ function showwinner(x, y, z) {
 
     showgameover(true);
 
-    setTimeout(reset, 1500);
+    scheduleMenuAfterGame();
 
 }
 
@@ -591,12 +498,6 @@ function reset() {
     showgameover(false);
 
     game.moves = 1;
-
-    // toggle who goes first
-
-    game.computerfirst = !game.computerfirst
-
-    setTimeout(whofirst, 1000);
 
 }
 
