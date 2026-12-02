@@ -1,21 +1,30 @@
+:root {
+  --color-navy: #16283f;
+  --color-white: #fff;
+  --color-light-grey: #f5f7f8;
+  --color-border: #dce3e8;
+  --color-text: #273441;
+  --color-accent: #4f817a;
+}
+
 body {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   margin: 0;
-  background: #f7f8fa;
-  color: #1f2937;
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-light-grey);
+  color: var(--color-text);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
 .site-header {
-  position: fixed;
+  position: sticky;
   z-index: 1000;
   top: 0;
-  right: 0;
-  left: 0;
   box-sizing: border-box;
   padding: 14px 20px;
-  border-bottom: 1px solid #e5e7eb;
-  background: #fff;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-white);
 }
 
 .header-inner {
@@ -36,11 +45,11 @@ body {
 
 h1 {
   margin: 0;
-  color: #16283f;
-  font-size: clamp(1.44rem, 4.5vw, 2.52rem);
+  color: var(--color-navy);
+  font-size: 2.25rem;
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
 }
 
 .site-nav {
@@ -51,7 +60,7 @@ h1 {
 }
 
 .site-nav a {
-  color: #16283f;
+  color: var(--color-navy);
   font-size: 0.95rem;
   font-weight: 700;
   text-decoration: none;
@@ -68,7 +77,7 @@ h1 {
 }
 
 .showcase-menu summary {
-  color: #16283f;
+  color: var(--color-navy);
   cursor: pointer;
   font-size: 0.95rem;
   font-weight: 700;
@@ -104,9 +113,9 @@ h1 {
   flex-direction: column;
   min-width: 220px;
   padding: 8px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
   border-radius: 4px;
-  background: #fff;
+  background: var(--color-white);
   box-shadow: 0 8px 20px rgb(22 40 63 / 15%);
 }
 
@@ -122,14 +131,16 @@ h1 {
 
 .showcase-dropdown a:hover,
 .showcase-dropdown a[aria-current="page"] {
-  background: #f7f8fa;
+  background: var(--color-light-grey);
 }
 
 main {
+  flex: 1;
   box-sizing: border-box;
+  width: 100%;
   max-width: 1000px;
   margin: 0 auto;
-  padding: 130px 24px 110px;
+  padding: clamp(2rem, 5vw, 3.75rem) 24px;
 }
 
 section {
@@ -144,9 +155,9 @@ section {
 
 .project-card {
   overflow: hidden;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
   border-radius: 4px;
-  background: #fff;
+  background: var(--color-white);
 }
 
 .project-card-image {
@@ -159,7 +170,7 @@ section {
 .project-card-image--contain {
   box-sizing: border-box;
   padding: 36px;
-  background: #fff;
+  background: var(--color-white);
   object-fit: contain;
 }
 
@@ -169,40 +180,37 @@ section {
 
 .project-card h3 {
   margin: 0 0 8px;
-  color: #16283f;
+  color: var(--color-navy);
   font-size: 1.15rem;
 }
 
 .project-card-link {
   display: inline-block;
   margin-top: 14px;
-  color: #16283f;
+  color: var(--color-accent);
   font-weight: 700;
   text-underline-offset: 3px;
 }
 
 h2 {
   margin: 0 0 12px;
-  color: #16283f;
+  color: var(--color-navy);
   font-size: 1.6rem;
 }
 
 p {
+  max-width: 75ch;
   margin: 0;
   font-size: 1rem;
   line-height: 1.7;
 }
 
 .site-footer {
-  position: fixed;
-  z-index: 1000;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  flex-shrink: 0;
   box-sizing: border-box;
   padding: 16px 20px;
-  background: #16283f;
-  color: #fff;
+  background: var(--color-navy);
+  color: var(--color-white);
   font-size: 0.9rem;
   line-height: 1.6;
   text-align: center;
@@ -219,7 +227,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #fff;
+  color: var(--color-white);
   font-weight: 700;
   text-decoration: none;
 }
@@ -243,6 +251,14 @@ p {
 }
 
 @media (max-width: 600px) {
+  .header-inner {
+    gap: 12px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
   .site-nav {
     box-sizing: border-box;
     flex-basis: 100%;
@@ -253,9 +269,5 @@ p {
   .showcase-dropdown {
     right: auto;
     left: 0;
-  }
-
-  main {
-    padding-top: 200px;
   }
 }
