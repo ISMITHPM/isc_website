@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title">
+  <title id="title">Coming soon</title>
+  <rect width="1600" height="900" fill="#e8f0ef"/>
+  <rect x="390" y="180" width="820" height="540" rx="24" fill="#fff" stroke="#16283f" stroke-width="12"/>
+  <path d="M390 270h820" stroke="#16283f" stroke-width="12"/>
+  <circle cx="440" cy="225" r="12" fill="#d68b48"/>
+  <circle cx="482" cy="225" r="12" fill="#568d84"/>
+  <circle cx="524" cy="225" r="12" fill="#d6b95e"/>
+  <circle cx="800" cy="445" r="105" fill="#e8f0ef" stroke="#568d84" stroke-width="18"/>
+  <path d="M800 380v72l50 34" fill="none" stroke="#16283f" stroke-linecap="round" stroke-linejoin="round" stroke-width="18"/>
+  <text x="800" y="635" fill="#16283f" font-family="Arial, sans-serif" font-size="48" font-weight="700" text-anchor="middle">Coming soon</text>
+</svg>

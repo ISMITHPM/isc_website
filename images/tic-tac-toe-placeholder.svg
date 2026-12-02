@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title">
+  <title id="title">Tic-Tac-Toe board</title>
+  <rect width="1600" height="900" fill="#e8f0ef"/>
+  <rect x="500" y="150" width="600" height="600" rx="24" fill="#fff" stroke="#16283f" stroke-width="12"/>
+  <path d="M700 150v600M900 150v600M500 350h600M500 550h600" stroke="#9db5b2" stroke-width="10"/>
+  <path d="m555 205 90 90m0-90-90 90m400 200 90 90m0-90-90 90m-400 110 90 90m0-90-90 90" fill="none" stroke="#d68b48" stroke-linecap="round" stroke-width="20"/>
+  <circle cx="800" cy="250" r="48" fill="none" stroke="#568d84" stroke-width="20"/>
+  <circle cx="800" cy="450" r="48" fill="none" stroke="#568d84" stroke-width="20"/>
+  <circle cx="1000" cy="650" r="48" fill="none" stroke="#568d84" stroke-width="20"/>
+</svg>

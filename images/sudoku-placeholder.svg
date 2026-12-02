@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title">
+  <title id="title">Sudoku grid</title>
+  <rect width="1600" height="900" fill="#e8f0ef"/>
+  <rect x="500" y="150" width="600" height="600" fill="#fff" stroke="#16283f" stroke-width="12"/>
+  <path d="M566.67 150v600M633.33 150v600M700 150v600M766.67 150v600M833.33 150v600M900 150v600M966.67 150v600M1033.33 150v600M500 216.67h600M500 283.33h600M500 350h600M500 416.67h600M500 483.33h600M500 550h600M500 616.67h600M500 683.33h600" stroke="#c5d4d1" stroke-width="3"/>
+  <path d="M700 150v600M900 150v600M500 350h600M500 550h600" stroke="#16283f" stroke-width="9"/>
+  <g fill="#16283f" font-family="Arial, sans-serif" font-size="42" text-anchor="middle" dominant-baseline="central">
+    <text x="533" y="183">4</text><text x="733" y="183">8</text><text x="867" y="183">2</text><text x="1067" y="183">7</text>
+    <text x="600" y="250">1</text><text x="800" y="250">6</text><text x="1000" y="250">3</text>
+    <text x="667" y="317">9</text><text x="933" y="317">5</text>
+    <text x="533" y="383">6</text><text x="800" y="383">3</text><text x="1067" y="383">1</text>
+    <text x="600" y="450">8</text><text x="1000" y="450">4</text>
+    <text x="533" y="517">2</text><text x="867" y="517">7</text><text x="1067" y="517">9</text>
+    <text x="667" y="583">5</text><text x="933" y="583">8</text>
+    <text x="600" y="650">7</text><text x="800" y="650">2</text><text x="1000" y="650">6</text>
+    <text x="533" y="717">3</text><text x="733" y="717">1</text><text x="867" y="717">9</text><text x="1067" y="717">4</text>
+  </g>
+</svg>
