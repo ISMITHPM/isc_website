@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
+  <title id="title">Sudoku grid</title>
+  <desc id="desc">A wooden framed Sudoku grid with blue and red number tiles.</desc>
+  <defs>
+    <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#d5b78d"/><stop offset="1" stop-color="#a9794e"/></linearGradient>
+    <linearGradient id="red" x2="0" y2="1"><stop stop-color="#e8665a"/><stop offset="1" stop-color="#a92f32"/></linearGradient>
+    <linearGradient id="dark" x2="0" y2="1"><stop stop-color="#536477"/><stop offset="1" stop-color="#18283b"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#18283b" flood-opacity=".22"/></filter>
+  </defs>
+  <rect width="640" height="400" rx="24" fill="#f3f6f7"/>
+  <g transform="translate(155 35) skewY(-7)" filter="url(#shadow)">
+    <rect x="-13" y="-13" width="356" height="356" rx="12" fill="url(#wood)"/>
+    <rect width="330" height="330" fill="#f5e8d2"/>
+    <rect x="146.67" y="146.67" width="36.66" height="36.66" fill="#f0c4ac"/>
+    <g stroke="#a9b3b7" stroke-width="1.5" opacity=".9">
+      <path d="M36.67 0v330M73.33 0v330M110 0v330M146.67 0v330M183.33 0v330M220 0v330M256.67 0v330M293.33 0v330M0 36.67h330M0 73.33h330M0 110h330M0 146.67h330M0 183.33h330M0 220h330M0 256.67h330M0 293.33h330"/>
+    </g>
+    <g stroke="#34495c" stroke-width="5">
+      <path d="M110 0v330M220 0v330M0 110h330M0 220h330"/>
+      <rect width="330" height="330" fill="none" stroke-width="6"/>
+    </g>
+    <g fill="#24384d" font-family="Arial, sans-serif" font-size="23" font-weight="600" text-anchor="middle" dominant-baseline="central">
+      <text x="18.3" y="18.3">5</text><text x="128.3" y="18.3">6</text><text x="311.7" y="18.3">2</text>
+      <text x="55" y="55">7</text><text x="165" y="55">9</text><text x="275" y="55">4</text>
+      <text x="91.7" y="91.7">8</text><text x="201.7" y="91.7">2</text><text x="238.3" y="91.7">5</text><text x="275" y="91.7">7</text>
+      <text x="18.3" y="128.3">8</text><text x="128.3" y="128.3">7</text><text x="311.7" y="128.3">3</text>
+      <text x="55" y="165">2</text><text x="275" y="165">9</text>
+      <text x="91.7" y="201.7">3</text><text x="201.7" y="201.7">4</text><text x="311.7" y="201.7">6</text>
+      <text x="18.3" y="238.3">9</text><text x="128.3" y="238.3">5</text><text x="275" y="238.3">8</text>
+      <text x="55" y="275">8</text><text x="165" y="275">1</text><text x="238.3" y="275">6</text>
+      <text x="18.3" y="311.7">3</text><text x="128.3" y="311.7">2</text><text x="311.7" y="311.7">9</text>
+    </g>
+    <text x="165" y="165" fill="#a92f32" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle" dominant-baseline="central">5</text>
+  </g>
+  <g filter="url(#shadow)" font-family="Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="4">
+    <circle cx="535" cy="95" r="28" fill="url(#red)"/><text x="535" y="95" fill="#fff" stroke="none">9</text>
+    <circle cx="555" cy="165" r="28" fill="url(#dark)"/><text x="555" y="165" fill="#fff" stroke="none">3</text>
+  </g>
+</svg>

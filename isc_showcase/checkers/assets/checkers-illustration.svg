@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
+  <title id="title">Checkers board</title>
+  <desc id="desc">A polished wooden checkers board with red and charcoal pieces.</desc>
+  <defs>
+    <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#d5b78d"/><stop offset="1" stop-color="#a9794e"/></linearGradient>
+    <linearGradient id="red" x2="0" y2="1"><stop stop-color="#e8665a"/><stop offset="1" stop-color="#a92f32"/></linearGradient>
+    <linearGradient id="dark" x2="0" y2="1"><stop stop-color="#536477"/><stop offset="1" stop-color="#18283b"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#18283b" flood-opacity=".22"/></filter>
+  </defs>
+  <rect width="640" height="400" rx="24" fill="#f3f6f7"/>
+  <g transform="translate(155 35) skewY(-7)" filter="url(#shadow)">
+    <rect x="-13" y="-13" width="356" height="356" rx="12" fill="url(#wood)"/>
+    <g>
+      <path fill="#f5e8d2" d="M0 0h330v330H0z"/>
+      <path fill="#34495c" d="M0 0h41v41H0zm82 0h41v41H82zm82 0h41v41h-41zm82 0h41v41h-41zM41 41h41v41H41zm82 0h41v41h-41zm82 0h41v41h-41zm82 0h41v41h-41zM0 82h41v41H0zm82 0h41v41H82zm82 0h41v41h-41zm82 0h41v41h-41zM41 123h41v41H41zm82 0h41v41h-41zm82 0h41v41h-41zm82 0h41v41h-41zM0 164h41v41H0zm82 0h41v41H82zm82 0h41v41h-41zm82 0h41v41h-41zM41 205h41v41H41zm82 0h41v41h-41zm82 0h41v41h-41zm82 0h41v41h-41zM0 246h41v41H0zm82 0h41v41H82zm82 0h41v41h-41zm82 0h41v41h-41zM41 287h41v41H41zm82 0h41v41h-41zm82 0h41v41h-41zm82 0h41v41h-41z"/>
+    </g>
+    <g stroke="#fff" stroke-opacity=".5" stroke-width="3">
+      <g fill="url(#dark)"><circle cx="20" cy="20" r="15"/><circle cx="102" cy="20" r="15"/><circle cx="184" cy="20" r="15"/><circle cx="266" cy="20" r="15"/><circle cx="61" cy="61" r="15"/><circle cx="143" cy="61" r="15"/><circle cx="225" cy="61" r="15"/><circle cx="307" cy="61" r="15"/><circle cx="20" cy="102" r="15"/><circle cx="102" cy="102" r="15"/><circle cx="266" cy="102" r="15"/></g>
+      <g fill="url(#red)"><circle cx="61" cy="266" r="15"/><circle cx="143" cy="266" r="15"/><circle cx="225" cy="266" r="15"/><circle cx="307" cy="266" r="15"/><circle cx="20" cy="307" r="15"/><circle cx="102" cy="307" r="15"/><circle cx="184" cy="307" r="15"/><circle cx="266" cy="307" r="15"/><circle cx="184" cy="184" r="15"/></g>
+    </g>
+  </g>
+  <circle cx="520" cy="95" r="27" fill="url(#red)" stroke="#fff" stroke-width="5"/>
+  <circle cx="550" cy="145" r="27" fill="url(#dark)" stroke="#fff" stroke-width="5"/>
+</svg>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Play Checkers by Ian Smith Consulting." />
+    <title>Checkers | Ian Smith Consulting</title>
+    <link rel="icon" href="../../isc_images/isc_favicon.png" type="image/png" />
+    <link href="./assets/checkers.css" rel="stylesheet" />
+    <link href="../../isc_css/game-header.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="pageouter">
+      <header id="top_bar">
+        <a
+          id="navlogo"
+          href="../../commuting-computing.html"
+          aria-label="Back to Commuting Computing"
+        >
+          <img src="../../isc_images/isclogo.svg" alt="Ian Smith Consulting" />
+        </a>
+        <div id="navtitle">Checkers</div>
+        <button
+          id="navhamburger"
+          type="button"
+          aria-controls="navmenu"
+          aria-expanded="false"
+          aria-label="Open menu"
+        >
+          <span class="bar1"></span>
+          <span class="bar2"></span>
+          <span class="bar3"></span>
+        </button>
+      </header>
+
+      <div id="navoverlay" aria-hidden="true" style="display: none">
+        <nav id="navmenu" aria-label="Checkers menu" style="display: none">
+          <h3>Game</h3>
+          <p>Choose your color and who starts. Click and drag a piece to move.</p>
+          <fieldset class="game-settings">
+            <legend>Your color for new games</legend>
+            <label class="opt"><input type="radio" name="humanColor" value="red" /> Red</label>
+            <label class="opt"><input type="radio" name="humanColor" value="black" checked /> Black</label>
+          </fieldset>
+          <fieldset class="game-settings">
+            <legend>Training Mode</legend>
+            <label class="opt"><input type="checkbox" id="training-mode" /> Show legal move arrows on your turn</label>
+          </fieldset>
+          <fieldset class="game-settings">
+            <legend>Capture rule</legend>
+            <label class="opt"><input type="checkbox" id="allow-capture-skip" /> Allow either side to skip a capture</label>
+          </fieldset>
+          <fieldset class="game-settings">
+            <legend>First move</legend>
+            <label class="opt"><input type="radio" name="startingColor" value="red" checked /> Red</label>
+            <label class="opt"><input type="radio" name="startingColor" value="black" /> Black</label>
+            <label class="opt"><input type="checkbox" id="alternate-start" checked /> Alternate each new game</label>
+          </fieldset>
+          <button
+            class="game-menu-action"
+            type="button"
+            data-action="newGame"
+            onclick="startGame(boardCanvas)"
+          >
+            New game
+          </button>
+          <button class="game-menu-action" type="button" onclick="undo(1)">
+            Undo
+          </button>
+          <button
+            class="game-menu-action"
+            type="button"
+            onclick="replayAll(boardCanvas)"
+          >
+            Replay
+          </button>
+          <hr />
+          <button
+            class="game-menu-action"
+            type="button"
+            data-action="about"
+            onclick="document.getElementById('about').showModal()"
+          >
+            About Checkers
+          </button>
+          <a class="game-menu-action" href="https://iansmithconsulting.com.au"
+            >Ian Smith Consulting</a
+          >
+        </nav>
+      </div>
+
+      <main class="pageinner">
+        <div id="overlay">
+          <img id="loader" src="./assets/loader.gif" alt="Loading" />
+        </div>
+        <div class="winner" id="winner">
+          <div id="winnerMessage" role="status" aria-live="polite"></div>
+          <button
+            class="tool primary"
+            id="btnPlay1"
+            type="button"
+            onclick="startGame(boardCanvas)"
+          >
+            New Game
+          </button>
+          <button
+            class="tool"
+            id="btnReplay"
+            type="button"
+            onclick="replayAll(boardCanvas)"
+          >
+            Replay Game
+          </button>
+        </div>
+
+        <section id="mainboard" class="first-section">
+          <div id="rule-hint" role="status" aria-live="polite" hidden></div>
+          <svg
+            id="checkersBoard"
+            width="100%"
+            height="100%"
+            aria-label="Checkers board"
+          ></svg>
+        </section>
+        <section class="middle controls">
+          <button
+            class="tool primary"
+            id="btnPlay"
+            type="button"
+            onclick="startGame(boardCanvas)"
+          >
+            New Game
+          </button>
+          <button class="tool" id="btnUndo" type="button" onclick="undo(1)">
+            Undo
+          </button>
+          <button class="tool" id="btnReplayMain" type="button" onclick="replayAll(boardCanvas)">
+            Replay
+          </button>
+        </section>
+        <section class="middle">
+          <div id="scorepanel">
+            <span class="scorelabel">Score:</span>
+            <span class="scorelabel"
+              >Black: <span id="blackScore">0</span></span
+            >
+            <span class="scorelabel">Red: <span id="redScore">0</span></span>
+          </div>
+        </section>
+
+        <dialog id="about" aria-labelledby="about-title">
+          <div class="dialog-body">
+            <form method="dialog">
+              <button class="close" aria-label="Close">&times;</button>
+            </form>
+            <h2 id="about-title">About Checkers</h2>
+            <p>
+              Play against the computer. Your pieces start at the bottom of
+              the board. Select a piece and drag it to a destination.
+            </p>
+            <p>
+              This responsive game uses JavaScript and SVG, with the CheckersAI
+              script providing the computer opponent.
+            </p>
+            <h3>Credits</h3>
+            <ul>
+              <li>CheckersAI: computer opponent.</li>
+              <li>D3.js: board drawing and piece movement.</li>
+              <li>
+                Original two-player version based on
+                <a href="https://codepen.io/calincojo/pen/wBQqYm"
+                  >A Game of Checkers by Calin</a
+                >.
+              </li>
+            </ul>
+            <p>
+              A game by <a href="../../index.html">Ian Smith Consulting</a>.
+            </p>
+          </div>
+        </dialog>
+      </main>
+
+      <footer class="site-footer">
+        <div>&copy; 2026 Ian Smith Consulting</div>
+        <div class="footer-contact">
+          <a
+            class="linkedin-link"
+            href="https://www.linkedin.com/in/iansmithpm/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit Ian Smith’s LinkedIn profile"
+            ><span class="linkedin-icon" aria-hidden="true">in</span
+            ><span>LinkedIn</span></a
+          >
+          <span>ABN: 77 437 740 187</span>
+        </div>
+      </footer>
+    </div>
+    <audio id="moveSound"><source src="./assets/move.mp3" /></audio>
+    <audio id="winSound"><source src="./assets/win.mp3" /></audio>
+    <script src="../../isc_js/game-menu.js"></script>
+    <script src="./assets/checkers.js"></script>
+    <script>
+      var boardCanvas = d3.select("#checkersBoard");
+      if (!restoreCurrentGame(boardCanvas)) {
+        startGame(boardCanvas);
+      }
+    </script>
+  </body>
+</html>
