@@ -10,6 +10,61 @@
     <title>Commuting Computing | Ian Smith Consulting</title>
     <link rel="icon" type="image/png" href="isc_images/isc_favicon.png" />
     <link rel="stylesheet" href="isc_css/styles.css" />
+    <style>
+      ul.tick-list {
+        list-style: none;
+        margin: 1rem 0 0;
+        padding: 0;
+      }
+
+      ul.tick-list li {
+        position: relative;
+        padding-left: 1.8rem;
+      }
+
+      ul.tick-list li::before {
+        position: absolute;
+        left: 0;
+        color: green;
+        content: "✓";
+        font-weight: bold;
+      }
+
+      a.download-button,
+      a.download-button:visited {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        margin-top: 0.35rem;
+        padding: 0.4rem 0.4rem;
+        border: 1px solid #2563eb;
+        border-radius: 6px;
+        background-color: #2563eb;
+        color: #fff;
+        font-weight: 700;
+        line-height: 1.2;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      a.download-button:hover {
+        border-color: #1d4ed8;
+        background-color: #1d4ed8;
+        color: #fff;
+        transform: translateY(-1px);
+      }
+
+      a.download-button:focus-visible {
+        outline: 3px solid #93c5fd;
+        outline-offset: 3px;
+      }
+    </style>
   </head>
 
   <body>
@@ -45,9 +100,15 @@
           talking about by building these simple examples.
         </p>
         <p>
-          I will be adding more of them but I'm various AI helpers and tools to
-          clean them up as I learn even more!
+          I will be adding more of them as I'm now using various AI helpers and
+          tools to modernise and standarise them up as I learn even more!
         </p>
+        <ul class="tick-list">
+          <li>Exactly the same code, regardless of platfrom</li>
+          <li>
+            My apps and chrome extensions have no Ads and dont collect your data
+          </li>
+        </ul>
       </section>
       <section class="project-grid" aria-label="Commuting Computing examples">
         <article class="project-card">

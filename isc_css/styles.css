@@ -187,6 +187,20 @@ section {
   padding: 18px;
 }
 
+.project-card-content:has(.project-card-link, .download-button, button) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.project-card-content > p:has(> .download-button),
+.project-card-content > .project-card-link,
+.project-card-content > button,
+.project-card-content > p:has(> button) {
+  margin-top: auto;
+}
+
 .project-card h3 {
   margin: 0 0 8px;
   color: var(--color-navy);
