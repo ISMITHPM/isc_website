@@ -1,28 +1,87 @@
+/* ==========================================================================
+   Ian Smith Consulting: shared game chrome
+   Header (with hamburger menu), page wrapper and footer. Reusable styles only:
+   anything specific to one game belongs in that game's own stylesheet.
+
+   Markup contract (IDs are used by game-menu.js):
+     .pageouter > #top_bar (#navlogo, #navtitle, #navhamburger)
+                > #navoverlay > #navmenu
+                > .pageinner   (the game)
+                > footer.site-footer
+   ========================================================================== */
+
 :root {
-  --game-header-navy: #16283f;
-  --game-header-white: #fff;
-  --game-header-light: #f5f7f8;
-  --game-header-border: #dce3e8;
-  --game-header-text: #273441;
-  --game-header-accent: #4f817a;
+  /* Brand */
+  --isc-navy: #16283f;
+  --isc-white: #fff;
+  --isc-light: #f5f7f8;
+  --isc-border: #dce3e8;
+  --isc-control: #7b8a96;   /* borders of form controls (3:1 on white) */
+  --isc-text: #273441;
+  --isc-accent: #3f6e67;    /* 5.8:1 with white text */
+  --isc-tint: #e8f0ef;
+
+  /* Layout, shared so header, footer and games line up */
+  --isc-content-width: 1080px;
+  --isc-gutter: 16px;
+  --isc-header-h: 68px;
+  --isc-edge: max(
+    var(--isc-gutter),
+    calc((100% - var(--isc-content-width)) / 2 + var(--isc-gutter))
+  );
+
+  /* Stacking order. Games should use these rather than their own numbers. */
+  --isc-z-overlay: 110;
+  --isc-z-menu: 120;
+  --isc-z-header: 130;
+  --isc-z-backdrop: 190;
+  --isc-z-modal: 200;
 }
+
+@media (max-width: 600px) {
+  :root {
+    --isc-gutter: 12px;
+    --isc-header-h: 60px;
+  }
+}
+
+html {
+  scroll-padding-top: var(--isc-header-h);
+}
+
+/* ---------- Page wrapper: keeps the footer at the bottom ---------- */
+
+.pageouter {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--isc-light);
+}
+
+.pageouter > .pageinner {
+  flex: 1 0 auto;
+}
+
+/* ---------- Header ---------- */
 
 #top_bar {
   position: sticky;
-  z-index: 130;
+  z-index: var(--isc-z-header);
   top: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 1rem;
+  gap: 16px;
   box-sizing: border-box;
   width: 100%;
-  min-height: 68px;
-  padding: 0.6rem max(1rem, calc((100vw - 1000px) / 2));
-  border: 0;
-  background: var(--game-header-navy);
+  height: var(--isc-header-h);
+  padding: 0 max(var(--isc-edge), env(safe-area-inset-right))
+    0 max(var(--isc-edge), env(safe-area-inset-left));
+  background: var(--isc-navy);
   box-shadow: 0 2px 8px rgb(22 40 63 / 15%);
-  color: var(--game-header-white);
+  color: var(--isc-white);
 }
 
 #navlogo {
@@ -32,11 +91,14 @@
   box-sizing: border-box;
   width: 90px;
   height: 50px;
-  margin: 0;
   padding: 3px;
   border-radius: 3px;
-  background: var(--game-header-white);
-  text-decoration: none;
+  background: var(--isc-white);
+}
+
+#navlogo:focus-visible {
+  outline: 3px solid var(--isc-white);
+  outline-offset: 2px;
 }
 
 #navlogo img {
@@ -52,12 +114,16 @@
   justify-self: center;
   min-width: 0;
   margin: 0;
-  color: var(--game-header-white);
-  font-size: 1.25rem;
+  color: var(--isc-white);
+  font-size: 20px;
   font-weight: 700;
+  line-height: 1.2;
   text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
+/* Hamburger: 44px tap target; the three bars are plain blocks (div or span) */
 #navhamburger {
   display: flex;
   grid-column: 3;
@@ -67,20 +133,23 @@
   justify-content: center;
   gap: 5px;
   box-sizing: border-box;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   margin: 0;
-  padding: 4px;
+  padding: 0;
   border: 0;
   border-radius: 4px;
   background: transparent;
   cursor: pointer;
 }
 
-#navhamburger:hover,
+#navhamburger:hover {
+  background: var(--isc-accent);
+}
+
 #navhamburger:focus-visible {
-  background: var(--game-header-accent);
-  outline: 2px solid var(--game-header-white);
+  background: var(--isc-accent);
+  outline: 3px solid var(--isc-white);
   outline-offset: 2px;
 }
 
@@ -92,90 +161,37 @@
   height: 3px;
   margin: 0;
   border-radius: 2px;
-  background: var(--game-header-white);
+  background: var(--isc-white);
   transition: transform 180ms ease, opacity 180ms ease;
 }
 
+/* Open state follows the accessible state; .change is kept for older markup */
+#navhamburger[aria-expanded="true"] .bar1,
 #navhamburger.change .bar1 {
   transform: translateY(8px) rotate(45deg);
 }
 
+#navhamburger[aria-expanded="true"] .bar2,
 #navhamburger.change .bar2 {
   opacity: 0;
 }
 
+#navhamburger[aria-expanded="true"] .bar3,
 #navhamburger.change .bar3 {
   transform: translateY(-8px) rotate(-45deg);
 }
 
-#navoverlay {
-  position: fixed;
-  z-index: 110;
-  inset: 0;
-  background: rgb(22 40 63 / 45%);
-}
-
-#navmenu {
-  position: fixed;
-  z-index: 120;
-  top: 80px;
-  right: max(12px, calc((100vw - 1000px) / 2));
-  box-sizing: border-box;
-  width: min(420px, calc(100vw - 24px));
-  max-height: calc(100vh - 96px);
-  overflow: auto;
-  padding: 1rem;
-  border: 1px solid var(--game-header-border);
-  border-radius: 4px;
-  background: var(--game-header-white);
-  box-shadow: 0 12px 32px rgb(22 40 63 / 18%);
-  color: var(--game-header-text);
-  text-align: left;
-}
-
-#navmenu h3 {
-  margin: 0 0 0.75rem;
-  color: var(--game-header-navy);
-  font-size: 1.2rem;
-  font-weight: 700;
-}
-
-#navmenu hr {
-  border: 0;
-  border-top: 1px solid var(--game-header-border);
-}
-
-#navmenu .game-menu-action,
-#navmenu .btn {
-  display: block;
-  width: 100%;
-  margin: 0.35rem 0;
-  padding: 0.65rem 0.8rem;
-  border: 1px solid var(--game-header-border);
-  border-radius: 4px;
-  background: var(--game-header-white);
-  color: var(--game-header-navy);
-  font: inherit;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-#navmenu .game-menu-action:hover,
-#navmenu .game-menu-action:focus-visible,
-#navmenu .btn:hover,
-#navmenu .btn:focus-visible {
-  border-color: var(--game-header-accent);
-  background: var(--game-header-accent);
-  color: var(--game-header-white);
-  outline: none;
+@media (prefers-reduced-motion: reduce) {
+  #navhamburger .bar1,
+  #navhamburger .bar2,
+  #navhamburger .bar3 {
+    transition: none;
+  }
 }
 
 @media (max-width: 600px) {
   #top_bar {
-    min-height: 60px;
-    gap: 0.5rem;
-    padding: 0.5rem 0.75rem;
+    gap: 8px;
   }
 
   #navlogo {
@@ -184,11 +200,136 @@
   }
 
   #navtitle {
-    font-size: 1.1rem;
+    font-size: 18px;
   }
+}
 
+/* ---------- Menu ---------- */
+
+#navoverlay {
+  position: fixed;
+  z-index: var(--isc-z-overlay);
+  inset: 0;
+  background: rgb(22 40 63 / 45%);
+}
+
+#navmenu {
+  position: fixed;
+  z-index: var(--isc-z-menu);
+  top: calc(var(--isc-header-h) + 12px);
+  right: var(--isc-edge);
+  box-sizing: border-box;
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100vh - var(--isc-header-h) - 36px);
+  max-height: calc(100dvh - var(--isc-header-h) - 36px);
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--isc-border);
+  border-radius: 4px;
+  background: var(--isc-white);
+  box-shadow: 0 12px 32px rgb(22 40 63 / 18%);
+  color: var(--isc-text);
+  text-align: left;
+}
+
+#navmenu h3 {
+  margin: 0 0 12px;
+  color: var(--isc-navy);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+#navmenu hr {
+  border: 0;
+  border-top: 1px solid var(--isc-border);
+}
+
+#navmenu .game-menu-action {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 10px 13px;
+  border: 1px solid var(--isc-border);
+  border-radius: 4px;
+  background: var(--isc-white);
+  color: var(--isc-navy);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#navmenu .game-menu-action:hover,
+#navmenu .game-menu-action:focus-visible {
+  border-color: var(--isc-accent);
+  background: var(--isc-accent);
+  color: var(--isc-white);
+}
+
+#navmenu .game-menu-action:focus-visible {
+  outline: 3px solid var(--isc-navy);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
   #navmenu {
-    top: 72px;
     right: 12px;
   }
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px 20px;
+  background: var(--isc-navy);
+  color: var(--isc-white);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.linkedin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--isc-white);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.linkedin-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.linkedin-link:focus-visible {
+  outline: 3px solid var(--isc-white);
+  outline-offset: 3px;
+}
+
+.linkedin-icon {
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 3px;
+  background: #0a66c2; /* LinkedIn brand blue */
+  color: var(--isc-white);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
 }

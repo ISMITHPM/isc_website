@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Apps for Android by Ian Smith Consulting"
+    />
+    <title>Android Apps | Ian Smith Consulting</title>
+    <link rel="icon" type="image/png" href="isc_images/isc_favicon.png" />
+    <link rel="stylesheet" href="isc_css/styles.css" />
+
+    <style>
+      ul.tick-list {
+        list-style: none;
+        margin: 1rem 0 0;
+        padding: 0;
+      }
+
+      ul.tick-list li {
+        position: relative;
+        padding-left: 1.8rem;
+      }
+
+      ul.tick-list li::before {
+        position: absolute;
+        left: 0;
+        color: green;
+        content: "✓";
+        font-weight: bold;
+      }
+
+      a.download-button,
+      a.download-button:visited {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        margin-top: 0.35rem;
+        padding: 0.4rem 0.4rem;
+        border: 1px solid #2563eb;
+        border-radius: 6px;
+        background-color: #2563eb;
+        color: #fff;
+        font-weight: 700;
+        line-height: 1.2;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      a.download-button:hover {
+        border-color: #1d4ed8;
+        background-color: #1d4ed8;
+        color: #fff;
+        transform: translateY(-1px);
+      }
+
+      a.download-button:focus-visible {
+        outline: 3px solid #93c5fd;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <img
+          src="isc_images/isclogo.svg"
+          alt="Ian Smith Consulting logo"
+          class="site-logo"
+        />
+        <h1>Ian Smith Consulting</h1>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <details class="showcase-menu">
+            <summary>Showcase</summary>
+            <div class="showcase-dropdown">
+              <a href="excel-solutions.html">Excel Solutions</a>
+              <a href="chrome-extensions.html">Chrome Extensions</a>
+              <a href="commuting-computing.html">Commuting Computing</a>
+              <a href="android-apps.html">Android Apps</a>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section>
+        <h2>Android Apps</h2>
+        <p>
+          Recently started to explore building apps for some of my creations.
+        </p>
+        <ul class="tick-list">
+          <li>Exactly the same code, regardless of platfrom</li>
+          <li>These will soon be available in Googles Play Store</li>
+        </ul>
+      </section>
+
+      <section class="project-grid" aria-label="Excel Solutions examples">
+        <article class="project-card">
+          <div class="project-card-content">
+            <h3>Sudoku</h3>
+            <p>A classic brain exercise for the quiet moments.</p>
+            <img
+              class="project-card-image"
+              src="isc_images/sudoku.png"
+              alt="Image for Sudoku aoo"
+            />
+
+            <p>
+              Give your brain a little workout with Sudoku puzzles you can play
+              right in your browser. No interent connection needed to run!
+            </p>
+            <p>Get it from the Play Store soon</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-content">
+            <h3>Tic Tac Toe</h3>
+            <p>This is just the simple classic game you know and love</p>
+            <img
+              class="project-card-image"
+              src="isc_images/tictactoe.png"
+              alt="Image for Tic-Tac-Toe app"
+            />
+
+            <p>
+              This version is beatable (on the lower levels). Future versions
+              will have bigger grids and more features - like my Chrome
+              Extension.
+            </p>
+            <p>Get it from the Play Store soon</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-content">
+            <h3>Coming Soon</h3>
+            <p>Time and inspiration will tell whats next</p>
+            <img
+              class="project-card-image"
+              src="isc_images/android-placeholder.svg"
+              alt="Placeholder image for my next app"
+            />
+
+            <p>ISC Android Apps will span work and fun, watch this space!</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>&copy; 2026 Ian Smith Consulting</div>
+      <div class="footer-contact">
+        <a
+          class="linkedin-link"
+          href="https://www.linkedin.com/in/iansmithpm/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit Ian Smith's LinkedIn profile"
+        >
+          <span class="linkedin-icon" aria-hidden="true">in</span>
+          <span>LinkedIn</span>
+        </a>
+        <span>ABN: 77 437 740 187</span>
+      </div>
+    </footer>
+  </body>
+</html>

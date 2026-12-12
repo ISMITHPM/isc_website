@@ -1,0 +1,394 @@
+/* Sudoku | Ian Smith Consulting
+   Game styles only. Header, menu shell, page wrapper, footer and the --isc-* tokens
+   come from ../../isc_css/game-header.css. */
+
+:root {
+  --sd-conflict: #b33b45;
+  --sd-alt: #eef2f4;      /* shading of alternate 3x3 boxes */
+  --sd-active: #dbe8e6;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--isc-light);
+  color: var(--isc-text);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h2,
+h3 {
+  color: var(--isc-navy);
+}
+
+/* ---------- Layout ---------- */
+
+.pageinner {
+  width: 100%;
+  max-width: var(--isc-content-width);
+  margin: 0 auto;
+  padding: 12px var(--isc-gutter) 32px;
+}
+
+/* One column that sizes itself so the whole game fits the screen height */
+.game {
+  display: grid;
+  gap: 10px;
+  width: clamp(min(100%, 320px), 68vh, min(100%, 680px));
+  margin: 0 auto;
+}
+
+/* ---------- Buttons ---------- */
+
+.pick,
+.tool {
+  min-height: 44px;
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--isc-control);
+  border-radius: 4px;
+  background: var(--isc-white);
+  color: var(--isc-navy);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pick:hover,
+.tool:hover:not(:disabled) {
+  border-color: var(--isc-accent);
+  background: var(--isc-tint);
+}
+
+.pick:focus-visible,
+.tool:focus-visible,
+.close:focus-visible {
+  outline: 3px solid var(--isc-navy);
+  outline-offset: 2px;
+}
+
+.pick[aria-pressed="true"],
+.pick[aria-pressed="true"]:hover,
+.tool.primary {
+  border-color: var(--isc-accent);
+  background: var(--isc-accent);
+  color: var(--isc-white);
+}
+
+.tool[aria-pressed="true"],
+.tool[aria-pressed="true"]:hover:not(:disabled) {
+  border-color: var(--isc-navy);
+  background: var(--isc-navy);
+  color: var(--isc-white);
+}
+
+.tool.primary:hover {
+  border-color: var(--isc-navy);
+  background: var(--isc-navy);
+}
+
+.tool:disabled {
+  border-color: var(--isc-border);
+  color: #6b7a85;
+  cursor: not-allowed;
+}
+
+/* ---------- Number picker ---------- */
+
+.selector {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+}
+
+.pick {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 52px;
+  padding: 2px 0;
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.pick .count {
+  display: none;
+  color: var(--isc-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.show-counts .pick .count {
+  display: block;
+}
+
+.pick[aria-pressed="true"] .count {
+  color: var(--isc-white);
+}
+
+.pick.done:not([aria-pressed="true"]) {
+  background: var(--isc-tint);
+  color: #55655f;
+}
+
+/* ---------- Board ---------- */
+
+.board {
+  display: grid;
+  grid-template-rows: repeat(9, 1fr);
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 3px solid var(--isc-navy);
+  background: var(--isc-white);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  min-height: 0;
+}
+
+.cell {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--isc-border);
+  border-bottom: 1px solid var(--isc-border);
+  border-radius: 0;
+  background: var(--isc-white);
+  color: var(--isc-navy);
+  font: 600 clamp(16px, 6cqi, 40px) / 1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  cursor: pointer;
+}
+
+.row:last-child .cell {
+  border-bottom: 0;
+}
+
+.cell:last-child {
+  border-right: 0;
+}
+
+.cell.box-r {
+  border-right: 2px solid var(--isc-navy);
+}
+
+.cell.box-b {
+  border-bottom: 2px solid var(--isc-navy);
+}
+
+.cell.alt {
+  background: var(--sd-alt);
+}
+
+.cell.user {
+  color: var(--isc-accent);
+}
+
+.cell.same {
+  background: var(--isc-accent);
+  color: var(--isc-white);
+}
+
+.cell.active {
+  box-shadow: inset 0 0 0 3px var(--isc-accent);
+}
+
+.cell.conflict {
+  color: var(--sd-conflict);
+  box-shadow: inset 0 0 0 2px var(--sd-conflict);
+}
+
+.cell.same.conflict {
+  background: var(--sd-conflict);
+  color: var(--isc-white);
+}
+
+.cell:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--isc-navy);
+  outline-offset: -3px;
+}
+
+.board.solved {
+  border-color: var(--isc-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .board.solved {
+    animation: solved 0.6s ease-out;
+  }
+}
+
+@keyframes solved {
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+/* ---------- Actions and status ---------- */
+
+/* Five buttons: 3 + 2 on a narrow board, one row when there is room */
+.game {
+  container-type: inline-size;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.actions .tool {
+  min-width: 0;
+}
+
+.actions .primary {
+  grid-column: span 2;
+}
+
+@container (min-width: 520px) {
+  .actions {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .actions .primary {
+    grid-column: auto;
+  }
+}
+
+.levellabel,
+.status {
+  margin: 0;
+}
+
+.levellabel {
+  color: #4d5c66;
+  font-size: 0.95rem;
+}
+
+.status {
+  min-height: 1.5em;
+  font-weight: 700;
+  color: var(--isc-navy);
+}
+
+.status.is-solved {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--isc-navy);
+  color: var(--isc-white);
+  text-align: center;
+}
+
+/* ---------- Menu contents (shell is styled by game-header.css) ---------- */
+
+#navmenu fieldset {
+  min-width: 0;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+}
+
+#navmenu legend {
+  margin: 0 0 4px;
+  padding: 0;
+  color: var(--isc-navy);
+  font-weight: 700;
+}
+
+#navmenu .opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+#navmenu .opt input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--isc-accent);
+}
+
+#navmenu .hint {
+  margin: 0;
+  color: #4d5c66;
+  font-size: 0.9rem;
+}
+
+/* ---------- About dialog ---------- */
+
+dialog {
+  width: min(720px, calc(100vw - 24px));
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: 1px solid var(--isc-border);
+  border-radius: 6px;
+  background: var(--isc-white);
+  box-shadow: 0 16px 40px rgb(22 40 63 / 22%);
+  color: var(--isc-text);
+}
+
+dialog::backdrop {
+  background: rgb(22 40 63 / 55%);
+}
+
+.dialog-body {
+  position: relative;
+  padding: 20px;
+}
+
+.dialog-body h2 {
+  margin: 0 40px 12px 0;
+  font-size: 1.4rem;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--isc-border);
+  border-radius: 4px;
+  background: var(--isc-light);
+  color: var(--isc-navy);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:hover {
+  border-color: var(--isc-accent);
+  background: var(--isc-accent);
+  color: var(--isc-white);
+}
+
+dialog summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+dialog a {
+  color: var(--isc-accent);
+}

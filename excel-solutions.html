@@ -10,7 +10,64 @@
     <title>Excel Solutions | Ian Smith Consulting</title>
     <link rel="icon" type="image/png" href="isc_images/isc_favicon.png" />
     <link rel="stylesheet" href="isc_css/styles.css" />
+
+    <style>
+      ul.tick-list {
+        list-style: none;
+        margin: 1rem 0 0;
+        padding: 0;
+      }
+
+      ul.tick-list li {
+        position: relative;
+        padding-left: 1.8rem;
+      }
+
+      ul.tick-list li::before {
+        position: absolute;
+        left: 0;
+        color: green;
+        content: "✓";
+        font-weight: bold;
+      }
+
+      a.download-button,
+      a.download-button:visited {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        margin-top: 0.35rem;
+        padding: 0.4rem 0.4rem;
+        border: 1px solid #2563eb;
+        border-radius: 6px;
+        background-color: #2563eb;
+        color: #fff;
+        font-weight: 700;
+        line-height: 1.2;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      a.download-button:hover {
+        border-color: #1d4ed8;
+        background-color: #1d4ed8;
+        color: #fff;
+        transform: translateY(-1px);
+      }
+
+      a.download-button:focus-visible {
+        outline: 3px solid #93c5fd;
+        outline-offset: 3px;
+      }
+    </style>
   </head>
+
   <body>
     <header class="site-header">
       <div class="header-inner">
@@ -25,11 +82,10 @@
           <details class="showcase-menu">
             <summary>Showcase</summary>
             <div class="showcase-dropdown">
+              <a href="excel-solutions.html">Excel Solutions</a>
               <a href="chrome-extensions.html">Chrome Extensions</a>
               <a href="commuting-computing.html">Commuting Computing</a>
-              <a href="excel-solutions.html" aria-current="page"
-                >Excel Solutions</a
-              >
+              <a href="android-apps.html">Android Apps</a>
             </div>
           </details>
         </nav>
@@ -38,40 +94,91 @@
     <main>
       <section>
         <h2>Excel Solutions</h2>
-        <p>More information about Excel Solutions is coming soon.</p>
+        <p>
+          Explore practical Excel solutions designed to make everyday tasks
+          easier. From time-saving tools to useful templates, find ways to work
+          smarter with spreadsheets.
+        </p>
+        <p>My personal mission is to deliver easy to use solutions with:</p>
+        <ul class="tick-list">
+          <li>
+            Structured data, understandable formula and built in configuration
+            options for you
+          </li>
+          <li>Modern dynamic formulas and functions</li>
+          <li>Power Automation & Office Scripts where needed</li>
+          <li>
+            VBA/Macros as a last resort where the client may not have the latest
+            tools available
+          </li>
+        </ul>
       </section>
       <section class="project-grid" aria-label="Excel Solutions examples">
         <article class="project-card">
-          <img
-            class="project-card-image"
-            src="isc_images/project-placeholder.svg"
-            alt="Placeholder image for Solution 1"
-          />
           <div class="project-card-content">
-            <h3>Solution 1</h3>
-            <p>Placeholder description for Solution 1.</p>
+            <h3>Small Project Kanban</h3>
+            <p>Designed for projects and teamwork for your business or home.</p>
+            <img
+              class="project-card-image"
+              src="isc_images/smallprojectkanban.png"
+              alt="Image for Small Project Kanban Excel"
+            />
+
+            <p>
+              Download the sample to see how a family can use it to plan their
+              budget together, then use it for your own projects.
+            </p>
+            <p>
+              <a
+                href="https://iansmithconsulting.com.au/downloads/smallprojectkanban.xlsx"
+                download="smallprojectkanban.xlsx"
+                class="download-button"
+                >Download Excel (.xlsx)</a
+              >
+            </p>
           </div>
         </article>
+
         <article class="project-card">
-          <img
-            class="project-card-image"
-            src="isc_images/project-placeholder.svg"
-            alt="Placeholder image for Solution 2"
-          />
           <div class="project-card-content">
-            <h3>Solution 2</h3>
-            <p>Placeholder description for Solution 2.</p>
+            <h3>Cashflow Projections</h3>
+            <p>
+              Made for small businesses but great for your home budget planning.
+            </p>
+            <img
+              class="project-card-image"
+              src="isc_images/13weekcashflow.png"
+              alt="Placeholder image for Solution 1"
+            />
+
+            <p>
+              Make a budget based on your actual income and expenses then keep
+              an eye on what actually happens so you know your budget is working
+              or you need to adjust it.
+            </p>
+            <p>
+              <a
+                href="https://iansmithconsulting.com.au/downloads/13weekcashflow.xlsx"
+                download="13weekcashflow.xlsx"
+                class="download-button"
+              >
+                Download Excel (.xlsx)
+              </a>
+            </p>
           </div>
         </article>
+
         <article class="project-card">
-          <img
-            class="project-card-image"
-            src="isc_images/project-placeholder.svg"
-            alt="Placeholder image for Solution 3"
-          />
           <div class="project-card-content">
-            <h3>Solution 3</h3>
-            <p>Placeholder description for Solution 3.</p>
+            <h3>Coming Soon</h3>
+            <p>More practical, easy to use Excel solutions for everyday use.</p>
+            <img
+              class="project-card-image"
+              src="isc_images/excel-placeholder.svg"
+              alt="Placeholder image for my next excel tool"
+            />
+
+            <p>For everyday use or to demonstrate more advanced features</p>
           </div>
         </article>
       </section>

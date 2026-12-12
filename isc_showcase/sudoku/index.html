@@ -1,195 +1,187 @@
 <!doctype html>
-<html xmlns="https://www.w3.org/1999/xhtml" lang="en">
+<html lang="en-AU">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="icon"
-      href="../../isc_images/isc_favicon.png"
-      sizes="16x16"
-      type="image/png"
+    <meta
+      name="description"
+      content="Play Sudoku by Ian Smith Consulting: three levels, every puzzle has one solution."
     />
-    <link
-      rel="stylesheet"
-      media="screen"
-      type="text/css"
-      href="./assets/site.css"
-    />
-    <link rel="stylesheet" href="./assets/isc-theme.css" />
-    <link rel="stylesheet" href="../../isc_css/game-header.css" />
-    <title id="sitetitle">Something</title>
+    <title>Sudoku | Ian Smith Consulting</title>
+    <link rel="icon" href="../../isc_images/isc_favicon.png" type="image/png" />
+    <link href="./assets/sudoku.css" rel="stylesheet" />
+    <link href="../../isc_css/game-header.css" rel="stylesheet" />
   </head>
 
   <body>
-    <!--  header                                     -->
-    <header id="top_bar">
-      <a
-        id="navlogo"
-        href="../../commuting-computing.html"
-        aria-label="Back to Commuting Computing"
-      >
-        <img src="../../isc_images/isclogo.svg" alt="Ian Smith Consulting" />
-      </a>
-      <div id="navtitle">Something</div>
-      <button
-        id="navhamburger"
-        type="button"
-        aria-controls="navmenu"
-        aria-expanded="true"
-        aria-label="Close menu"
-      >
-        <div class="bar1"></div>
-        <div class="bar2"></div>
-        <div class="bar3"></div>
-      </button>
-    </header>
-
-    <!-- loader                                                          -->
-    <div id="overlay"><img id="loader" src="./assets/loader.gif" /></div>
-
-    <!--  MENU                                                           -->
-    <div id="navoverlay" aria-hidden="false" style="display: block">
-      <nav id="navmenu" aria-label="Sudoku menu" style="display: block">
-        <h3>Menu</h3>
-        <hr />
-
-        <!-- site specifics ------------------------------------------------------------------->
-        <label class="radiobox" onclick="changelevel()"
-          >Easy<input type="radio" name="radio1" id="rdoeasy" />
-          <span class="radiomark"></span
-        ></label>
-        <label class="radiobox" onclick="changelevel()"
-          >Normal<input type="radio" name="radio1" id="rdonormal" />
-          <span class="radiomark"></span
-        ></label>
-        <label class="radiobox" onclick="changelevel()"
-          >Hard<input type="radio" name="radio1" id="rdohard" />
-          <span class="radiomark"></span
-        ></label>
-        <!-- options -->
-        <hr />
-
-        <label class="checkbox" onclick="changehelpers()"
-          >Show Same<input type="checkbox" id="chksame" />
-          <span class="checkmark"></span>
-        </label>
-
-        <label class="checkbox" onclick="changehelpers()"
-          >Count Used<input type="checkbox" id="chkcount" />
-          <span class="checkmark"></span>
-        </label>
-
-        <hr />
-
-        <div id="controls"></div>
-      </nav>
-    </div>
-
-    <!-- back to top                                               -->
-    <div
-      id="btn_btt"
-      class="backtotop"
-      onclick="topFunction()"
-      style="display: none"
-    >
-      <div class="btt_inner">
-        <div class="arrowup"></div>
-        <p class="centerme">Back To Top</p>
-      </div>
-    </div>
-
-    <!-- Landing page html code-->
-    <section class="first-section">
-      <div class="selector-container" id="selector"></div>
-    </section>
-    <div class="sudoku-container container"></div>
-
-    <div class="undobutton" id="undobutton" onclick="undomove()">Undo</div>
-
-    <div class="levellabel" id="levellabel">Level: normal</div>
-    <section class="aboutpopup" style="display: none" id="aboutpopup">
-      <!-- include in each page as a popup -->
-
-      <div class="closex" onclick="showabout()">X</div>
-
-      <h1>About: SUDOKU</h1>
-      <p></p>
-      <ul>
-        <strong>Version V0.5 Prototype: SUDOKU</strong>
-        <li>Adding an Undo button.</li>
-        <li>Responsive fixes - Desktop.</li>
-      </ul>
-
-      <hr />
-
-      <ul>
-        <strong>Backlog</strong>
-        <li>Adding: 'Trial Values.</li>
-        <li>Fixing: validate on input and celebrate at end</li>
-      </ul>
-
-      <hr />
-
-      <ul>
-        <strong>Version V0.4 Prototype: SUDOKU</strong>
-        <li>Helpers now optional: Helpers made the game too easy.</li>
-        <li>All option choices stored locally.</li>
-      </ul>
-
-      <ul>
-        <strong>Version V0.3 Prototype: SUDOKU</strong>
-        <li>Ease of use - added helper to count as each value used.</li>
-        <li>Ease of use - added helper to highlight selected values.</li>
-      </ul>
-
-      <ul>
-        <strong>Version V0.2 Prototype: SUDOKU</strong>
-        <li>Ease of use - added selector buttons.</li>
-        <li>Touch screen rather than value entry</li>
-      </ul>
-
-      <ul>
-        <strong>Version V0.1 Prototype: SUDOKU</strong>
-        <li>Reasonably responsive design (mobile first).</li>
-        <li>Standard features imported from previous works.</li>
-      </ul>
-
-      <ul>
-        <strong>Credits</strong>
-        <li>JQuery 3.3.1.min.js: <a href="https://jquery.com/">Website</a></li>
-        <li>This site: <a href="../../index.html">Ian Smith Consulting</a></li>
-      </ul>
-    </section>
-
-    <footer class="site-footer" id="game-footer">
-      <div>&copy; 2026 Ian Smith Consulting</div>
-      <div class="footer-contact">
+    <div class="pageouter">
+      <header id="top_bar">
         <a
-          class="linkedin-link"
-          href="https://www.linkedin.com/in/iansmithpm/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Visit Ian Smith's LinkedIn profile"
+          id="navlogo"
+          href="../../commuting-computing.html"
+          aria-label="Back to Commuting Computing"
         >
-          <span class="linkedin-icon" aria-hidden="true">in</span>
-          <span>LinkedIn</span>
+          <img src="../../isc_images/isclogo.svg" alt="Ian Smith Consulting" />
         </a>
-        <span>ABN: 77 437 740 187</span>
+        <div id="navtitle">Sudoku</div>
+        <button
+          id="navhamburger"
+          type="button"
+          aria-controls="navmenu"
+          aria-expanded="false"
+          aria-label="Open menu"
+        >
+          <span class="bar1"></span>
+          <span class="bar2"></span>
+          <span class="bar3"></span>
+        </button>
+      </header>
+
+      <div id="navoverlay" aria-hidden="true" style="display: none">
+        <nav id="navmenu" aria-label="Sudoku menu" style="display: none">
+          <h3>New Game</h3>
+
+          <fieldset>
+            <legend>Level</legend>
+            <label class="opt">
+              <input type="radio" name="level" value="easy" /> Easy
+            </label>
+            <label class="opt">
+              <input type="radio" name="level" value="normal" /> Normal
+            </label>
+            <label class="opt">
+              <input type="radio" name="level" value="hard" /> Hard
+            </label>
+            <p class="hint">Applies when you press Start.</p>
+          </fieldset>
+
+          <hr />
+
+          <fieldset>
+            <legend>Helpers</legend>
+            <label class="opt">
+              <input type="checkbox" id="opt-conflicts" /> Show conflicts
+            </label>
+            <label class="opt">
+              <input type="checkbox" id="opt-same" /> Show same
+            </label>
+            <label class="opt">
+              <input type="checkbox" id="opt-counts" /> Count used
+            </label>
+            <label class="opt">
+              <input type="checkbox" id="opt-sound" /> Sound
+            </label>
+          </fieldset>
+
+          <hr />
+
+          <button class="game-menu-action" type="button" data-action="newGame">
+            Start
+          </button>
+          <button class="game-menu-action" type="button" data-action="about">
+            About Sudoku
+          </button>
+        </nav>
       </div>
-    </footer>
 
-    <!-- local copy of jquery                     -->
-    <script type="text/javascript" src="./assets/jquery-3.3.1.min.js"></script>
+      <main class="pageinner">
+        <div class="game">
+          <div class="selector" id="selector" role="group" aria-label="Number to place">
+            <button type="button" class="pick" data-pick="1" aria-pressed="false"><span class="digit">1</span><span class="count" aria-hidden="true">0</span></button>
+            <button type="button" class="pick" data-pick="2" aria-pressed="false"><span class="digit">2</span><span class="count" aria-hidden="true">0</span></button>
+            <button type="button" class="pick" data-pick="3" aria-pressed="false"><span class="digit">3</span><span class="count" aria-hidden="true">0</span></button>
+            <button type="button" class="pick" data-pick="4" aria-pressed="false"><span class="digit">4</span><span class="count" aria-hidden="true">0</span></button>
+            <button type="button" class="pick" data-pick="5" aria-pressed="false"><span class="digit">5</span><span class="count" aria-hidden="true">0</span></button>
+            <button type="button" class="pick" data-pick="6" aria-pressed="false"><span class="digit">6</span><span class="count" aria-hidden="true">0</span></button>
+            <button type="button" class="pick" data-pick="7" aria-pressed="false"><span class="digit">7</span><span class="count" aria-hidden="true">0</span></button>
+            <button type="button" class="pick" data-pick="8" aria-pressed="false"><span class="digit">8</span><span class="count" aria-hidden="true">0</span></button>
+            <button type="button" class="pick" data-pick="9" aria-pressed="false"><span class="digit">9</span><span class="count" aria-hidden="true">0</span></button>
+          </div>
 
-    <!-- set titles and versions for this website -->
-    <script type="text/javascript" src="./assets/sitetitles.js"></script>
+          <div class="board" id="board" role="grid" aria-label="Sudoku board"></div>
 
-    <!-- scroll function listenersw etc           -->
-    <script type="text/javascript" src="./assets/standard.js"></script>
+          <div class="actions">
+            <button type="button" class="tool" data-pick="clear" aria-pressed="false">Clear</button>
+            <button type="button" class="tool" id="undo" data-action="undo" disabled>Undo</button>
+            <button type="button" class="tool" id="redo" data-action="redo" disabled>Redo</button>
+            <button type="button" class="tool" id="eraseall" data-action="eraseAll" disabled>Erase all</button>
+            <button type="button" class="tool primary" data-action="newGame">New game</button>
+          </div>
 
-    <!-- site specific scripts                    -->
-    <script type="text/javascript" src="./assets/site.js"></script>
+          <p class="levellabel" id="levellabel"></p>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </div>
+
+        <dialog id="about" aria-labelledby="about-title">
+          <div class="dialog-body">
+            <form method="dialog">
+              <button class="close" aria-label="Close">&times;</button>
+            </form>
+
+            <h2 id="about-title">About Sudoku</h2>
+            <p>
+              Fill every row, column and 3&times;3 box with the digits 1 to 9. Every puzzle has exactly one
+              solution, so you never need to guess.
+            </p>
+            <p>
+              Pick a number, then tap squares to place it. Tap a square that already holds that number to
+              clear it, or press <strong>Clear</strong> and tap any square you want to empty. <strong>Undo</strong>
+              steps back one move at a time and <strong>Redo</strong> steps forward again. <strong>Erase all</strong>
+              removes every move you have made and restarts the same puzzle. On a keyboard, move with the arrow keys, type 1&ndash;9 to place a number, and press
+              Backspace to clear. Ctrl+Z undoes and Ctrl+Y redoes. Your game is saved automatically on this device, so you
+              can close the page and carry on later.
+            </p>
+
+            <details>
+              <summary>Version history</summary>
+              <ul>
+                <li>
+                  <strong>V0.8</strong>: Clear (pick a square to empty), Redo, and Erase all (restart the same
+                  puzzle).
+                </li>
+                <li>
+                  <strong>V0.7</strong>: A game in progress is saved and restored when you return. The menu
+                  opens only when there is no game to resume.
+                </li>
+                <li>
+                  <strong>V0.6</strong>: Rewritten without jQuery. Every puzzle now has a single solution.
+                  Conflicts are checked for every entry, and finishing a puzzle is detected and celebrated.
+                  Keyboard play, undo for all entries, and a lighter, faster page.
+                </li>
+                <li><strong>V0.5</strong>: Undo button; desktop layout fixes.</li>
+                <li><strong>V0.4</strong>: Optional helpers; options remembered on this device.</li>
+                <li><strong>V0.3</strong>: Count used and highlight same numbers.</li>
+                <li><strong>V0.2</strong>: Number picker buttons for touch screens.</li>
+                <li><strong>V0.1</strong>: First prototype, mobile first.</li>
+              </ul>
+            </details>
+
+            <p>
+              A game by <a href="../../index.html">Ian Smith Consulting</a>.
+            </p>
+          </div>
+        </dialog>
+      </main>
+
+      <footer class="site-footer">
+        <div>&copy; 2026 Ian Smith Consulting</div>
+        <div class="footer-contact">
+          <a
+            class="linkedin-link"
+            href="https://www.linkedin.com/in/iansmithpm/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit Ian Smith’s LinkedIn profile"
+          >
+            <span class="linkedin-icon" aria-hidden="true">in</span>
+            <span>LinkedIn</span>
+          </a>
+          <span>ABN: 77 437 740 187</span>
+        </div>
+      </footer>
+    </div>
+
     <script src="../../isc_js/game-menu.js"></script>
+    <script src="./assets/sudoku.js"></script>
   </body>
 </html>

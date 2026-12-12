@@ -5,6 +5,11 @@
   --color-border: #dce3e8;
   --color-text: #273441;
   --color-accent: #4f817a;
+
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
@@ -21,7 +26,6 @@ body {
   position: sticky;
   z-index: 1000;
   top: 0;
-  box-sizing: border-box;
   padding: 14px 20px;
   border-bottom: 1px solid var(--color-border);
   background: var(--color-white);
@@ -49,7 +53,6 @@ h1 {
   font-size: 2.25rem;
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: 0;
 }
 
 .site-nav {
@@ -59,15 +62,20 @@ h1 {
   gap: 20px;
 }
 
-.site-nav a {
+.site-nav a,
+.showcase-menu summary {
   color: var(--color-navy);
   font-size: 0.95rem;
   font-weight: 700;
+}
+
+.site-nav a {
   text-decoration: none;
 }
 
 .site-nav a:hover,
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current="page"],
+.showcase-menu summary:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -77,10 +85,7 @@ h1 {
 }
 
 .showcase-menu summary {
-  color: var(--color-navy);
   cursor: pointer;
-  font-size: 0.95rem;
-  font-weight: 700;
   list-style: none;
 }
 
@@ -99,11 +104,6 @@ h1 {
   transform: rotate(45deg);
 }
 
-.showcase-menu summary:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 .showcase-dropdown {
   position: absolute;
   z-index: 1001;
@@ -114,7 +114,7 @@ h1 {
   min-width: 220px;
   padding: 8px;
   border: 1px solid var(--color-border);
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--color-white);
   box-shadow: 0 8px 20px rgb(22 40 63 / 15%);
 }
@@ -136,7 +136,6 @@ h1 {
 
 main {
   flex: 1;
-  box-sizing: border-box;
   width: 100%;
   max-width: 1000px;
   margin: 0 auto;
@@ -156,7 +155,7 @@ section {
 .project-card {
   overflow: hidden;
   border: 1px solid var(--color-border);
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--color-white);
 }
 
@@ -179,7 +178,6 @@ section {
 }
 
 .project-card-image--contain {
-  box-sizing: border-box;
   padding: 36px;
   background: var(--color-white);
   object-fit: contain;
@@ -216,9 +214,71 @@ p {
   line-height: 1.7;
 }
 
+section > p + p,
+.project-card-content p + p {
+  margin-top: 0.75rem;
+}
+
+ul.tick-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul.tick-list li {
+  position: relative;
+  padding-left: 1.8rem;
+  line-height: 1.6;
+}
+
+ul.tick-list li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #218739;
+  content: "✓";
+  font-weight: 800;
+}
+
+a.download-button,
+a.download-button:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 0.35rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--color-button);
+  border-radius: 6px;
+  background: var(--color-button);
+  color: var(--color-white);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+a.download-button:hover {
+  border-color: var(--color-button-hover);
+  background: var(--color-button-hover);
+  color: var(--color-white);
+  transform: translateY(-1px);
+}
+
+a.download-button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
 .site-footer {
   flex-shrink: 0;
-  box-sizing: border-box;
   padding: 16px 20px;
   background: var(--color-navy);
   color: var(--color-white);
@@ -255,7 +315,7 @@ p {
   place-items: center;
   border-radius: 3px;
   background: #0a66c2;
-  color: #fff;
+  color: var(--color-white);
   font-size: 0.8rem;
   font-weight: 700;
   line-height: 1;

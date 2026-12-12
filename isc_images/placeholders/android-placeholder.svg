@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title">
+  <title id="title">Project image placeholder</title>
+  <rect width="1600" height="900" fill="#e8f0ef"/>
+  <path d="M0 640 430 360l300 210 310-290 560 390v230H0Z" fill="#c7ddda"/>
+  <path d="m730 570 310-290 560 390v230H730Z" fill="#aecbc7"/>
+  <rect x="555" y="300" width="490" height="300" rx="18" fill="#fff" stroke="#16283f" stroke-width="12"/>
+  <path d="M555 380h490" stroke="#16283f" stroke-width="12"/>
+  <circle cx="600" cy="340" r="10" fill="#d68b48"/>
+  <circle cx="635" cy="340" r="10" fill="#659b91"/>
+  <circle cx="670" cy="340" r="10" fill="#d6b95e"/>
+  <path d="M620 475h360M620 520h270" stroke="#9db5b2" stroke-linecap="round" stroke-width="18"/>
+  <text x="800" y="700" fill="#16283f" font-family="Arial, sans-serif" font-size="42" text-anchor="middle">Image placeholder</text>
+</svg>

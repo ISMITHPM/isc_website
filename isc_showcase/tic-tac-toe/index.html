@@ -10,8 +10,6 @@
     <title>Tic-Tac-Toe | Ian Smith Consulting</title>
     <link rel="icon" href="../../isc_images/isc_favicon.png" type="image/png" />
     <link href="./assets/ttt.css" rel="stylesheet" />
-    <link href="./assets/tttMQ.css" rel="stylesheet" />
-    <link href="./assets/isc-theme.css" rel="stylesheet" />
     <link href="../../isc_css/game-header.css" rel="stylesheet" />
   </head>
 
@@ -33,199 +31,146 @@
           aria-expanded="false"
           aria-label="Open menu"
         >
-          <div class="bar1"></div>
-          <div class="bar2"></div>
-          <div class="bar3"></div>
+          <span class="bar1"></span>
+          <span class="bar2"></span>
+          <span class="bar3"></span>
         </button>
       </header>
 
       <div id="navoverlay" aria-hidden="true" style="display: none">
         <nav id="navmenu" aria-label="Tic-Tac-Toe menu" style="display: none">
           <h3>Game menu</h3>
-          <button
-            class="game-menu-action"
-            type="button"
-            onclick="
-              setGameMenuOpen(false);
-              showdisplays('start');
-            "
-          >
+          <button class="game-menu-action" id="menu-new-game" type="button">
             New game
           </button>
         </nav>
       </div>
 
       <div class="pageinner">
-        <section class="dropin" id="start" style="display: block">
-          <span class="close" onclick="closedisplays('start')">X</span>
+        <div class="backdrop" id="backdrop"></div>
 
-          <h2>New Game</h2>
+        <section
+          class="dropin"
+          id="start"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="start-title"
+        >
+          <button
+            type="button"
+            class="close"
+            id="close-start"
+            aria-label="Close and return to the game"
+            hidden
+          >
+            &times;
+          </button>
 
+          <h2 id="start-title">New game</h2>
           <p>Choose your opponent, who starts, and your piece.</p>
-
           <hr />
 
-          <div class="block">
-            <h3>Select game level:</h3>
+          <form id="new-game-form">
+            <fieldset>
+              <legend>Game level</legend>
+              <label class="radiobox">
+                Easy
+                <input type="radio" name="rdolevel" value="Easy" />
+                <span class="radiomark"></span>
+              </label>
+              <label class="radiobox">
+                Medium
+                <input type="radio" name="rdolevel" value="Medium" />
+                <span class="radiomark"></span>
+              </label>
+              <label class="radiobox">
+                Hard
+                <input type="radio" name="rdolevel" value="Hard" checked />
+                <span class="radiomark"></span>
+              </label>
+            </fieldset>
 
-            <label class="radiobox" onclick=""
-              >Easy
+            <fieldset>
+              <legend>Who starts?</legend>
+              <label class="radiobox">
+                Player
+                <input type="radio" name="rdofirst" value="player" />
+                <span class="radiomark"></span>
+              </label>
+              <label class="radiobox">
+                Computer
+                <input type="radio" name="rdofirst" value="computer" checked />
+                <span class="radiomark"></span>
+              </label>
+            </fieldset>
 
-              <input type="radio" id="rl1" name="rdolevel" />
+            <fieldset>
+              <legend>Your piece</legend>
+              <button
+                type="button"
+                class="box"
+                id="x"
+                data-mark="X"
+                aria-label="Play as X"
+                aria-pressed="true"
+              >
+                <span class="piece xpiece small" aria-hidden="true"></span>
+              </button>
+              <button
+                type="button"
+                class="box"
+                id="o"
+                data-mark="O"
+                aria-label="Play as O"
+                aria-pressed="false"
+              >
+                <span class="piece opiece small" aria-hidden="true"></span>
+              </button>
+            </fieldset>
 
-              <span class="radiomark"></span>
-            </label>
-
-            <label class="radiobox" onclick=""
-              >Medium
-
-              <input type="radio" id="rl2" name="rdolevel" />
-
-              <span class="radiomark"></span>
-            </label>
-
-            <label class="radiobox" onclick=""
-              >Hard
-
-              <input type="radio" id="rl3" name="rdolevel" checked="" />
-
-              <span class="radiomark"></span>
-            </label>
-
-            <h3>Who starts the first game?</h3>
-
-            <label class="radiobox" onclick=""
-              >Player
-
-              <input type="radio" id="rf1" name="rdofirst" value="1" />
-
-              <span class="radiomark"></span>
-            </label>
-
-            <label class="radiobox" onclick=""
-              >Computer
-
-              <input
-                type="radio"
-                id="rf2"
-                name="rdofirst"
-                value="2"
-                checked=""
-              />
-
-              <span class="radiomark"></span>
-            </label>
-
-            <h3>Select your piece:</h3>
-            <div
-              class="box"
-              id="x"
-              role="button"
-              tabindex="0"
-              aria-label="Choose X"
-              aria-pressed="false"
-              onclick="setFig(this.id)"
-              onkeydown="
-                if (event.key === 'Enter' || event.key === ' ') {
-                  event.preventDefault();
-                  setFig(this.id);
-                }
-              "
-            >
-              <div class="piece xpiece small"></div>
-            </div>
-            <div
-              class="box"
-              id="o"
-              role="button"
-              tabindex="0"
-              aria-label="Choose O"
-              aria-pressed="false"
-              onclick="setFig(this.id)"
-              onkeydown="
-                if (event.key === 'Enter' || event.key === ' ') {
-                  event.preventDefault();
-                  setFig(this.id);
-                }
-              "
-            >
-              <div class="piece opiece small"></div>
-            </div>
-
-            <button
-              class="maincta"
-              id="start-new-game"
-              type="button"
-              disabled
-              onclick="startNewGame()"
-            >
-              Start New Game
+            <button class="maincta" id="start-new-game" type="submit">
+              Start game
             </button>
-          </div>
+          </form>
         </section>
 
-        <!-- content here -->
+        <main id="mainsection">
+          <p class="status" id="status" role="status" aria-live="polite">
+            Choose your options to start.
+          </p>
 
-        <div id="mainsection">
-          <div class="gcontainer">
-            <div class="grow">
-              <div id="c1" onclick="icon(this.id)" class="game-field"></div>
-
-              <div id="c2" onclick="icon(this.id)" class="game-field"></div>
-
-              <div id="c3" onclick="icon(this.id)" class="game-field"></div>
-            </div>
-
-            <div class="grow">
-              <div id="c4" onclick="icon(this.id)" class="game-field"></div>
-
-              <div id="c5" onclick="icon(this.id)" class="game-field"></div>
-
-              <div id="c6" onclick="icon(this.id)" class="game-field"></div>
-            </div>
-
-            <div class="grow">
-              <div id="c7" onclick="icon(this.id)" class="game-field"></div>
-
-              <div id="c8" onclick="icon(this.id)" class="game-field"></div>
-
-              <div id="c9" onclick="icon(this.id)" class="game-field"></div>
-            </div>
+          <div class="gcontainer" id="board" role="group" aria-label="Game board">
+            <button type="button" class="game-field" id="c1" aria-label="Row 1, column 1, empty" aria-disabled="true"></button>
+            <button type="button" class="game-field" id="c2" aria-label="Row 1, column 2, empty" aria-disabled="true"></button>
+            <button type="button" class="game-field" id="c3" aria-label="Row 1, column 3, empty" aria-disabled="true"></button>
+            <button type="button" class="game-field" id="c4" aria-label="Row 2, column 1, empty" aria-disabled="true"></button>
+            <button type="button" class="game-field" id="c5" aria-label="Row 2, column 2, empty" aria-disabled="true"></button>
+            <button type="button" class="game-field" id="c6" aria-label="Row 2, column 3, empty" aria-disabled="true"></button>
+            <button type="button" class="game-field" id="c7" aria-label="Row 3, column 1, empty" aria-disabled="true"></button>
+            <button type="button" class="game-field" id="c8" aria-label="Row 3, column 2, empty" aria-disabled="true"></button>
+            <button type="button" class="game-field" id="c9" aria-label="Row 3, column 3, empty" aria-disabled="true"></button>
           </div>
 
-          <div class="gameover block" id="gameover" style="display: none">
-            <span id="gameovertext">Gameover</span>
+          <div class="actions" id="game-actions" hidden>
+            <button type="button" class="maincta" id="play-again">Play again</button>
+            <button type="button" class="secondary" id="change-settings">Change settings</button>
           </div>
 
-          <section class="notifications">
+          <section class="notifications" aria-label="Scores">
             <div class="scores">
-              <div class="label">
-                Lost:
-
-                <span class="score" id="computerscore">0</span>
-              </div>
-
-              <div class="label">
-                Won:
-
-                <span class="score" id="playerscore">0</span>
-              </div>
-
-              <div class="label">
-                Drawn:
-
-                <span class="score" id="drawscore">0</span>
-              </div>
-
-              <div class="label">
-                Level
-
-                <span class="score" id="level">Hard</span>
-              </div>
+              <div class="label">Lost: <span class="score" id="computerscore">0</span></div>
+              <div class="label">Won: <span class="score" id="playerscore">0</span></div>
+              <div class="label">Drawn: <span class="score" id="drawscore">0</span></div>
+              <div class="label">Level: <span class="score" id="level">Hard</span></div>
+            </div>
+            <div class="tools">
+              <button type="button" class="linkbtn" id="sound-toggle" aria-pressed="true">Sound: on</button>
+              <button type="button" class="linkbtn" id="reset-scores">Reset scores</button>
             </div>
           </section>
-        </div>
+        </main>
       </div>
+
       <footer class="site-footer">
         <div>&copy; 2026 Ian Smith Consulting</div>
         <div class="footer-contact">
@@ -234,7 +179,7 @@
             href="https://www.linkedin.com/in/iansmithpm/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Visit Ian Smith's LinkedIn profile"
+            aria-label="Visit Ian Smith’s LinkedIn profile"
           >
             <span class="linkedin-icon" aria-hidden="true">in</span>
             <span>LinkedIn</span>
@@ -244,11 +189,7 @@
       </footer>
     </div>
 
-    <div id="btn_btt" onclick="topFunction()" style="display: none"></div>
-
-    <script src="./assets/jquery.min.js"></script>
-    <script src="./assets/ttt.js"></script>
     <script src="../../isc_js/game-menu.js"></script>
-    <script src="./assets/tttgame.js"></script>
+    <script src="./assets/ttt.js"></script>
   </body>
 </html>
