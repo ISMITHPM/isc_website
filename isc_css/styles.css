@@ -5,6 +5,9 @@
   --color-border: #dce3e8;
   --color-text: #273441;
   --color-accent: #4f817a;
+  /* Button palette */
+  --color-button: #2563eb;
+  --color-button-hover: #1d4ed8;
 
 }
 
@@ -356,3 +359,9 @@ a.download-button:focus-visible {
     left: 0;
   }
 }
+
+.site-logo-link { display: block; flex: 0 0 auto; line-height: 0; }
+.site-logo-link:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; border-radius: 2px; }
+
+
+

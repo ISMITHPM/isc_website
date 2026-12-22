@@ -8,85 +8,28 @@
       content="Commuting Computing by Ian Smith Consulting"
     />
     <title>Commuting Computing | Ian Smith Consulting</title>
-    <link rel="icon" type="image/png" href="isc_images/isc_favicon.png" />
-    <link rel="stylesheet" href="isc_css/styles.css" />
-    <style>
-      ul.tick-list {
-        list-style: none;
-        margin: 1rem 0 0;
-        padding: 0;
-      }
+    <link rel="icon" type="image/svg+xml" href="../isc_images/ISC-favicon.svg" />
+    <link rel="stylesheet" href="../isc_css/styles.css" />
 
-      ul.tick-list li {
-        position: relative;
-        padding-left: 1.8rem;
-      }
-
-      ul.tick-list li::before {
-        position: absolute;
-        left: 0;
-        color: green;
-        content: "✓";
-        font-weight: bold;
-      }
-
-      a.download-button,
-      a.download-button:visited {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-
-        margin-top: 0.35rem;
-        padding: 0.4rem 0.4rem;
-        border: 1px solid #2563eb;
-        border-radius: 6px;
-        background-color: #2563eb;
-        color: #fff;
-        font-weight: 700;
-        line-height: 1.2;
-        text-align: center;
-        text-decoration: none;
-        cursor: pointer;
-        transition:
-          background-color 0.2s ease,
-          border-color 0.2s ease,
-          transform 0.2s ease;
-      }
-
-      a.download-button:hover {
-        border-color: #1d4ed8;
-        background-color: #1d4ed8;
-        color: #fff;
-        transform: translateY(-1px);
-      }
-
-      a.download-button:focus-visible {
-        outline: 3px solid #93c5fd;
-        outline-offset: 3px;
-      }
-    </style>
   </head>
 
   <body>
     <header class="site-header">
       <div class="header-inner">
-        <img
-          src="isc_images/isclogo.svg"
+        <a class="site-logo-link" href="../index.html" aria-label="Ian Smith Consulting home"><img
+          src="../isc_images/ISC-logo.svg"
           alt="Ian Smith Consulting logo"
           class="site-logo"
-        />
+        /></a>
         <h1>Ian Smith Consulting</h1>
-        <nav class="site-nav" aria-label="Main navigation">
-          <a href="index.html">Home</a>
-          <a href="showcase.html">Showcase</a>
-        </nav>
+        <nav class="site-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../my-showcase.html">My Showcase</a></nav>
       </div>
     </header>
     <main>
       <section>
         <h2>Commuting Computing</h2>
         <p>
-          This page showcases examples of web applications I built over the
+          This page showcases examples I built over the
           years during my morning commute. I used that time to better understand
           what the developers and CX designers on my projects were really
           talking about by building these simple examples.
@@ -109,12 +52,12 @@
             <p>Classic Tic-Tac-Toe against your computer</p>
             <a
               class="project-card-image-link"
-              href="isc_showcase/tic-tac-toe/index.html"
+              href="../isc_showcase/tic-tac-toe/index.html"
               aria-label="Open Tic-Tac-Toe"
             >
               <img
                 class="project-card-image"
-                src="isc_showcase/tic-tac-toe/assets/tic-tac-toe-illustration.svg"
+                src="../isc_showcase/tic-tac-toe/assets/Tic-Tac-Toe-web.svg"
                 alt="Illustration of a Tic-Tac-Toe board with Xs and Os"
               />
             </a>
@@ -124,7 +67,7 @@
             </p>
             <a
               class="project-card-link"
-              href="isc_showcase/tic-tac-toe/index.html"
+              href="../isc_showcase/tic-tac-toe/index.html"
             >
               Open Tic-Tac-Toe
             </a>
@@ -136,12 +79,12 @@
             <p>Classic Sudoku against your computer</p>
             <a
               class="project-card-image-link"
-              href="isc_showcase/sudoku/index.html"
+              href="../isc_showcase/sudoku/index.html"
               aria-label="Open Sudoku"
             >
               <img
                 class="project-card-image"
-                src="isc_showcase/sudoku/assets/sudoku-illustration.svg"
+                src="../isc_showcase/sudoku/assets/Sudoku-web.svg"
                 alt="Illustration of a Sudoku grid with numbered cells"
               />
             </a>
@@ -150,7 +93,7 @@
               Fill a 9×9 grid so every row, column and 3×3 box contains the
               digits 1 to 9 exactly once.
             </p>
-            <a class="project-card-link" href="isc_showcase/sudoku/index.html">
+            <a class="project-card-link" href="../isc_showcase/sudoku/index.html">
               Open Sudoku
             </a>
           </div>
@@ -162,12 +105,12 @@
             <p>Play classic checkers against the computer</p>
             <a
               class="project-card-image-link"
-              href="isc_showcase/checkers/index.html"
+              href="../isc_showcase/checkers/index.html"
               aria-label="Open Checkers"
             >
               <img
                 class="project-card-image"
-                src="isc_showcase/checkers/assets/checkers-illustration.svg"
+                src="../isc_showcase/checkers/assets/Checkers-web.svg"
                 alt="Illustration of a red and black checkers board"
               />
             </a>
@@ -177,7 +120,7 @@
             </p>
             <a
               class="project-card-link"
-              href="isc_showcase/checkers/index.html"
+              href="../isc_showcase/checkers/index.html"
             >
               Open Checkers
             </a>
@@ -190,7 +133,7 @@
             <p>Watch as rolling dice make patterns</p>
             <img
               class="project-card-image"
-              src="isc_showcase/probability/assets/dice-rolling.svg"
+              src="../isc_showcase/probability/assets/Probability-web.svg"
               alt="Red and black dice above the distribution of totals from 100 rolls"
             />
             <p>
@@ -206,7 +149,7 @@
             <p>Time and inspiration will tell whats next</p>
             <img
               class="project-card-image"
-              src="isc_images/webapp-placeholder.svg"
+              src="../isc_images/Commuting-Computing-placeholder.svg"
               alt="Coming soon web apps illustration"
             />
             <p>
@@ -236,3 +179,7 @@
     </footer>
   </body>
 </html>
+
+
+
+
