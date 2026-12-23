@@ -1,0 +1,91 @@
+.theme-section { background: #e5eddf; border-bottom: 1px solid var(--line); }
+.theme-section[hidden], #clear-theme[hidden], .recommendations .quote-card[hidden] { display: none; }
+.theme-browser { max-width: 960px; }
+.theme-picker {
+  margin-bottom: 20px;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid #c6d4c6;
+  border-radius: 16px;
+  background: #f4f7ef;
+}
+.theme-picker-label { font-weight: 700; color: var(--ink); }
+.theme-picker-hint { margin-top: 12px; color: var(--muted); font-size: 0.85rem; text-align: center; }
+.theme-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  margin-top: 12px;
+}
+.theme-option, .theme-controls button, #clear-theme {
+  font: inherit;
+  cursor: pointer;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+.theme-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  max-width: 100%;
+  padding: 5px 9px;
+  border-color: transparent;
+  border-radius: 9px;
+  background: transparent;
+  text-align: center;
+  line-height: 1.2;
+}
+.theme-weight-0 { font-size: 0.9rem; font-weight: 600; color: #405c60; }
+.theme-weight-1 { font-size: 1.05rem; font-weight: 650; color: #24675b; }
+.theme-weight-2 { font-size: 1.3rem; font-weight: 700; color: #25524b; }
+.theme-weight-3 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 750; color: var(--ink); }
+.theme-option:hover, .theme-option[aria-current="true"] { border-color: #80a497; background: #e1ece2; }
+.theme-option[aria-pressed="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.theme-option-count { font-size: 0.7rem; font-weight: 600; opacity: 0.8; }
+.theme-feature {
+  position: relative;
+  padding: clamp(22px, 4vw, 40px);
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--white);
+}
+.theme-feature-label { color: var(--lime); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.theme-feature h3 { margin: 8px 0 14px; font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.6rem); font-weight: 400; }
+.theme-feature blockquote { max-width: 70ch; font-family: var(--serif); font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.5; }
+.theme-author { margin-top: 10px; color: var(--lime); font-weight: 700; }
+.author-link { display: inline-flex; align-items: center; gap: 12px; color: var(--teal); font-weight: 700; }
+.author-avatar, .author-initials {
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.author-initials { place-items: center; background: #dce9e2; color: var(--ink); font-weight: 700; }
+.theme-author .author-link { position: relative; z-index: 1; color: var(--lime); }
+.theme-author .author-avatar, .theme-author .author-initials { width: 36px; height: 36px; }
+.recommendations figcaption .quote-role, .recommendations figcaption .recommendation-date { margin-left: 60px; }
+.theme-details { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 16px 0 0; padding-top: 14px; border-top: 1px solid #ffffff38; }
+.theme-details dt { color: #b8cac7; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.theme-details dd { margin: 0; }
+.role-source, .theme-note { color: #b8cac7; font-size: 0.8rem; }
+.theme-note { margin-top: 12px; max-width: 75ch; }
+.theme-action { margin-top: 18px; padding: 0; border: 0; background: none; color: var(--lime); font: inherit; font-weight: 700; cursor: pointer; }
+.theme-action::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+.theme-feature:has(.theme-action:hover) { background: #203d49; }
+.theme-feature:has(.theme-action:focus-visible) { outline: 3px solid var(--teal); outline-offset: 4px; }
+.theme-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.theme-controls button, #clear-theme { padding: 8px 15px; border-radius: 24px; font-weight: 700; }
+.theme-controls span { color: var(--muted); font-size: 0.9rem; }
+.feedback-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.feedback-tools .recommendation-count { margin: 0; }
+button:focus-visible, #feedback-heading:focus-visible { outline: 3px solid #288875; outline-offset: 3px; }
+@media (max-width: 700px) {
+  .theme-options { gap: 4px; }
+  .theme-option { min-height: 44px; padding: 5px 7px; }
+}

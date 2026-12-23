@@ -1,0 +1,9 @@
+.content-card .role-hat {
+  display: block;
+  width: calc(100% + 48px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 480 / 210;
+  margin: -24px -24px 20px;
+  object-fit: cover;
+}

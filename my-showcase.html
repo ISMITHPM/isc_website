@@ -10,15 +10,28 @@
     <link rel="stylesheet" href="isc_css/my-showcase.css" />
     <script defer src="isc_js/my-showcase-data.js"></script>
     <script defer src="isc_js/my-showcase.js"></script>
+    <link rel="stylesheet" href="isc_css/site-shell.css">
   </head>
   <body>
-    <header class="site-header"><div class="header-inner">
-      <a class="site-logo-link" href="index.html" aria-label="Ian Smith Consulting home"><img src="isc_images/ISC-logo.svg" alt="Ian Smith Consulting logo" class="site-logo" /></a>
-      <h1>Ian Smith Consulting</h1>
-      <nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="my-showcase.html" aria-current="page">My Showcase</a></nav>
-    </div></header>
-    <main class="my-showcase">
-      <section class="showcase-intro"><p class="eyebrow">One product, many ways to use it</p><h2>My Showcase</h2><p>Browse products across apps, browser extensions, web apps and Excel. Filter by format or explore games and business tools.</p></section>
+    <a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+      <div class="header-inner">
+        <a class="site-logo-link" href="index.html" aria-label="Ian Smith Consulting home">
+          <img src="isc_images/ISC-logo.svg" alt="" class="site-logo">
+        </a>
+        <span class="site-title">Ian Smith Consulting</span>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="roles.html">Roles</a>
+          <a href="testimonials.html">Testimonials</a>
+          <a href="about.html">About</a>
+          <a href="my-showcase.html" aria-current="page">My Showcase</a>
+        </nav>
+      </div>
+    </header>
+    <main class="my-showcase" id="main">
+      <section class="showcase-intro"><p class="eyebrow">One product, many ways to use it</p><h1>My Showcase</h1><p>Browse products across apps, browser extensions, web apps and Excel. Filter by format or explore games and business tools.</p></section>
       <section class="showcase-browser" aria-labelledby="articles-heading">
         <div class="section-heading"><div><p class="eyebrow">Browse by product</p><h2 id="articles-heading">Projects &amp; articles</h2></div><p>Each product has one card with its description and links to the available formats.</p></div>
         <div id="showcase-filters" class="showcase-filters" aria-label="Article filters"></div>
@@ -27,7 +40,16 @@
         <p id="showcase-empty" class="showcase-empty" hidden>No articles match these filters. Try another selection.</p>
       </section>
     </main>
-    <footer class="site-footer"><div>&copy; 2026 Ian Smith Consulting</div><div class="footer-contact"><a class="linkedin-link" href="https://www.linkedin.com/in/iansmithpm/" target="_blank" rel="noopener noreferrer" aria-label="Visit Ian Smith's LinkedIn profile"><span class="linkedin-icon" aria-hidden="true">in</span><span>LinkedIn</span></a><a href="privacy-policy.html">Privacy Policy</a><span>ABN: 77 437 740 187</span></div></footer>
+<footer class="site-footer">
+      <div>&copy; 2026 Ian Smith Consulting</div>
+      <div class="footer-contact">
+        <a class="linkedin-link" href="https://www.linkedin.com/in/iansmithpm/" target="_blank" rel="noopener noreferrer" aria-label="Visit Ian Smith's LinkedIn profile">
+          <span class="linkedin-icon" aria-hidden="true">in</span><span>LinkedIn</span>
+        </a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <span>ABN: 77 437 740 187</span>
+      </div>
+    </footer>
   </body>
 </html>
 
