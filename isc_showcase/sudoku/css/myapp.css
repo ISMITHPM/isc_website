@@ -1,0 +1,828 @@
+/* Sudoku | Ian Smith Consulting
+   Game styles only. Header, menu shell, page wrapper, footer and the --isc-* tokens
+   come from myapp-header.css. */
+
+:root {
+  --sd-conflict: #b33b45;
+  --sd-alt: #eef2f4;      /* shading of alternate 3x3 boxes */
+  --sd-active: #dbe8e6;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--app-light);
+  color: var(--app-text);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h2,
+h3 {
+  color: var(--app-navy);
+}
+
+/* ---------- Layout ---------- */
+
+.pageinner {
+  width: 100%;
+  max-width: var(--app-content-width);
+  margin: 0 auto;
+  padding: 12px var(--app-gutter) 32px;
+}
+
+/* One column that sizes itself so the whole game fits the screen height */
+.game {
+  display: grid;
+  gap: 10px;
+  width: clamp(min(100%, 320px), 68vh, min(100%, 680px));
+  margin: 0 auto;
+}
+
+/* ---------- Buttons ---------- */
+
+.pick,
+.tool {
+  min-height: 44px;
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--app-control);
+  border-radius: 4px;
+  background: var(--app-white);
+  color: var(--app-navy);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pick:hover,
+.tool:hover:not(:disabled) {
+  border-color: var(--app-accent);
+  background: var(--app-tint);
+}
+
+.pick:focus-visible,
+.tool:focus-visible{
+  outline: 3px solid var(--app-navy);
+  outline-offset: 2px;
+}
+
+.pick[aria-pressed="true"],
+.pick[aria-pressed="true"]:hover,
+.tool.primary {
+  border-color: var(--app-accent);
+  background: var(--app-accent);
+  color: var(--app-white);
+}
+
+.tool[aria-pressed="true"],
+.tool[aria-pressed="true"]:hover:not(:disabled) {
+  border-color: var(--app-navy);
+  background: var(--app-navy);
+  color: var(--app-white);
+}
+
+.tool.primary:hover {
+  border-color: var(--app-navy);
+  background: var(--app-navy);
+}
+
+.tool:disabled {
+  border-color: var(--app-border);
+  color: #6b7a85;
+  cursor: not-allowed;
+}
+
+/* ---------- Number picker ---------- */
+
+.selector {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+}
+
+.pick {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 52px;
+  padding: 2px 0;
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.pick .count {
+  display: none;
+  color: var(--app-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.show-counts .pick .count {
+  display: block;
+}
+
+.pick[aria-pressed="true"] .count {
+  color: var(--app-white);
+}
+
+.pick.done:not([aria-pressed="true"]) {
+  background: var(--app-tint);
+  color: #55655f;
+}
+
+/* ---------- Board ---------- */
+
+.board {
+  display: grid;
+  grid-template-rows: repeat(9, 1fr);
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 3px solid var(--app-navy);
+  background: var(--app-white);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  min-height: 0;
+}
+
+.cell {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--app-border);
+  border-bottom: 1px solid var(--app-border);
+  border-radius: 0;
+  background: var(--app-white);
+  color: var(--app-navy);
+  font: 600 clamp(16px, 6cqi, 40px) / 1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  cursor: pointer;
+}
+
+.row:last-child .cell {
+  border-bottom: 0;
+}
+
+.cell:last-child {
+  border-right: 0;
+}
+
+.cell.box-r {
+  border-right: 2px solid var(--app-navy);
+}
+
+.cell.box-b {
+  border-bottom: 2px solid var(--app-navy);
+}
+
+.cell.alt {
+  background: var(--sd-alt);
+}
+
+.cell.user {
+  color: var(--app-accent);
+}
+
+.cell.same {
+  background: var(--app-accent);
+  color: var(--app-white);
+}
+
+.cell.active {
+  box-shadow: inset 0 0 0 3px var(--app-accent);
+}
+
+.cell.conflict {
+  color: var(--sd-conflict);
+  box-shadow: inset 0 0 0 2px var(--sd-conflict);
+}
+
+.cell.same.conflict {
+  background: var(--sd-conflict);
+  color: var(--app-white);
+}
+
+.cell:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--app-navy);
+  outline-offset: -3px;
+}
+
+.board.solved {
+  border-color: var(--app-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .board.solved {
+    animation: solved 0.6s ease-out;
+  }
+}
+
+@keyframes solved {
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+/* ---------- Actions and status ---------- */
+
+/* Five buttons: 3 + 2 on a narrow board, one row when there is room */
+.game {
+  container-type: inline-size;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.actions .tool {
+  min-width: 0;
+}
+
+.actions .primary {
+  grid-column: span 2;
+}
+
+@container (min-width: 520px) {
+  .actions {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .actions .primary {
+    grid-column: auto;
+  }
+}
+
+.levellabel,
+.status {
+  margin: 0;
+}
+
+.levellabel {
+  color: #4d5c66;
+  font-size: 0.95rem;
+}
+
+.status {
+  min-height: 1.5em;
+  font-weight: 700;
+  color: var(--app-navy);
+}
+
+.status.is-solved {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--app-navy);
+  color: var(--app-white);
+  text-align: center;
+}
+
+/* ---------- Menu contents (shell is styled by game-header.css) ---------- */
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- About dialog ---------- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Compact switches for settings with two choices. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Menu switches */
+
+
+
+
+
+
+
+
+/* Keep the splash colours constant across themes. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+:root[data-theme="neon"] {
+  --app-navy: #111126;
+  --app-header-bg: #090914;
+  --app-header-fg: #f6f4ff;
+  --app-light: #090914;
+  --app-border: #433568;
+  --app-control: #a894d6;
+  --app-text: #f6f4ff;
+  --app-accent: #ff2bd6;
+  --app-accent-hover: #d900b5;
+  --app-hover-tint: #26133c;
+  --app-tint: #241638;
+  --theme-surface: #151329;
+  --theme-board: #0e0c1d;
+  --theme-line: #713cff;
+  --theme-muted: #28223f;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --app-navy: #e0e6ef;
+  --app-header-bg: #171b22;
+  --app-header-fg: #e0e6ef;
+  --app-white: #222832;
+  --app-light: #14181e;
+  --app-border: #414b59;
+  --app-control: #8593a5;
+  --app-text: #e0e6ef;
+  --app-accent: #51b8dc;
+  --app-accent-hover: #3198bf;
+  --app-hover-tint: #273744;
+  --app-tint: #253947;
+}
+:root[data-theme="retro"] {
+  --app-navy: #d8ffe0;
+  --app-header-bg: #06150e;
+  --app-header-fg: #c8ffd0;
+  --app-light: #07130c;
+  --app-border: #287247;
+  --app-control: #72c98d;
+  --app-text: #c8ffd0;
+  --app-accent: #35d06f;
+  --app-accent-hover: #20a653;
+  --app-hover-tint: #102d1b;
+  --app-tint: #12321e;
+  --theme-surface: #0b1d12;
+  --theme-board: #06150e;
+  --theme-line: #287247;
+  --theme-muted: #102d1b;
+}
+
+:root[data-theme="neon"],
+:root[data-theme="retro"],
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme]:not([data-theme="standard"]) body,
+:root[data-theme]:not([data-theme="standard"]) .pageouter,
+:root[data-theme]:not([data-theme="standard"]) .pageinner {
+  background: var(--app-light);
+  color: var(--app-text);
+}
+
+
+
+
+:root[data-theme]:not([data-theme="standard"]) fieldset,
+:root[data-theme]:not([data-theme="standard"]) h2,
+:root[data-theme]:not([data-theme="standard"]) h3 {
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+:root[data-theme]:not([data-theme="standard"]) .tool,
+:root[data-theme]:not([data-theme="standard"]) .game-menu-action,
+:root[data-theme]:not([data-theme="standard"]) .pick{
+  background: var(--app-white);
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+:root[data-theme]:not([data-theme="standard"]) .tool.primary,
+:root[data-theme]:not([data-theme="standard"]) .pick[aria-pressed="true"] {
+  background: var(--app-accent);
+  color: #111126;
+}
+:root[data-theme="dark"] #top_bar > img { filter: brightness(0) invert(0.88); }
+
+:root[data-theme="neon"] .board {
+  --app-white: #0e0c1d;
+  --app-navy: #f6f4ff;
+  --app-border: #713cff;
+  --sd-alt: #21183b;
+  --sd-conflict: #ff6f91;
+  border-color: #713cff;
+  box-shadow: 0 0 18px rgb(255 43 214 / 25%);
+}
+:root[data-theme="dark"] .board {
+  --app-navy: #e0e6ef;
+  --sd-alt: #2d3542;
+  --sd-conflict: #ff8490;
+}
+:root[data-theme="retro"] .board {
+  --app-white: #06150e;
+  --app-navy: #c8ffd0;
+  --app-border: #287247;
+  --sd-alt: #102d1b;
+  --sd-conflict: #ff9999;
+  border-color: #287247;
+  box-shadow: 0 0 14px rgb(53 208 111 / 32%);
+}
+
+@font-face {
+  font-family: "GlassTTY VT220";
+  src: url("../assets/fonts/Glass_TTY_VT220.ttf") format("truetype");
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+}
+:root[data-theme="retro"] body,
+:root[data-theme="retro"] button,
+:root[data-theme="retro"] input,
+:root[data-theme="retro"] dialog {
+  font-family: "GlassTTY VT220", "Courier New", monospace;
+  font-synthesis: none;
+}
+:root[data-theme="retro"] body { font-size: 20px; }
+
+
+:root[data-theme="neon"] .tool,
+:root[data-theme="retro"] .tool,
+:root[data-theme="neon"] .pick,
+:root[data-theme="retro"] .pick {
+  background: var(--theme-surface);
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+:root[data-theme="neon"] .tool.primary,
+:root[data-theme="retro"] .tool.primary,
+:root[data-theme="neon"] .pick[aria-pressed="true"],
+:root[data-theme="retro"] .pick[aria-pressed="true"] {
+  background: var(--app-accent);
+  color: #111126;
+}
+
+:root[data-theme="neon"] #top_bar > img,
+:root[data-theme="retro"] #top_bar > img {
+  filter: brightness(0) invert(0.9);
+}
+
+
+
+
+/* Consistent menu controls */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Number picker and game controls */
+.game { container-type: inline-size; }
+
+:root {
+  --sd-button-bg: var(--app-white);
+  --sd-button-text: var(--app-navy);
+  --sd-button-border: var(--app-control);
+  --sd-button-hover: var(--app-tint);
+  --sd-button-selected: var(--app-accent);
+  --sd-button-selected-text: #fff;
+  --sd-button-disabled: #596975;
+}
+:root[data-theme="neon"] {
+  --sd-button-bg: #21183b;
+  --sd-button-text: #f6f4ff;
+  --sd-button-border: #9675ed;
+  --sd-button-hover: #382653;
+  --sd-button-selected: #ff2bd6;
+  --sd-button-selected-text: #111126;
+  --sd-button-disabled: #b9a8d4;
+}
+:root[data-theme="retro"] {
+  --sd-button-bg: #102d1b;
+  --sd-button-text: #c8ffd0;
+  --sd-button-border: #48a867;
+  --sd-button-hover: #1c482b;
+  --sd-button-selected: #65e68a;
+  --sd-button-selected-text: #06150e;
+  --sd-button-disabled: #91bd9b;
+}
+:root[data-theme="dark"] {
+  --sd-button-bg: #222832;
+  --sd-button-text: #e0e6ef;
+  --sd-button-border: #8593a5;
+  --sd-button-hover: #273744;
+  --sd-button-selected: #51b8dc;
+  --sd-button-selected-text: #14181e;
+  --sd-button-disabled: #a0acba;
+}
+
+:root .game .pick,
+:root .game .tool {
+  background: var(--sd-button-bg);
+  color: var(--sd-button-text);
+  border-color: var(--sd-button-border);
+}
+:root .game .pick:hover,
+:root .game .tool:hover:not(:disabled) {
+  background: var(--sd-button-hover);
+  color: var(--sd-button-text);
+  border-color: var(--app-accent);
+}
+:root .game .pick[aria-pressed="true"],
+:root .game .tool[aria-pressed="true"],
+:root .game .tool.primary {
+  background: var(--sd-button-selected);
+  color: var(--sd-button-selected-text);
+  border-color: var(--sd-button-selected);
+}
+:root .game .pick[aria-pressed="true"]:hover,
+:root .game .tool[aria-pressed="true"]:hover,
+:root .game .tool.primary:hover:not(:disabled) {
+  background: var(--sd-button-selected);
+  color: var(--sd-button-selected-text);
+  border-color: var(--app-text);
+}
+:root .game .tool:disabled,
+:root .game .pick.done:not([aria-pressed="true"]) {
+  background: var(--sd-button-bg);
+  color: var(--sd-button-disabled);
+  border-color: var(--sd-button-border);
+}
+:root .game .pick:focus-visible,
+:root .game .tool:focus-visible {
+  outline: 3px solid var(--app-accent);
+  outline-offset: 2px;
+}
+
+:root .game .selector .pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 52px;
+  padding: 2px clamp(2px, 0.8cqi, 6px);
+  font-size: clamp(16px, 6cqi, 40px);
+  font-weight: 600;
+  line-height: 1;
+}
+.pick .digit { line-height: 1; }
+:root .game .selector .pick .count {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  color: inherit;
+  font-size: clamp(10px, 2.5cqi, 15px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Center picker digits when counts are hidden. */
+.game .selector:not(.show-counts) .pick {
+  justify-content: center;
+}
+
+/* Keep picker and action colours readable in Neon and Retro. */
+:root[data-theme="neon"] .game .selector .pick,
+:root[data-theme="neon"] .game .actions .tool,
+:root[data-theme="retro"] .game .selector .pick,
+:root[data-theme="retro"] .game .actions .tool {
+  background: var(--sd-button-bg);
+  color: var(--sd-button-text);
+  border-color: var(--sd-button-border);
+}
+:root[data-theme="neon"] .game .selector .pick:hover,
+:root[data-theme="neon"] .game .actions .tool:hover:not(:disabled),
+:root[data-theme="retro"] .game .selector .pick:hover,
+:root[data-theme="retro"] .game .actions .tool:hover:not(:disabled) {
+  background: var(--sd-button-hover);
+  color: var(--sd-button-text);
+  border-color: var(--sd-button-selected);
+}
+:root[data-theme="neon"] .game .selector .pick[aria-pressed="true"],
+:root[data-theme="neon"] .game .actions .tool[aria-pressed="true"],
+:root[data-theme="neon"] .game .actions .tool.primary,
+:root[data-theme="retro"] .game .selector .pick[aria-pressed="true"],
+:root[data-theme="retro"] .game .actions .tool[aria-pressed="true"],
+:root[data-theme="retro"] .game .actions .tool.primary {
+  background: var(--sd-button-selected);
+  color: var(--sd-button-selected-text);
+  border-color: var(--sd-button-selected);
+}
+:root[data-theme="neon"] .game .actions .tool:disabled,
+:root[data-theme="retro"] .game .actions .tool:disabled,
+:root[data-theme="neon"] .game .selector .pick.done:not([aria-pressed="true"]),
+:root[data-theme="retro"] .game .selector .pick.done:not([aria-pressed="true"]) {
+  background: var(--sd-button-bg);
+  color: var(--sd-button-disabled);
+  border-color: var(--sd-button-border);
+}
+:root .game .selector .pick .count {
+  font-size: clamp(13px, 3.4cqi, 20px);
+  right: 2px;
+  bottom: 2px;
+}
+
+/* Completed numbers stay visible with a quieter appearance. */
+:root[data-theme] .game .selector .pick.done,
+:root[data-theme] .game .selector .pick.done:hover,
+:root[data-theme] .game .selector .pick.done[aria-pressed="true"] {
+  background: var(--sd-button-bg);
+  color: var(--sd-button-text);
+  border-color: var(--sd-button-border);
+  opacity: 0.55;
+}
+:root[data-theme] .game .selector .pick.done:focus-visible {
+  opacity: 1;
+}
+
+/* Keep the primary menu action highlighted in every theme. */
+
+
+
+/* Neon menu text */
+
+
+
+
+
+
+
+/* About close button */
+
+
+
+
+
+
+/* Subtle borders around menu option groups. */
+
+
+
+
+/* Retro buttons and popups use square corners. Game pieces retain their shapes. */
+:root[data-theme="retro"] :is(button, .tool, .btn, #navmenu, #navmenu fieldset,
+  #navmenu .option-slider, #navmenu .radiobox, #navmenu .slider-track,
+  #navmenu .radiomark, dialog, .thinking-indicator, #rule-hint) {
+  border-radius: 0 !important;
+}
+:root[data-theme="retro"] #navmenu .slider-track::after,
+:root[data-theme="retro"] #navmenu .radiomark::after {
+  border-radius: 0 !important;
+}
+:root[data-theme="retro"] #navmenu input[type="range"]::-webkit-slider-thumb {
+  border-radius: 0;
+}
+:root[data-theme="retro"] #navmenu input[type="range"]::-moz-range-thumb {
+  border-radius: 0;
+}
+
+/* Responsive website and native layout. */
+html, body { min-width: 0; }
+#navmenu > * { flex-shrink: 0; }
+#navmenu { overscroll-behavior: contain; }
+#navmenu .menu-game-actions { flex-wrap: wrap; }
+#navmenu .volume-control, #navmenu input[type="range"] { min-width: 0; }
+#navlogo { width: clamp(72px, 12vw, 100px); background: transparent; }
+#navlogo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+:root:is([data-theme="dark"], [data-theme="neon"], [data-theme="retro"]) #navlogo img {
+  filter: brightness(0) invert(1);
+}
+dialog { max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); overflow: auto; }
+@media (max-width: 400px) {
+  #navmenu { padding: 10px; }
+  #navmenu fieldset { padding: 6px; }
+}
+
+.game { width: min(100%, 680px, max(300px, 75vh)); width: min(100%, 680px, max(300px, 75dvh)); }
+.selector { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.pick { min-width: 0; }
+
+/* Keep the puzzle summary readable against the Neon background. */
+:root[data-theme="neon"] .status {
+  color: #f6f4ff;
+  font-weight: 500;
+}
+
+/* Fit the web board between the number picker and the game controls. */
+.web-layout .pageouter {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 340px;
+}
+.web-layout #top_bar { flex: 0 0 auto; }
+.web-layout .pageouter > .pageinner {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+  padding: 6px var(--app-gutter) max(6px, env(safe-area-inset-bottom));
+}
+.web-layout .game {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 0;
+  max-width: none;
+}
+.web-layout .game > :not(.board-space) {
+  flex-shrink: 0;
+  width: min(100%, 680px);
+}
+.web-layout .board-space {
+  display: grid;
+  place-items: center;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  container-type: size;
+}
+.web-layout .board { width: min(100cqw, 100cqh); aspect-ratio: 1; }
+@media (max-height: 520px) and (orientation: landscape) {
+  .web-layout .game { gap: 3px; }
+  .web-layout .selector .pick { min-height: 36px; font-size: 16px; }
+  .web-layout .actions { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .web-layout .actions .primary { grid-column: auto; }
+  .web-layout .actions .tool { min-height: 36px; padding: 4px; }
+  .web-layout .status { min-height: 0; }
+}

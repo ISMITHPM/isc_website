@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#19365f"/><stop offset="1" stop-color="#117fa0"/></linearGradient>
+    <linearGradient id="wood" x2=".1" y2="1"><stop stop-color="#ffe7c7"/><stop offset="1" stop-color="#d59a5c"/></linearGradient>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.7"><feGaussianBlur in="SourceAlpha" stdDeviation="24"/><feOffset dy="24"/><feComponentTransfer><feFuncA type="linear" slope=".42"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <g id="redpiece"><circle r="47" fill="#fff"/><circle r="38" fill="#ff1010"/></g>
+    <g id="blackpiece"><circle r="47" fill="#fff"/><circle r="38" fill="#080808"/></g>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/><circle cx="830" cy="180" r="250" fill="#96ffe0" opacity=".13"/>
+  <g transform="translate(-30.72 -30.72) scale(1.06)"><g filter="url(#shadow)" transform="rotate(-6 512 512)">
+    <rect x="159" y="168" width="706" height="706" rx="92" fill="#172e32" opacity=".45" transform="translate(0 19)"/>
+    <rect x="159" y="154" width="706" height="706" rx="92" fill="url(#wood)"/>
+    <rect x="195" y="190" width="634" height="634" rx="48" fill="#bf8040"/>
+    <g fill="#f0d2b3">
+      <path d="M195 190h79.25v79.25H195z M353.5 190h79.25v79.25H353.5z M512 190h79.25v79.25H512z M670.5 190h79.25v79.25H670.5z M274.25 269.25h79.25v79.25h-79.25z M432.75 269.25H512v79.25h-79.25z M591.25 269.25h79.25v79.25h-79.25z M749.75 269.25H829v79.25h-79.25z
+      M195 348.5h79.25v79.25H195z M353.5 348.5h79.25v79.25H353.5z M512 348.5h79.25v79.25H512z M670.5 348.5h79.25v79.25H670.5z M274.25 427.75h79.25V507h-79.25z M432.75 427.75H512V507h-79.25z M591.25 427.75h79.25V507h-79.25z M749.75 427.75H829V507h-79.25z
+      M195 507h79.25v79.25H195z M353.5 507h79.25v79.25H353.5z M512 507h79.25v79.25H512z M670.5 507h79.25v79.25H670.5z M274.25 586.25h79.25v79.25h-79.25z M432.75 586.25H512v79.25h-79.25z M591.25 586.25h79.25v79.25h-79.25z M749.75 586.25H829v79.25h-79.25z
+      M195 665.5h79.25v79.25H195z M353.5 665.5h79.25v79.25H353.5z M512 665.5h79.25v79.25H512z M670.5 665.5h79.25v79.25H670.5z M274.25 744.75h79.25V824h-79.25z M432.75 744.75H512V824h-79.25z M591.25 744.75h79.25V824h-79.25z M749.75 744.75H829V824h-79.25z"/>
+    </g>
+    <g>
+      <use href="#redpiece" x="234.6" y="229.6"/><use href="#redpiece" x="393.1" y="229.6"/><use href="#redpiece" x="551.6" y="229.6"/><use href="#redpiece" x="710.1" y="229.6"/>
+      <use href="#redpiece" x="313.9" y="308.9"/><use href="#redpiece" x="789.4" y="308.9"/>
+      <use href="#redpiece" x="551.6" y="388.1"/>
+      <use href="#redpiece" x="472.4" y="467.4"/><use href="#redpiece" x="630.9" y="467.4"/>
+      <use href="#blackpiece" x="789.4" y="467.4"/><use href="#blackpiece" x="234.6" y="546.6"/>
+      <use href="#blackpiece" x="630.9" y="625.9"/>
+      <use href="#redpiece" x="393.1" y="705.2"/><use href="#blackpiece" x="551.6" y="705.2"/><use href="#blackpiece" x="710.1" y="705.2"/>
+      <use href="#blackpiece" x="313.9" y="784.5"/><use href="#blackpiece" x="472.4" y="784.5"/><use href="#blackpiece" x="630.9" y="784.5"/><use href="#blackpiece" x="789.4" y="784.5"/>
+      <use href="#blackpiece" x="313.9" y="784.9"/><use href="#blackpiece" x="472.4" y="784.9"/><use href="#blackpiece" x="630.9" y="784.9"/><use href="#blackpiece" x="789.4" y="784.9"/>
+    </g>
+  </g></g>
+</svg>

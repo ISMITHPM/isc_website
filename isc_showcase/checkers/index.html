@@ -1,24 +1,55 @@
 <!doctype html>
-<html lang="en-AU">
+<html lang="en-AU" class="web-layout">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
+        document.documentElement.classList.remove("web-layout");
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Play Checkers by Ian Smith Consulting." />
     <title>Checkers | Ian Smith Consulting</title>
-    <link rel="icon" href="../../isc_images/ISC-favicon.svg" type="image/svg+xml" />
-    <link href="./assets/checkers.css" rel="stylesheet" />
-    <link href="../../isc_css/game-header.css" rel="stylesheet" />
+    <link rel="icon" href="./assets/images/myapp.svg" type="image/svg+xml" />
+    <link href="./css/myapp-header.css" rel="stylesheet" />
+    <link href="./css/myapp.css" rel="stylesheet" />
+    <script>
+      try {
+        var savedTheme = JSON.parse(localStorage.getItem("isc-checkers-options-v1") || "{}").theme;
+        if (["standard", "neon", "dark", "retro"].indexOf(savedTheme) !== -1) {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (error) {}
+    </script>
   </head>
+
   <body>
+    <div
+      class="splash"
+      id="splash"
+      aria-label="Checkers by Ian Smith Consulting"
+    >
+      <h1>Checkers</h1>
+
+      <img
+        class="splash-game"
+        src="./assets/images/myapp.svg"
+        alt=""
+        aria-hidden="true"
+      />
+
+      <img
+        class="splash-logo"
+        src="./assets/images/isclogo-white.svg"
+        alt="ISC"
+      />
+      <p class="splash-company">&copy; 2026 Ian Smith Consulting</p>
+    </div>
+
     <div class="pageouter">
       <header id="top_bar">
-        <a
-          id="navlogo"
-          href="../../my-showcase.html"
-          aria-label="Go to My Showcase"
-        >
-          <img src="../../isc_images/ISC-logo.svg" alt="Ian Smith Consulting" />
-        </a>
+        <a id="navlogo" href="../../my-showcase.html" aria-label="Go to My Showcase"><img src="./assets/images/isclogo.svg" alt="Ian Smith Consulting" /></a>
+
         <div id="navtitle">Checkers</div>
         <button
           id="navhamburger"
@@ -34,64 +65,85 @@
       </header>
 
       <div id="navoverlay" aria-hidden="true" style="display: none">
-        <nav id="navmenu" aria-label="Checkers menu" style="display: none">
-          <h3>Game</h3>
-          <p>Choose your color and who starts. Click and drag a piece to move.</p>
-          <fieldset class="game-settings">
-            <legend>Your color for new games</legend>
-            <label class="opt"><input type="radio" name="humanColor" value="red" /> Red</label>
-            <label class="opt"><input type="radio" name="humanColor" value="black" checked /> Black</label>
+                <nav id="navmenu" aria-label="Checkers menu" style="display: none">
+          <div class="menu-game-actions">
+            <button class="game-menu-action" id="menu-new-game" type="button" data-action="newGame" data-checkers-action="newGame">New game</button>
+            <button class="game-menu-action" id="menu-demo" type="button" data-action="demo" data-checkers-action="demo">Demo</button>
+            <button class="game-menu-action" id="menu-close-app" type="button">Exit App</button>
+          </div>
+          <fieldset>
+            <legend>Game mode</legend>
+            <label class="radiobox">1-Player<input type="radio" name="checkers-mode" value="1" checked /><span class="radiomark"></span></label>
+            <label class="radiobox">2-Player<input type="radio" name="checkers-mode" value="2" /><span class="radiomark"></span></label>
+          </fieldset>
+          <fieldset class="game-options-group">
+            <legend>Game options</legend>
+            <div id="single-player-options">
+              <fieldset>
+                <legend>Game level</legend>
+                <div class="level-options">
+                  <label class="radiobox">Easy<input type="radio" name="checkers-level" value="easy" /><span class="radiomark"></span></label>
+                  <label class="radiobox">Medium<input type="radio" name="checkers-level" value="medium" /><span class="radiomark"></span></label>
+                  <label class="radiobox">Hard<input type="radio" name="checkers-level" value="hard" checked /><span class="radiomark"></span></label>
+                </div>
+              </fieldset>
+              <button type="button" id="humanColor" class="option-slider" role="switch" aria-label="Player color" aria-checked="true" value="1">
+                <span class="slider-track" aria-hidden="true"></span><span class="slider-value" id="humanColor-label">Player color: Black</span>
+              </button>
+            </div>
+            <div class="game-settings-group">
+              <button type="button" id="startingColor" class="option-slider" role="switch" aria-label="First move" aria-checked="false" value="0">
+                <span class="slider-track" aria-hidden="true"></span><span class="slider-value" id="startingColor-label">First move: White</span>
+              </button>
+              <label class="option-slider checkbox-switch">
+                <input type="checkbox" id="alternate-start" checked />
+                <span class="slider-track" aria-hidden="true"></span><span class="slider-value" id="alternate-label">Alternate start</span>
+              </label>
+            </div>
           </fieldset>
           <fieldset class="game-settings">
-            <legend>Training Mode</legend>
-            <label class="opt"><input type="checkbox" id="training-mode" /> Show legal move arrows on your turn</label>
+            <legend>Training mode</legend>
+            <label class="option-slider checkbox-switch"><input type="checkbox" id="training-mode" /><span class="slider-track" aria-hidden="true"></span><span class="slider-value">Show legal move arrows</span></label>
+            <label class="option-slider checkbox-switch"><input type="checkbox" id="allow-capture-skip" /><span class="slider-track" aria-hidden="true"></span><span class="slider-value">Allow either side to skip a capture</span></label>
           </fieldset>
-          <fieldset class="game-settings">
-            <legend>Capture rule</legend>
-            <label class="opt"><input type="checkbox" id="allow-capture-skip" /> Allow either side to skip a capture</label>
-          </fieldset>
-          <fieldset class="game-settings">
-            <legend>First move</legend>
-            <label class="opt"><input type="radio" name="startingColor" value="red" checked /> Red</label>
-            <label class="opt"><input type="radio" name="startingColor" value="black" /> Black</label>
-            <label class="opt"><input type="checkbox" id="alternate-start" checked /> Alternate each new game</label>
-          </fieldset>
-          <button
-            class="game-menu-action"
-            type="button"
-            data-action="newGame"
-            onclick="startGame(boardCanvas)"
-          >
-            New game
-          </button>
-          <button class="game-menu-action" type="button" onclick="undo(1)">
-            Undo
-          </button>
-          <button
-            class="game-menu-action"
-            type="button"
-            onclick="replayAll(boardCanvas)"
-          >
-            Replay
-          </button>
           <hr />
-          <button
-            class="game-menu-action"
-            type="button"
-            data-action="about"
-            onclick="document.getElementById('about').showModal()"
-          >
-            About Checkers
-          </button>
-          <a class="game-menu-action" href="https://iansmithconsulting.com.au"
-            >Ian Smith Consulting</a
-          >
+          <fieldset class="game-settings sound-settings">
+            <legend>Sound</legend>
+            <button type="button" id="opt-sound" class="option-slider" role="switch" aria-label="Sound" aria-checked="true" value="1">
+              <span class="slider-track" aria-hidden="true"></span><span class="slider-value" id="sound-label">On</span>
+            </button>
+            <label class="volume-control" for="sound-volume">
+              Volume <input id="sound-volume" type="range" min="0" max="100" step="1" value="100" />
+              <output id="volume-label" for="sound-volume">100%</output>
+            </label>
+          </fieldset>
+          <hr />
+          <fieldset class="theme-settings">
+            <legend>Select theme</legend>
+            <label class="radiobox">Standard<input type="radio" name="theme" value="standard" checked /><span class="radiomark"></span></label>
+            <label class="radiobox">Neon<input type="radio" name="theme" value="neon" /><span class="radiomark"></span></label>
+            <label class="radiobox">Dark<input type="radio" name="theme" value="dark" /><span class="radiomark"></span></label>
+            <label class="radiobox">Retro<input type="radio" name="theme" value="retro" /><span class="radiomark"></span></label>
+          </fieldset>
+          <hr />
+          <div class="menu-footer-actions">
+            <button class="game-menu-action" type="button" data-action="about" data-checkers-action="about">About</button>
+            <button class="game-menu-action" id="menu-exit-app" type="button">Exit app</button>
+          </div>
+          <footer class="popup-footer">&copy; 2026 Ian Smith Consulting</footer>
         </nav>
       </div>
 
       <main class="pageinner">
-        <div id="overlay">
-          <img id="loader" src="./assets/Checkers-loader.gif" alt="Loading" />
+        <div id="overlay" aria-hidden="true">
+          <div class="thinking-indicator">
+            <div class="thinking-pieces">
+              <span class="thinking-piece"></span>
+              <span class="thinking-piece"></span>
+              <span class="thinking-piece"></span>
+            </div>
+            <span class="thinking-label">Computer thinking</span>
+          </div>
         </div>
         <div class="winner" id="winner">
           <div id="winnerMessage" role="status" aria-live="polite"></div>
@@ -99,20 +151,25 @@
             class="tool primary"
             id="btnPlay1"
             type="button"
-            onclick="startGame(boardCanvas)"
+            data-checkers-action="newGame"
           >
             New Game
           </button>
+          <button class="tool" id="btnEndDemoWinner" type="button" hidden data-checkers-action="endDemo">End demo</button>
+          <button class="tool" id="btnResumeReplay" type="button" hidden data-checkers-action="resumeReplay">Resume game</button>
           <button
             class="tool"
             id="btnReplay"
             type="button"
-            onclick="replayAll(boardCanvas)"
+            data-checkers-action="replay"
           >
             Replay Game
           </button>
         </div>
 
+        <p class="game-status" id="game-status" role="status" aria-live="polite">
+          Choose your game options, then select New game.
+        </p>
         <section id="mainboard" class="first-section">
           <div id="rule-hint" role="status" aria-live="polite" hidden></div>
           <svg
@@ -122,92 +179,73 @@
             aria-label="Checkers board"
           ></svg>
         </section>
-        <section class="middle controls">
+        <section class="middle controls" id="game-actions">
           <button
             class="tool primary"
             id="btnPlay"
             type="button"
-            onclick="startGame(boardCanvas)"
+            data-checkers-action="newGame"
           >
             New Game
           </button>
-          <button class="tool" id="btnUndo" type="button" onclick="undo(1)">
+          <button class="tool" id="btnUndo" type="button" data-checkers-action="undo">
             Undo
           </button>
-          <button class="tool" id="btnReplayMain" type="button" onclick="replayAll(boardCanvas)">
+          <button
+            class="tool"
+            id="btnReplayMain"
+            type="button"
+            data-checkers-action="replay"
+          >
             Replay
           </button>
         </section>
-        <section class="middle">
+        <section class="middle controls" id="demo-actions" hidden>
+          <button class="tool" id="demo-stop" type="button" data-checkers-action="stopDemo">Stop</button>
+          <button class="tool" id="demo-resume" type="button" data-checkers-action="resumeDemo" disabled>Resume</button>
+          <button class="tool primary" type="button" data-checkers-action="endDemo">End demo</button>
+        </section>
+
+        <section class="middle controls" id="replay-actions" hidden aria-label="Replay controls">
+          <button class="tool" id="replay-pause" type="button" data-checkers-action="pauseReplay">Pause</button>
+          <button class="tool" id="replay-restart" type="button" data-checkers-action="replay">Restart</button>
+          <button class="tool primary" id="replay-close" type="button" data-checkers-action="closeReplay">Close replay</button>
+        </section>
+
+        <section class="middle score-section">
           <div id="scorepanel">
             <span class="scorelabel">Score:</span>
-            <span class="scorelabel"
-              >Black: <span id="blackScore">0</span></span
-            >
-            <span class="scorelabel">Red: <span id="redScore">0</span></span>
+            <span class="scorelabel"><span id="p1ScoreLabel">White: </span><span id="p1Score">0</span></span>
+            <span class="scorelabel"><span id="p2ScoreLabel">Black: </span><span id="p2Score">0</span></span>
           </div>
         </section>
 
-        <dialog id="about" aria-labelledby="about-title">
+                <dialog id="about" aria-labelledby="about-title">
           <div class="dialog-body">
-            <form method="dialog">
-              <button class="close" aria-label="Close">&times;</button>
-            </form>
+            <form method="dialog"><button class="close" aria-label="Close"><span class="close-symbol" aria-hidden="true">&times;</span></button></form>
             <h2 id="about-title">About Checkers</h2>
-            <p>
-              Play against the computer. Your pieces start at the bottom of
-              the board. Select a piece and drag it to a destination.
-            </p>
-            <p>
-              This responsive game uses JavaScript and SVG, with the CheckersAI
-              script providing the computer opponent.
-            </p>
-            <h3>Credits</h3>
-            <ul>
-              <li>CheckersAI: computer opponent.</li>
-              <li>D3.js: board drawing and piece movement.</li>
-              <li>
-                Original two-player version based on
-                <a href="https://codepen.io/calincojo/pen/wBQqYm"
-                  >A Game of Checkers by Calin</a
-                >.
-              </li>
-            </ul>
-            <p>
-              A game by <a href="../../index.html">Ian Smith Consulting</a>.
-            </p>
+            <p>Play against the computer or another player on the same device. Select a piece and a highlighted landing square, or drag the piece to its destination. Choose each continuation during a multiple capture. Training arrows and the capture rule can be changed in Game Options.</p>
+            <details>
+              <summary>Version history</summary>
+              <ul>
+                <li><strong>V1.1.0</strong>: Added themes and simplified controls in menu.</li>
+                <li><strong>V1.0.2</strong>: Added sound and volume controls.</li>
+                <li><strong>V1.0.1</strong>: Added helper options (Training mode) including training arrows and cheat (no forced capture).</li>
+                <li><strong>V1.0.0</strong>: Working prototype with responsive design.</li>
+              </ul>
+            </details>
+            <p>A game by <a href="https://iansmithconsulting.com.au/index.html" target="_blank" rel="noopener noreferrer">Ian Smith Consulting</a>.</p>
+            <footer class="popup-footer">&copy; 2026 Ian Smith Consulting</footer>
           </div>
         </dialog>
       </main>
 
-      <footer class="site-footer">
-        <div>&copy; 2026 Ian Smith Consulting</div>
-        <div class="footer-contact">
-          <a
-            class="linkedin-link"
-            href="https://www.linkedin.com/in/iansmithpm/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Visit Ian Smith’s LinkedIn profile"
-            ><span class="linkedin-icon" aria-hidden="true">in</span
-            ><span>LinkedIn</span></a
-          >
-          <span>ABN: 77 437 740 187</span>
-        </div>
-      </footer>
     </div>
-    <audio id="moveSound"><source src="./assets/move.mp3" /></audio>
-    <audio id="winSound"><source src="./assets/win.mp3" /></audio>
-    <script src="../../isc_js/game-menu.js"></script>
-    <script src="./assets/checkers.js"></script>
-    <script>
-      var boardCanvas = d3.select("#checkersBoard");
-      if (!restoreCurrentGame(boardCanvas)) {
-        startGame(boardCanvas);
-      }
-    </script>
+    <audio id="moveSound"><source src="./assets/sounds/move.mp3" /></audio>
+    <audio id="winSound"><source src="./assets/sounds/win.mp3" /></audio>
+
+    <script src="./js/myapp-menu.js"></script>
+    <script src="./js/myapp.js"></script>
+    <script src="./js/startup.js"></script>
   </body>
 </html>
-
-
-

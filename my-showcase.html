@@ -6,11 +6,13 @@
     <meta name="description" content="Explore Ian Smith Consulting products by format and category." />
     <title>My Showcase | Ian Smith Consulting</title>
     <link rel="icon" type="image/svg+xml" href="isc_images/ISC-favicon.svg" />
+    <link rel="stylesheet" href="isc_css/site-base.css">
     <link rel="stylesheet" href="isc_css/styles.css" />
     <link rel="stylesheet" href="isc_css/my-showcase.css" />
     <script defer src="isc_js/my-showcase-data.js"></script>
     <script defer src="isc_js/my-showcase.js"></script>
     <link rel="stylesheet" href="isc_css/site-shell.css">
+      <script defer src="isc_js/site-menu.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -26,7 +28,16 @@
           <a href="roles.html">Roles</a>
           <a href="testimonials.html">Testimonials</a>
           <a href="about.html">About</a>
-          <a href="my-showcase.html" aria-current="page">My Showcase</a>
+          <details class="showcase-menu">
+            <summary class="current-section">My Showcase</summary>
+            <div class="showcase-menu-links">
+              <a href="my-showcase.html" aria-current="page">Showcase overview</a>
+              <a href="excel-solutions.html">Excel solutions</a>
+              <a href="responsive-web-apps.html">Responsive web apps</a>
+              <a href="chrome-extensions.html">Chrome extensions</a>
+              <a href="android-apps.html">Android apps</a>
+            </div>
+          </details>
         </nav>
       </div>
     </header>

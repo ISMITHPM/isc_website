@@ -23,7 +23,7 @@ body {
   margin: 0;
   background: var(--isc-light);
   color: var(--isc-text);
-  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--isc-font);
   font-size: 16px;
   line-height: 1.5;
 }
@@ -172,7 +172,7 @@ h3 {
   border-radius: 0;
   background: var(--isc-white);
   color: var(--isc-navy);
-  font: 600 clamp(16px, 6cqi, 40px) / 1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font: 600 clamp(16px, 6cqi, 40px) / 1 var(--isc-font);
   cursor: pointer;
 }
 

@@ -1,28 +1,50 @@
 <!doctype html>
-<html lang="en-AU">
+<html lang="en-AU" class="web-layout">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
+        document.documentElement.classList.remove("web-layout");
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
       content="Play Tic-Tac-Toe by Ian Smith Consulting."
     />
     <title>Tic-Tac-Toe | Ian Smith Consulting</title>
-    <link rel="icon" href="../../isc_images/ISC-favicon.svg" type="image/svg+xml" />
-    <link href="./assets/ttt.css" rel="stylesheet" />
-    <link href="../../isc_css/game-header.css" rel="stylesheet" />
+    <link rel="icon" href="./assets/images/myapp.svg" type="image/svg+xml" />
+    <link href="./css/myapp-header.css" rel="stylesheet" />
+    <link href="./css/myapp.css" rel="stylesheet" />
   </head>
 
   <body>
+    <div
+      class="splash"
+      id="splash"
+      aria-label="Tic Tac Toe by Ian Smith Consulting"
+    >
+      <h1>Tic Tac Toe</h1>
+
+      <img
+        class="splash-game"
+        src="./assets/images/myapp.svg"
+        alt=""
+        aria-hidden="true"
+      />
+
+      <img
+        class="splash-logo"
+        src="./assets/images/isclogo-white.svg"
+        alt="ISC"
+      />
+      <p class="splash-company">&copy; 2026 Ian Smith Consulting</p>
+    </div>
+
     <div class="pageouter">
       <header id="top_bar">
-        <a
-          id="navlogo"
-          href="../../my-showcase.html"
-          aria-label="Go to My Showcase"
-        >
-          <img src="../../isc_images/ISC-logo.svg" alt="Ian Smith Consulting" />
-        </a>
+        <a id="navlogo" href="../../my-showcase.html" aria-label="Go to My Showcase"><img src="./assets/images/isclogo.svg" alt="Ian Smith Consulting" /></a>
+
         <div id="navtitle">Tic Tac Toe</div>
         <button
           id="navhamburger"
@@ -39,160 +61,305 @@
 
       <div id="navoverlay" aria-hidden="true" style="display: none">
         <nav id="navmenu" aria-label="Tic-Tac-Toe menu" style="display: none">
-          <h3>Game menu</h3>
-          <button class="game-menu-action" id="menu-new-game" type="button">
-            New game
-          </button>
+          <div class="menu-game-actions">
+            <button class="game-menu-action" id="menu-new-game" type="button" data-action="newGame">New game</button>
+            <button class="game-menu-action" id="menu-demo" type="button" aria-haspopup="dialog">Demo</button>
+            <button class="game-menu-action" id="menu-close-app" type="button">Exit App</button>
+          </div>
+          <fieldset>
+            <legend>Game mode</legend>
+            <label class="radiobox">1-Player<input type="radio" name="rdomode" value="1" checked /><span class="radiomark"></span></label>
+            <label class="radiobox">2-Player<input type="radio" name="rdomode" value="2" /><span class="radiomark"></span></label>
+          </fieldset>
+          <fieldset class="game-options-group">
+            <legend id="game-options-legend">Game options</legend>
+          <div id="single-player-options">
+          <fieldset>
+            <legend>Game level</legend>
+            <label class="radiobox"
+              >Easy<input type="radio" name="rdolevel" value="Easy" /><span
+                class="radiomark"
+              ></span
+            ></label>
+            <label class="radiobox"
+              >Medium<input type="radio" name="rdolevel" value="Medium" /><span
+                class="radiomark"
+              ></span
+            ></label>
+            <label class="radiobox"
+              >Hard<input
+                type="radio"
+                name="rdolevel"
+                value="Hard"
+                checked /><span class="radiomark"></span
+            ></label>
+          </fieldset>
+          <fieldset>
+            <legend>Who starts?</legend>
+            <label class="radiobox">Player<input type="radio" name="rdofirst" value="player" /><span class="radiomark"></span></label>
+            <label class="radiobox">Computer<input type="radio" name="rdofirst" value="computer" checked /><span class="radiomark"></span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Your piece</legend>
+            <button type="button" class="box" id="x" data-mark="X" aria-label="Play as X" aria-pressed="true"><span class="piece xpiece small" aria-hidden="true"></span></button>
+            <button type="button" class="box" id="o" data-mark="O" aria-label="Play as O" aria-pressed="false"><span class="piece opiece small" aria-hidden="true"></span></button>
+          </fieldset>
+          </div>
+          <div class="menu-score-summary" role="group" aria-label="Scores">
+            <span class="single-score"
+              >Computer wins:
+              <strong class="score" id="computerscore">0</strong></span
+            >
+            <span class="single-score"
+              >Your wins:
+              <strong class="score" id="playerscore">0</strong></span
+            >
+            <span class="single-score">Drawn: <strong class="score" id="drawscore">0</strong></span>
+            <span class="multi-score" hidden>Player 1 (X) wins: <strong class="score" id="player1score">0</strong></span>
+            <span class="multi-score" hidden>Player 2 (O) wins: <strong class="score" id="player2score">0</strong></span>
+            <span class="multi-score" hidden>Drawn: <strong class="score" id="multidrawscore">0</strong></span>
+          </div>
+          <div class="menu-reset-row">
+            <button type="button" class="linkbtn" id="reset-scores">
+              Reset scores
+            </button>
+          </div>
+          </fieldset>
+          <hr />
+          <fieldset class="sound-setting">
+            <legend>Sound</legend>
+            <div class="sound-controls">
+              <button type="button" id="sound-toggle" class="option-slider" role="switch" aria-label="Sound" aria-checked="true">
+                <span class="slider-track" aria-hidden="true"></span><span class="slider-value">On</span>
+              </button>
+              <label class="volume-control" for="sound-volume">
+                Volume <input id="sound-volume" type="range" min="0" max="100" step="1" value="100" />
+                <output id="volume-value" for="sound-volume">100%</output>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset id="theme-options">
+            <legend>Select theme</legend>
+            <label class="radiobox">Standard<input type="radio" name="theme" value="standard" checked /><span class="radiomark"></span></label>
+            <label class="radiobox">Neon<input type="radio" name="theme" value="neon" /><span class="radiomark"></span></label>
+            <label class="radiobox">Dark<input type="radio" name="theme" value="dark" /><span class="radiomark"></span></label>
+            <label class="radiobox">Retro<input type="radio" name="theme" value="retro" /><span class="radiomark"></span></label>
+          </fieldset>
+          <div class="menu-footer-actions">
+            <button
+              class="game-menu-action"
+              id="menu-about"
+              type="button"
+              data-action="about"
+            >
+              About
+            </button>
+            <button
+              class="game-menu-action"
+              id="menu-exit-app"
+              type="button"
+              hidden
+            >
+              Exit app
+            </button>
+          </div>
+          <footer class="popup-footer">&copy; 2026 Ian Smith Consulting</footer>
         </nav>
       </div>
 
       <div class="pageinner">
-        <div class="backdrop" id="backdrop"></div>
-
-        <section
-          class="dropin"
-          id="start"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="start-title"
-        >
-          <button
-            type="button"
-            class="close"
-            id="close-start"
-            aria-label="Close and return to the game"
-            hidden
-          >
-            &times;
-          </button>
-
-          <h2 id="start-title">New game</h2>
-          <p>Choose your opponent, who starts, and your piece.</p>
-          <hr />
-
-          <form id="new-game-form">
-            <fieldset>
-              <legend>Game level</legend>
-              <label class="radiobox">
-                Easy
-                <input type="radio" name="rdolevel" value="Easy" />
-                <span class="radiomark"></span>
-              </label>
-              <label class="radiobox">
-                Medium
-                <input type="radio" name="rdolevel" value="Medium" />
-                <span class="radiomark"></span>
-              </label>
-              <label class="radiobox">
-                Hard
-                <input type="radio" name="rdolevel" value="Hard" checked />
-                <span class="radiomark"></span>
-              </label>
-            </fieldset>
-
-            <fieldset>
-              <legend>Who starts?</legend>
-              <label class="radiobox">
-                Player
-                <input type="radio" name="rdofirst" value="player" />
-                <span class="radiomark"></span>
-              </label>
-              <label class="radiobox">
-                Computer
-                <input type="radio" name="rdofirst" value="computer" checked />
-                <span class="radiomark"></span>
-              </label>
-            </fieldset>
-
-            <fieldset>
-              <legend>Your piece</legend>
-              <button
-                type="button"
-                class="box"
-                id="x"
-                data-mark="X"
-                aria-label="Play as X"
-                aria-pressed="true"
-              >
-                <span class="piece xpiece small" aria-hidden="true"></span>
-              </button>
-              <button
-                type="button"
-                class="box"
-                id="o"
-                data-mark="O"
-                aria-label="Play as O"
-                aria-pressed="false"
-              >
-                <span class="piece opiece small" aria-hidden="true"></span>
-              </button>
-            </fieldset>
-
-            <button class="maincta" id="start-new-game" type="submit">
-              Start game
-            </button>
-          </form>
-        </section>
-
         <main id="mainsection">
           <p class="status" id="status" role="status" aria-live="polite">
             Choose your options to start.
           </p>
 
-          <div class="gcontainer" id="board" role="group" aria-label="Game board">
-            <button type="button" class="game-field" id="c1" aria-label="Row 1, column 1, empty" aria-disabled="true"></button>
-            <button type="button" class="game-field" id="c2" aria-label="Row 1, column 2, empty" aria-disabled="true"></button>
-            <button type="button" class="game-field" id="c3" aria-label="Row 1, column 3, empty" aria-disabled="true"></button>
-            <button type="button" class="game-field" id="c4" aria-label="Row 2, column 1, empty" aria-disabled="true"></button>
-            <button type="button" class="game-field" id="c5" aria-label="Row 2, column 2, empty" aria-disabled="true"></button>
-            <button type="button" class="game-field" id="c6" aria-label="Row 2, column 3, empty" aria-disabled="true"></button>
-            <button type="button" class="game-field" id="c7" aria-label="Row 3, column 1, empty" aria-disabled="true"></button>
-            <button type="button" class="game-field" id="c8" aria-label="Row 3, column 2, empty" aria-disabled="true"></button>
-            <button type="button" class="game-field" id="c9" aria-label="Row 3, column 3, empty" aria-disabled="true"></button>
+          <div class="board-space">
+          <div
+            class="gcontainer"
+            id="board"
+            role="group"
+            aria-label="Game board"
+            aria-describedby="board-help"
+          >
+            <button
+              type="button"
+              class="game-field"
+              id="c1"
+              aria-label="Row 1, column 1, empty"
+              aria-disabled="true"
+            ></button>
+            <button
+              type="button"
+              class="game-field"
+              id="c2"
+              aria-label="Row 1, column 2, empty"
+              aria-disabled="true"
+            ></button>
+            <button
+              type="button"
+              class="game-field"
+              id="c3"
+              aria-label="Row 1, column 3, empty"
+              aria-disabled="true"
+            ></button>
+            <button
+              type="button"
+              class="game-field"
+              id="c4"
+              aria-label="Row 2, column 1, empty"
+              aria-disabled="true"
+            ></button>
+            <button
+              type="button"
+              class="game-field"
+              id="c5"
+              aria-label="Row 2, column 2, empty"
+              aria-disabled="true"
+            ></button>
+            <button
+              type="button"
+              class="game-field"
+              id="c6"
+              aria-label="Row 2, column 3, empty"
+              aria-disabled="true"
+            ></button>
+            <button
+              type="button"
+              class="game-field"
+              id="c7"
+              aria-label="Row 3, column 1, empty"
+              aria-disabled="true"
+            ></button>
+            <button
+              type="button"
+              class="game-field"
+              id="c8"
+              aria-label="Row 3, column 2, empty"
+              aria-disabled="true"
+            ></button>
+            <button
+              type="button"
+              class="game-field"
+              id="c9"
+              aria-label="Row 3, column 3, empty"
+              aria-disabled="true"
+            ></button>
+          </div>
+          </div>
+          <p class="sr-only" id="board-help">
+            Use the arrow keys to move between squares. Press Enter or Space to
+            place your piece.
+          </p>
+
+          <div class="actions" id="game-actions">
+            <button
+              type="button"
+              class="maincta"
+              id="play-again"
+            >
+              New game
+            </button>
           </div>
 
-          <div class="actions" id="game-actions" hidden>
-            <button type="button" class="maincta" id="play-again">Play again</button>
-            <button type="button" class="secondary" id="change-settings">Change settings</button>
-          </div>
-
-          <section class="notifications" aria-label="Scores">
-            <div class="scores">
-              <div class="label">Lost: <span class="score" id="computerscore">0</span></div>
-              <div class="label">Won: <span class="score" id="playerscore">0</span></div>
-              <div class="label">Drawn: <span class="score" id="drawscore">0</span></div>
-              <div class="label">Level: <span class="score" id="level">Hard</span></div>
+          <section class="demo-panel" id="demo-panel" aria-label="Demo scores and controls" hidden>
+            <div class="demo-scores">
+              <span>Computer-1 <strong id="demo-score-1">0</strong></span>
+              <span>Computer-2 <strong id="demo-score-2">0</strong></span>
+              <span>Draws <strong id="demo-draws">0</strong></span>
             </div>
-            <div class="tools">
-              <button type="button" class="linkbtn" id="sound-toggle" aria-pressed="true">Sound: on</button>
-              <button type="button" class="linkbtn" id="reset-scores">Reset scores</button>
+            <div class="demo-controls">
+              <button type="button" id="demo-stop">Stop</button>
+              <button type="button" id="demo-resume" disabled>Resume</button>
+              <button type="button" id="demo-end">End demo</button>
+            </div>
+          </section>
+
+          <section class="notifications" aria-label="Game controls">
+            <div class="scores">
+              <div class="label">
+                Mode: <span class="score" id="mode-label">1-Player</span><span id="level-display"> | Level: <span class="score" id="level">Hard</span></span>
+              </div>
             </div>
           </section>
         </main>
       </div>
 
-      <footer class="site-footer">
-        <div>&copy; 2026 Ian Smith Consulting</div>
-        <div class="footer-contact">
-          <a
-            class="linkedin-link"
-            href="https://www.linkedin.com/in/iansmithpm/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Visit Ian Smith’s LinkedIn profile"
-          >
-            <span class="linkedin-icon" aria-hidden="true">in</span>
-            <span>LinkedIn</span>
-          </a>
-          <span>ABN: 77 437 740 187</span>
+      <dialog id="demo-options" aria-labelledby="demo-options-title">
+        <form id="demo-options-form">
+          <h2 id="demo-options-title">Demo options</h2>
+          <label for="demo-level">Game level</label>
+          <select id="demo-level">
+            <option>Easy</option>
+            <option>Medium</option>
+            <option selected>Hard</option>
+          </select>
+          <div class="demo-dialog-actions">
+            <button type="button" id="demo-cancel">Cancel</button>
+            <button type="submit">Start demo</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="about" aria-labelledby="about-title">
+        <div class="dialog-body">
+          <form method="dialog">
+            <button class="close" type="button" aria-label="Close"><span class="close-symbol" aria-hidden="true">&times;</span></button>
+          </form>
+          <h2 id="about-title">About Tic Tac Toe</h2>
+          <p>
+            Play classic Tic Tac Toe against the computer or another player.
+            In 1-player mode, choose your piece, difficulty and who starts.
+            The menu also lets you select a theme and toggle sound. Your scores
+            and preferences are saved on this device.
+          </p>
+          <details>
+            <summary>Version history</summary>
+            <ul>
+              <li>
+                <strong>V1.1.0</strong>: Added Demo mode and volume controls.
+              </li>
+              <li>
+                <strong>V1.0.3</strong>: Added Dark theme and simplified controls in menu.
+              </li>
+              <li>
+                <strong>V1.0.1</strong>: Added themes and 2-player mode.
+              </li>
+              <li>
+                <strong>V1.0.0</strong>: Three difficulty levels, X/O choice,
+                turn-order options, score tracking, and sound controls.
+              </li>
+            </ul>
+          </details>
+          <p>
+            A game by
+            <a
+              href="https://iansmithconsulting.com.au/index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Ian Smith Consulting</a
+            >.
+          </p>
+          <footer class="popup-footer">&copy; 2026 Ian Smith Consulting</footer>
         </div>
-      </footer>
+      </dialog>
     </div>
 
-    <script src="../../isc_js/game-menu.js"></script>
-    <script src="./assets/ttt.js"></script>
+    <script>
+      // Keep the splash in the native shell and open the menu immediately on the web.
+      (function () {
+        var splash = document.getElementById("splash");
+        var native = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
+        if (!native) { splash.hidden = true; }
+        window.addEventListener("load", function () {
+          window.setTimeout(function () {
+            splash.remove();
+            window.dispatchEvent(new Event("ticSplashFinished"));
+          }, native ? 1500 : 0);
+        });
+      })();
+    </script>
+
+    <script src="./js/myapp-menu.js"></script>
+    <script src="./js/myapp.js"></script>
   </body>
 </html>
-
-
-

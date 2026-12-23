@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#19365f"/><stop offset="1" stop-color="#117fa0"/></linearGradient>
+    <linearGradient id="paper" x2=".15" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dceeff"/></linearGradient>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.7"><feGaussianBlur in="SourceAlpha" stdDeviation="24"/><feOffset dy="24"/><feComponentTransfer><feFuncA type="linear" slope=".4"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/><circle cx="180" cy="825" r="280" fill="#65f4ed" opacity=".11"/><circle cx="840" cy="190" r="220" fill="#fff" opacity=".08"/>
+  <g transform="translate(-30.72 -30.72) scale(1.06)"><g filter="url(#shadow)" transform="rotate(5 512 512)">
+    <rect x="162" y="164" width="700" height="700" rx="92" fill="#0d263e" opacity=".4" transform="translate(0 18)"/>
+    <rect x="162" y="150" width="700" height="700" rx="92" fill="url(#paper)"/>
+    <rect x="198" y="186" width="628" height="628" rx="20" fill="#fff"/>
+    <path d="M407.33 186h209.34v209.33H407.33z M198 395.33h209.33v209.34H198z M616.67 395.33H826v209.34H616.67z M407.33 604.67h209.34V814H407.33z" fill="#edf1f4"/>
+    <g stroke="#d5dfe6" stroke-width="3"><path d="M267.78 186v628M337.56 186v628M407.33 186v628M477.11 186v628M546.89 186v628M616.67 186v628M686.44 186v628M756.22 186v628M198 255.78h628M198 325.56h628M198 395.33h628M198 465.11h628M198 534.89h628M198 604.67h628M198 674.44h628M198 744.22h628"/></g>
+    <g stroke="#192f49" stroke-width="10"><path d="M407.33 186v628M616.67 186v628M198 395.33h628M198 604.67h628"/><rect x="198" y="186" width="628" height="628" fill="none"/></g>
+    <g fill="#3d716a">
+      <rect x="477.11" y="325.56" width="69.78" height="69.78"/>
+      <rect x="407.33" y="465.11" width="69.78" height="69.78"/><rect x="686.44" y="604.67" width="69.78" height="69.78"/>
+      <rect x="546.89" y="744.22" width="69.78" height="69.78"/>
+    </g>
+    <g font-family="Arial,sans-serif" font-size="47" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#192f49">
+      <text x="232.9" y="220.9">3</text><text x="372.4" y="220.9">5</text><text x="442.2" y="220.9">7</text><text x="512" y="220.9">2</text>
+      <text x="721.3" y="290.7">3</text><text x="791.1" y="290.7">9</text>
+      <text x="232.9" y="360.4">6</text><text x="512" y="360.4" fill="#fff">4</text>
+      <text x="581.8" y="430.2">2</text><text x="651.6" y="430.2">5</text><text x="721.3" y="430.2">1</text>
+      <text x="232.9" y="500">7</text><text x="372.4" y="500">2</text><text x="442.2" y="500" fill="#fff">4</text><text x="512" y="500">1</text><text x="581.8" y="500">5</text><text x="651.6" y="500">8</text><text x="721.3" y="500">9</text>
+      <text x="232.9" y="569.8">1</text><text x="372.4" y="569.8">8</text><text x="512" y="569.8">6</text><text x="581.8" y="569.8">7</text><text x="721.3" y="569.8">2</text><text x="791.1" y="569.8">3</text>
+      <text x="232.9" y="639.6">8</text><text x="372.4" y="639.6">7</text><text x="512" y="639.6">9</text><text x="581.8" y="639.6">1</text><text x="651.6" y="639.6">6</text><text x="721.3" y="639.6" fill="#fff">4</text><text x="791.1" y="639.6">5</text>
+      <text x="302.7" y="709.3">9</text><text x="372.4" y="709.3" fill="#3d716a">1</text><text x="581.8" y="709.3">8</text><text x="651.6" y="709.3" fill="#3d716a">3</text><text x="721.3" y="709.3">7</text>
+      <text x="232.9" y="779.1">5</text><text x="512" y="779.1">7</text><text x="581.8" y="779.1" fill="#fff">4</text><text x="651.6" y="779.1">9</text><text x="721.3" y="779.1">8</text><text x="791.1" y="779.1">1</text>
+    </g>
+  </g></g>
+</svg>

@@ -1,0 +1,774 @@
+/* ==========================================================================
+   Ian Smith Consulting: shared game chrome
+   Header (with hamburger menu), page wrapper and footer. Reusable styles only:
+   anything specific to one game belongs in that game's own stylesheet.
+
+   Markup contract (IDs are used by the game menu):
+     .pageouter > #top_bar (#navlogo, #navtitle, #navhamburger)
+                > #navoverlay > #navmenu
+                > .pageinner   (the game)
+                > footer.popup-footer
+   ========================================================================== */
+
+:root {
+  /* Brand */
+  --app-navy: #16283f;
+  --app-header-bg: #f5f7f8;
+  --app-header-fg: #16283f;
+  --app-header-logo-h: 34px;
+  --app-white: #fff;
+  --app-light: #f5f7f8;
+  --app-standard-bg: #f5f7f8;
+  --app-border: #dce3e8;
+  --app-control: #7b8a96;   /* borders of form controls (3:1 on white) */
+  --app-text: #273441;
+  --app-accent: #117fa0;
+  --app-accent-hover: #0d6680;
+  --app-hover-tint: #eef4f3;
+  --app-overlay: rgb(22 40 63 / 45%);
+  --app-backdrop: rgb(22 40 63 / 55%);
+  --app-shadow-header: rgb(22 40 63 / 15%);
+  --app-shadow-menu: rgb(22 40 63 / 18%);
+  --app-shadow-dialog: rgb(22 40 63 / 22%);
+  --app-splash-start: #19365f;
+  --app-splash-end: #117fa0;
+  --app-tint: #e8f0ef;
+
+  /* Layout, shared so header, footer and games line up */
+  --app-content-width: 1080px;
+  --app-gutter: 16px;
+  --app-header-h: 56px;
+  --app-edge: max(
+    var(--app-gutter),
+    calc((100% - var(--app-content-width)) / 2 + var(--app-gutter))
+  );
+
+  /* Stacking order. Games should use these rather than their own numbers. */
+  --app-z-overlay: 110;
+  --app-z-menu: 120;
+  --app-z-header: 130;
+  --app-z-backdrop: 190;
+  --app-z-modal: 200;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --app-gutter: 12px;
+    --app-header-h: 48px;
+    --app-header-logo-h: 30px;
+  }
+}
+
+html {
+  scroll-padding-top: var(--app-header-h);
+}
+
+/* ---------- Page wrapper: keeps the footer at the bottom ---------- */
+
+.pageouter {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--app-light);
+}
+
+.pageouter > .pageinner {
+  flex: 1 0 auto;
+}
+
+/* ---------- Header ---------- */
+
+#top_bar {
+  position: sticky;
+  z-index: var(--app-z-header);
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--app-header-h);
+  padding: 0 max(var(--app-edge), env(safe-area-inset-right))
+    0 max(var(--app-edge), env(safe-area-inset-left));
+  background: var(--app-header-bg);
+  box-shadow: 0 2px 8px var(--app-shadow-header);
+  color: var(--app-header-fg);
+}
+
+#navlogo {
+  display: block;
+  grid-column: 1;
+  justify-self: start;
+  box-sizing: border-box;
+  width: auto;
+  height: var(--app-header-logo-h);
+  padding: 0;
+  border-radius: 0;
+  background: var(--app-header-fg);
+}
+
+#navlogo:focus-visible {
+  outline: 3px solid var(--app-white);
+  outline-offset: 2px;
+}
+
+#navlogo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+#navtitle {
+  grid-column: 2;
+  justify-self: center;
+  min-width: 0;
+  margin: 0;
+  color: var(--app-header-fg);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* Hamburger: 44px tap target; the three bars are plain blocks (div or span) */
+#navhamburger {
+  display: flex;
+  grid-column: 3;
+  justify-self: end;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+#navhamburger:hover {
+  background: var(--app-accent);
+}
+
+#navhamburger:focus-visible {
+  background: var(--app-accent);
+  outline: 3px solid var(--app-white);
+  outline-offset: 2px;
+}
+
+#navhamburger .bar1,
+#navhamburger .bar2,
+#navhamburger .bar3 {
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin: 0;
+  border-radius: 2px;
+  background: var(--app-header-fg);
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+/* Open state follows the accessible state; .change is kept for older markup */
+#navhamburger[aria-expanded="true"] .bar1,
+#navhamburger.change .bar1 {
+  transform: translateY(8px) rotate(45deg);
+}
+
+#navhamburger[aria-expanded="true"] .bar2,
+#navhamburger.change .bar2 {
+  opacity: 0;
+}
+
+#navhamburger[aria-expanded="true"] .bar3,
+#navhamburger.change .bar3 {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #navhamburger .bar1,
+  #navhamburger .bar2,
+  #navhamburger .bar3 {
+    transition: none;
+  }
+}
+
+@media (max-width: 600px) {
+  #top_bar {
+    gap: 8px;
+  }
+
+  #navlogo {
+    width: 80px;
+    height: 44px;
+  }
+
+  #navtitle {
+    font-size: 18px;
+  }
+}
+
+/* ---------- Menu ---------- */
+
+#navoverlay {
+  position: fixed;
+  z-index: var(--app-z-overlay);
+  inset: 0;
+  background: var(--app-overlay);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 600px) {
+  
+}
+
+/* ---------- Popup footer ---------- */
+
+.popup-footer {
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--app-border);
+  color: var(--app-text);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* ---------- App splash screen ---------- */
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, var(--app-splash-start) 0%, var(--app-splash-end) 100%);
+  color: var(--app-white);
+  text-align: center;
+}
+
+.splash-logo {
+  width: min(55vw, 220px);
+  height: auto;
+}
+
+.splash-company {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.splash h1 {
+  margin: 0;
+  color: var(--app-white);
+}
+
+.splash-game {
+  width: min(58vw, 300px);
+  height: auto;
+  margin-top: 0.5rem;
+  border-radius: 12px;
+}
+
+/* Header and menu contrast */
+#top_bar > img {
+  display: block;
+  grid-column: 1;
+  justify-self: start;
+  width: auto;
+  height: 34px;
+  max-width: 90px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+#top_bar { background: var(--app-header-bg); color: var(--app-header-fg); }
+#navtitle { color: var(--app-header-fg); }
+#navhamburger .bar1,
+#navhamburger .bar2,
+#navhamburger .bar3 { background: var(--app-header-fg); }
+#navhamburger:focus-visible { outline-color: var(--app-header-fg); }
+
+
+
+
+
+
+/* Shared New Game controls */
+#play-again{
+  border: 2px solid var(--app-accent);
+  border-radius: 4px;
+  background: var(--app-accent);
+  color: var(--app-white);
+  -webkit-text-fill-color: var(--app-white);
+  font: inherit;
+  cursor: pointer;
+}
+
+#play-again:hover,
+#play-again:focus,
+#play-again:focus-visible,
+#play-again:active{
+  border-color: var(--app-navy);
+  background: var(--app-navy);
+  color: var(--app-white);
+  -webkit-text-fill-color: var(--app-white);
+}
+
+#play-again {
+  display: block;
+  margin: 1rem auto 0;
+  padding: 0.65rem 1.25rem;
+}
+
+
+
+
+
+/* Shared menu controls */
+:root {
+  --menu-surface: #ffffff;
+  --menu-text: #273441;
+  --menu-border: #dce3e8;
+  --menu-hover-border: #117fa0;
+  --menu-hover-surface: #eef4f3;
+  --menu-primary: #117fa0;
+  --menu-primary-text: #ffffff;
+  --menu-primary-hover: #0d6680;
+  --menu-primary-hover-text: #ffffff;
+  --menu-track: #dce3e8;
+  --menu-track-border: #7b8a96;
+  --menu-thumb: #273441;
+  --menu-selected: #117fa0;
+  --menu-focus: #117fa0;
+  --menu-disabled-text: #596975;
+  --menu-disabled-surface: #f5f7f8;
+}
+:root[data-theme="neon"] {
+  --menu-surface: #151329;
+  --menu-text: #ffffff;
+  --menu-border: #433568;
+  --menu-hover-border: #ff70e2;
+  --menu-hover-surface: #26133c;
+  --menu-primary: #ff2bd6;
+  --menu-primary-text: #111126;
+  --menu-primary-hover: #ff70e2;
+  --menu-primary-hover-text: #111126;
+  --menu-track: #28223f;
+  --menu-track-border: #a894d6;
+  --menu-thumb: #f6f4ff;
+  --menu-selected: #ff2bd6;
+  --menu-focus: #ff70e2;
+  --menu-disabled-text: #b9a8d4;
+  --menu-disabled-surface: #21183b;
+}
+:root[data-theme="dark"] {
+  --menu-surface: #222832;
+  --menu-text: #e0e6ef;
+  --menu-border: #414b59;
+  --menu-hover-border: #51b8dc;
+  --menu-hover-surface: #273744;
+  --menu-primary: #51b8dc;
+  --menu-primary-text: #14181e;
+  --menu-primary-hover: #78cce8;
+  --menu-primary-hover-text: #14181e;
+  --menu-track: #414b59;
+  --menu-track-border: #8593a5;
+  --menu-thumb: #e0e6ef;
+  --menu-selected: #51b8dc;
+  --menu-focus: #51b8dc;
+  --menu-disabled-text: #a0acba;
+  --menu-disabled-surface: #14181e;
+}
+:root[data-theme="retro"] {
+  --menu-surface: #0b1d12;
+  --menu-text: #c8ffd0;
+  --menu-border: #287247;
+  --menu-hover-border: #8dffad;
+  --menu-hover-surface: #102d1b;
+  --menu-primary: #35d06f;
+  --menu-primary-text: #06150e;
+  --menu-primary-hover: #8dffad;
+  --menu-primary-hover-text: #06150e;
+  --menu-track: #102d1b;
+  --menu-track-border: #72c98d;
+  --menu-thumb: #c8ffd0;
+  --menu-selected: #35d06f;
+  --menu-focus: #8dffad;
+  --menu-disabled-text: #91bd9b;
+  --menu-disabled-surface: #07130c;
+}
+#navmenu {
+  position: fixed;
+  z-index: var(--app-z-menu);
+  top: calc(var(--app-header-h) + 12px);
+  right: var(--app-edge);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100vh - var(--app-header-h) - 36px);
+  max-height: calc(100dvh - var(--app-header-h) - 36px);
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--menu-border);
+  border-radius: 8px;
+  background: var(--menu-surface);
+  color: var(--menu-text);
+  box-shadow: 0 8px 24px var(--app-shadow-menu);
+}
+#navmenu [hidden] { display: none !important; }
+#navmenu h3, #navmenu legend, #navmenu label,
+#navmenu .slider-value, #navmenu .hint, #navmenu .menu-score-summary,
+#navmenu .popup-footer { color: var(--menu-text); }
+#navmenu h3 { margin: 12px 0 8px; font-size: 0.9rem; font-weight: 700; }
+#navmenu hr { border: 0; border-top: 1px solid var(--menu-border); margin: 4px 0 10px; }
+#navmenu fieldset {
+  min-width: 0;
+  margin: 0 0 10px;
+  padding: 8px 10px 10px;
+  border: 1px solid var(--menu-border);
+  border-radius: 6px;
+}
+#navmenu legend { margin: 0; padding: 0 5px; font-size: 1rem; font-weight: 700; }
+#navmenu .game-options-group #single-player-options fieldset {
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+}
+#navmenu #single-player-options legend { font-size: 0.9rem; font-weight: 500; }
+#navmenu .game-settings-group { display: flex; flex-direction: column; align-items: flex-start; }
+#navmenu .level-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+#navmenu .hint { margin: 6px 0 0; font-size: 0.875rem; }
+#navmenu .menu-game-actions, #navmenu .menu-footer-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+#navmenu .menu-game-actions #menu-new-game { flex: 1 1 auto; }
+#navmenu .menu-game-actions #menu-demo,
+#navmenu .menu-game-actions #menu-close-app { flex: 0 0 auto; width: auto; }
+#navmenu .game-menu-action {
+  display: block;
+  box-sizing: border-box;
+  min-height: 40px;
+  width: 100%;
+  margin: 6px 0;
+  padding: 10px 13px;
+  border: 1px solid var(--menu-border);
+  border-radius: 6px;
+  background: var(--menu-surface);
+  color: var(--menu-text);
+  -webkit-text-fill-color: var(--menu-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+#navmenu .game-menu-action:hover,
+#navmenu .game-menu-action:focus-visible,
+#navmenu .game-menu-action:active {
+  border-color: var(--menu-hover-border);
+  background: var(--menu-hover-surface);
+  color: var(--menu-text);
+  -webkit-text-fill-color: var(--menu-text);
+}
+#navmenu #menu-new-game,
+#navmenu #menu-new-game:hover,
+#navmenu #menu-new-game:focus,
+#navmenu #menu-new-game:focus-visible,
+#navmenu #menu-new-game:active {
+  border-color: var(--menu-primary);
+  background: var(--menu-primary);
+  color: var(--menu-primary-text);
+  -webkit-text-fill-color: var(--menu-primary-text);
+}
+#navmenu #menu-new-game:hover,
+#navmenu #menu-new-game:active {
+  background: var(--menu-primary-hover);
+  border-color: var(--menu-primary-hover);
+  color: var(--menu-primary-hover-text);
+  -webkit-text-fill-color: var(--menu-primary-hover-text);
+}
+#navmenu .menu-footer-actions .game-menu-action { flex: 1 1 0; width: auto; margin: 0; text-align: center; }
+#navmenu .option-slider, #navmenu .radiobox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 36px;
+  width: auto;
+  min-width: 0;
+  margin: 4px 0;
+  border: 1px solid var(--menu-border);
+  border-radius: 6px;
+  background: var(--menu-surface);
+  color: var(--menu-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+#navmenu .option-slider { gap: 0.65rem; padding: 0.2rem 0.4rem; }
+#navmenu .radiobox { margin-right: 6px; padding: 0.3rem 0.55rem 0.3rem 2.15rem; }
+#navmenu .level-options .radiobox { margin-right: 0; padding-left: 1.8rem; font-size: clamp(13px, 3.8vw, 16px); }
+#navmenu .option-slider:hover, #navmenu .option-slider:focus-visible,
+#navmenu .option-slider:focus-within, #navmenu .radiobox:hover,
+#navmenu .radiobox:focus-within { border-color: var(--menu-hover-border); }
+#navmenu :is(button, input, .radiobox, .option-slider):focus-visible,
+#navmenu .radiobox:focus-within, #navmenu .checkbox-switch:focus-within {
+  outline: 2px solid var(--menu-focus);
+  outline-offset: 2px;
+}
+#navmenu .slider-track {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  flex: 0 0 42px;
+  border: 1px solid var(--menu-track-border);
+  border-radius: 20px;
+  background: var(--menu-track);
+}
+#navmenu .slider-track::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--menu-thumb);
+  content: "";
+}
+#navmenu .option-slider[aria-checked="true"] .slider-track,
+#navmenu .checkbox-switch input:checked + .slider-track {
+  border-color: var(--menu-selected);
+  background: var(--menu-selected);
+}
+#navmenu .option-slider[aria-checked="true"] .slider-track::after,
+#navmenu .checkbox-switch input:checked + .slider-track::after {
+  left: 20px;
+  background: var(--menu-primary-text);
+}
+#navmenu .checkbox-switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+#navmenu .slider-value { min-width: 0; text-align: left; }
+#navmenu .radiobox input {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#navmenu .radiomark {
+  position: absolute;
+  top: 50%;
+  left: 0.4rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  transform: translateY(-50%);
+  border: 2px solid var(--menu-track-border);
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: none;
+}
+#navmenu .level-options .radiomark { left: 0.3rem; width: 1.2rem; height: 1.2rem; }
+#navmenu .radiobox input:checked ~ .radiomark { border-color: var(--menu-selected); }
+#navmenu .radiobox input:checked ~ .radiomark::after {
+  position: absolute;
+  inset: 25%;
+  border: 0;
+  border-radius: 50%;
+  background: var(--menu-selected);
+  content: "";
+}
+#navmenu .sound-controls { width: 100%; }
+#navmenu .volume-control {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.65rem;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 8px 0;
+  color: var(--menu-text);
+  text-align: left;
+}
+#navmenu .volume-control input[type="range"] {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  accent-color: var(--menu-selected);
+}
+#navmenu .volume-control input:disabled {
+  accent-color: var(--menu-disabled-text);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+#navmenu .volume-control output { flex: 0 0 3.5em; text-align: right; }
+#navmenu .menu-score-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin-top: 4px;
+  font-size: 0.9rem;
+}
+#navmenu .menu-reset-row { margin-top: 4px; }
+#navmenu .linkbtn {
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--menu-text);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+#navmenu .popup-footer { color: var(--menu-text); }
+
+
+/* Shared About dialog */
+dialog#about {
+  box-sizing: border-box;
+  width: min(720px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  padding: 0;
+  border: 1px solid var(--menu-border);
+  border-radius: 6px;
+  background: var(--menu-surface);
+  color: var(--menu-text);
+  box-shadow: 0 16px 40px var(--app-shadow-dialog);
+}
+dialog#about::backdrop { background: var(--app-backdrop); }
+dialog#about .dialog-body { position: relative; padding: 20px; }
+dialog#about .dialog-body form { margin: 0; }
+dialog#about .dialog-body h2 {
+  margin: 0 40px 12px 0;
+  color: var(--menu-text);
+  font-size: 1.4rem;
+}
+dialog#about .dialog-body p { margin: 12px 0; padding: 0; line-height: 1.55; }
+dialog#about .dialog-body ul { padding-left: 22px; }
+dialog#about .dialog-body li { margin: 8px 0; }
+dialog#about summary { color: var(--menu-text); font-weight: 700; cursor: pointer; }
+dialog#about a {
+  color: var(--app-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+dialog#about a:hover { color: var(--menu-hover-border); }
+dialog#about .close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--menu-border);
+  border-radius: 4px;
+  background: var(--menu-hover-surface);
+  color: var(--menu-text);
+  -webkit-text-fill-color: var(--menu-text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+dialog#about .close:hover,
+dialog#about .close:active {
+  border-color: var(--menu-hover-border);
+  background: var(--menu-hover-surface);
+  color: var(--menu-text);
+  -webkit-text-fill-color: var(--menu-text);
+}
+dialog#about :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--menu-focus);
+  outline-offset: 2px;
+}
+:root[data-theme="neon"] dialog#about .close {
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}
+:root[data-theme="retro"] dialog#about .close .close-symbol { display: none; }
+:root[data-theme="retro"] dialog#about .close::after {
+  content: "X";
+  font: 700 20px / 1 "GlassTTY VT220", "Courier New", monospace;
+}
+dialog#about .popup-footer {
+  margin: 16px 0 0;
+  border-color: var(--menu-border);
+  color: var(--menu-text);
+}
+
+
+/* The splash always uses Standard styling, independent of the saved theme. */
+:root .splash {
+  background: linear-gradient(135deg, #19365f 0%, #117fa0 100%);
+  color: #fff;
+  color-scheme: light;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  font-synthesis: auto;
+  line-height: normal;
+}
+:root .splash h1 {
+  margin: 0;
+  color: #fff;
+  font: 700 2rem / 1.2 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+:root .splash .splash-company {
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  font: 600 1rem / normal "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.04em;
+}

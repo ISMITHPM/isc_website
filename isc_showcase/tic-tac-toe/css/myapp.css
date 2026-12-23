@@ -1,0 +1,1011 @@
+/* Tic-Tac-Toe | Ian Smith Consulting
+   Game-specific stylesheet.
+   The app header and shared UI are styled by myapp-header.css */
+
+:root {
+  /* Brand colours, layout and z-index tokens come from myapp-header.css */
+  --ttt-x-orange: #d68b48;
+  --ttt-o-green: #568d84;
+  --ttt-win-line: #e53935;
+  --ttt-mark-stroke: clamp(8px, 0.8vw, 9px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 300px;
+  margin: 0;
+  background: var(--app-light);
+  color: var(--app-text);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+}
+
+.pageinner {
+  position: relative;
+  width: 100%;
+  max-width: var(--app-content-width);
+  margin: 0 auto;
+  padding: 20px var(--app-gutter) 48px;
+}
+
+h2,
+h3{
+  margin: 0 0 0.75rem;
+  padding: 0;
+  color: var(--app-navy);
+}
+
+h2 {
+  font-size: 1.4rem;
+}
+
+p {
+  max-width: 70ch;
+  margin: 0.5rem 0;
+  line-height: 1.55;
+}
+
+hr {
+  height: 1px;
+  margin: 1rem 0;
+  border: 0;
+  background: var(--app-border);
+}
+
+/* ---------- Dialog ---------- */
+
+.backdrop {
+  position: fixed;
+  z-index: var(--app-z-backdrop);
+  inset: 0;
+  background: var(--app-backdrop);
+}
+
+.dropin {
+  position: fixed;
+  z-index: var(--app-z-modal);
+  top: 50%;
+  left: 50%;
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 96px);
+  max-height: calc(100dvh - 96px);
+  overflow: auto;
+  padding: 1.25rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  background: var(--app-white);
+  box-shadow: 0 16px 40px var(--app-shadow-dialog);
+}
+
+
+
+
+
+
+
+
+
+/* Radio buttons: the real input stays in place (transparent) so it is keyboard accessible */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Piece chooser */
+.box {
+  display: inline-grid;
+  place-items: center;
+  width: clamp(52px, 12vw, 72px);
+  aspect-ratio: 1;
+  margin: 0.25rem 0.5rem 0.25rem 0;
+  padding: 0;
+  border: 2px solid var(--app-border);
+  border-radius: 4px;
+  background: var(--app-white);
+  cursor: pointer;
+}
+
+.box:hover {
+  border-color: var(--app-accent);
+}
+
+.box:focus-visible {
+  outline: 3px solid var(--app-navy);
+  outline-offset: 2px;
+}
+
+.box#x[aria-pressed="true"] {
+  border-color: var(--ttt-x-orange);
+  box-shadow: 0 0 0 2px var(--ttt-x-orange);
+}
+
+.box#o[aria-pressed="true"] {
+  border-color: var(--ttt-o-green);
+  box-shadow: 0 0 0 2px var(--ttt-o-green);
+}
+
+/* ---------- Buttons ---------- */
+
+.maincta,
+.secondary {
+  padding: 0.65rem 1.25rem;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.secondary {
+  margin: 1rem 0 0;
+  border: 2px solid var(--app-accent);
+  background: var(--app-white);
+  color: var(--app-accent);
+}
+
+.secondary:hover {
+  background: var(--app-tint);
+}
+
+.maincta:focus-visible,
+.secondary:focus-visible,
+.linkbtn:focus-visible{
+  outline: 3px solid var(--app-navy);
+  outline-offset: 2px;
+}
+
+/* ---------- Game ---------- */
+
+#mainsection {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.status {
+  max-width: none;
+  min-height: 2.6rem;
+  margin: 0.5rem auto 0;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  color: var(--app-navy);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.status.is-over {
+  background: var(--app-navy);
+  color: var(--app-white);
+}
+
+.gcontainer {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: min(100%, 620px, 70vh);
+  aspect-ratio: 1;
+  margin: 0.5rem auto 1rem;
+  padding: 10px;
+  border: 1px solid var(--app-border);
+  border-radius: 4px;
+  background: var(--app-white);
+}
+
+.gcontainer[class*="win-line-"]::after {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  width: 82%;
+  height: var(--ttt-win-width, clamp(5px, 0.9vw, 10px));
+  border-radius: 999px;
+  background: var(--win-line-color, var(--ttt-x-orange));
+  box-shadow: 0 0 7px color-mix(in srgb, var(--win-line-color, var(--ttt-x-orange)) 65%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.gcontainer.win-line-0::after,
+.gcontainer.win-line-1::after,
+.gcontainer.win-line-2::after { left: 9%; }
+.gcontainer.win-line-0::after { top: 16.7%; }
+.gcontainer.win-line-1::after { top: 50%; }
+.gcontainer.win-line-2::after { top: 83.3%; }
+.gcontainer.win-line-3::after,
+.gcontainer.win-line-4::after,
+.gcontainer.win-line-5::after {
+  top: 50%;
+  left: var(--win-line-column);
+  width: 0;
+  height: 82%;
+  border-left: var(--ttt-win-width, clamp(5px, 0.9vw, 10px)) solid var(--win-line-color, var(--ttt-x-orange));
+  background: transparent;
+  box-shadow: none;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+}
+.gcontainer.win-line-3::after { --win-line-column: calc(10px + (100% - 22px) / 6); }
+.gcontainer.win-line-4::after { --win-line-column: 50%; }
+.gcontainer.win-line-5::after { --win-line-column: calc(100% - 10px - (100% - 22px) / 6); }
+.gcontainer.win-line-6::after,
+.gcontainer.win-line-7::after {
+  top: 50%;
+  left: 9%;
+  transform-origin: center;
+}
+.gcontainer.win-line-6::after { transform: rotate(45deg); }
+.gcontainer.win-line-7::after { transform: rotate(-45deg); }
+
+.game-field {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+
+.game-field:nth-child(n + 4) {
+  border-top: 2px solid var(--app-border);
+}
+
+.game-field:not(:nth-child(3n + 1)) {
+  border-left: 2px solid var(--app-border);
+}
+
+.gcontainer.active .game-field[aria-disabled="false"] {
+  cursor: pointer;
+}
+
+.gcontainer.active .game-field[aria-disabled="false"]:hover {
+  background: var(--app-hover-tint);
+}
+
+.game-field:focus-visible {
+  outline: 3px solid var(--app-navy);
+  outline-offset: -3px;
+}
+
+.game-field.win {
+  background: var(--app-tint);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.actions .maincta,
+.actions .secondary {
+  margin: 0;
+}
+
+/* ---------- Pieces ---------- */
+
+.piece {
+  position: relative;
+  display: block;
+  width: 58%;
+  aspect-ratio: 1;
+}
+
+.piece.small {
+  --ttt-mark-stroke: 8px;
+  width: 70%;
+}
+
+.xpiece::before,
+.xpiece::after {
+  position: absolute;
+  top: 50%;
+  left: -10%;
+  width: 120%;
+  height: var(--ttt-mark-stroke);
+  margin-top: calc(var(--ttt-mark-stroke) / -2);
+  border-radius: 99px;
+  background: var(--ttt-x-orange);
+  content: "";
+}
+
+.xpiece::before {
+  transform: rotate(45deg);
+}
+
+.xpiece::after {
+  transform: rotate(-45deg);
+}
+
+.opiece {
+  border: var(--ttt-mark-stroke) solid var(--ttt-o-green);
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .game-field.win .piece {
+    animation: pop 0.5s ease-out;
+  }
+
+  .status.is-over {
+    animation: resultPop 0.35s ease-out;
+  }
+
+  .gcontainer.draw {
+    animation: drawPulse 0.65s ease-in-out;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.8);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes resultPop {
+  from { transform: scale(0.94); }
+  to { transform: scale(1); }
+}
+
+@keyframes drawPulse {
+  50% { box-shadow: 0 0 0 5px var(--app-tint); }
+}
+
+/* ---------- Scores ---------- */
+
+.notifications {
+  margin: 1rem auto 0;
+  padding: 0.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: 4px;
+  background: var(--app-white);
+  text-align: center;
+}
+
+.scores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 0.5rem;
+  padding: 0.25rem;
+}
+
+.label {
+  flex: 1 1 5rem;
+  min-width: 5rem;
+  color: var(--app-navy);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.score {
+  color: var(--app-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.tools {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.linkbtn {
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--app-accent);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Compact score row in the game menu. */
+
+
+
+
+
+
+
+
+@media (max-width: 600px) {
+  .pageinner {
+    padding-top: 12px;
+    padding-bottom: 32px;
+  }
+
+  .dropin {
+    padding: 1rem;
+  }
+
+  .notifications {
+    padding: 0.5rem;
+  }
+}
+
+/* About dialog matches the shared Sudoku dialog styling. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- Alternate game themes ---------- */
+
+:root[data-theme="neon"] {
+  --app-navy: #111126;
+  --app-header-bg: #090914;
+  --app-header-fg: #f6f4ff;
+  --app-light: #090914;
+  --app-border: #433568;
+  --app-control: #a894d6;
+  --app-text: #f6f4ff;
+  --app-accent: #ff2bd6;
+  --app-accent-hover: #d900b5;
+  --app-hover-tint: #26133c;
+  --app-tint: #241638;
+  --ttt-x-orange: #ffea00;
+  --ttt-o-green: #00f5d4;
+  --ttt-win-line: #ff3030;
+  --theme-surface: #151329;
+  --theme-board: #0e0c1d;
+  --theme-line: #713cff;
+  --theme-muted: #28223f;
+}
+
+:root[data-theme="retro"] {
+  --app-navy: #d8ffe0;
+  --app-header-bg: #06150e;
+  --app-header-fg: #c8ffd0;
+  --app-light: #07130c;
+  --app-border: #287247;
+  --app-control: #72c98d;
+  --app-text: #c8ffd0;
+  --app-accent: #35d06f;
+  --app-accent-hover: #20a653;
+  --app-hover-tint: #102d1b;
+  --app-tint: #12321e;
+  --ttt-x-orange: #65e68a;
+  --ttt-o-green: #65e68a;
+  --ttt-win-line: #ffffff;
+  --theme-surface: #0b1d12;
+  --theme-board: #06150e;
+  --theme-line: #287247;
+  --theme-muted: #102d1b;
+  --ttt-mark-stroke: clamp(4px, 0.45vw, 5px);
+  --ttt-win-width: 3px;
+}
+
+:root[data-theme="neon"] body,
+:root[data-theme="retro"] body,
+:root[data-theme="neon"] .pageouter,
+:root[data-theme="retro"] .pageouter {
+  background: var(--app-light);
+  color: var(--app-text);
+}
+
+:root[data-theme="neon"] #mainsection,
+:root[data-theme="retro"] #mainsection,
+:root[data-theme="neon"] .notifications,
+:root[data-theme="retro"] .notifications{
+  color: var(--app-text);
+}
+
+:root[data-theme="neon"] .gcontainer,
+:root[data-theme="retro"] .gcontainer {
+  border-color: var(--theme-line);
+  background: var(--theme-board);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--app-accent) 25%, transparent);
+}
+
+:root[data-theme="neon"] .game-field,
+:root[data-theme="retro"] .game-field {
+  color: var(--app-text);
+}
+
+:root[data-theme="neon"] .game-field:nth-child(n + 4),
+:root[data-theme="retro"] .game-field:nth-child(n + 4),
+:root[data-theme="neon"] .game-field:not(:nth-child(3n + 1)),
+:root[data-theme="retro"] .game-field:not(:nth-child(3n + 1)) {
+  border-color: var(--theme-line);
+}
+
+:root[data-theme="neon"] .notifications,
+:root[data-theme="retro"] .notifications,
+:root[data-theme="neon"] .box,
+:root[data-theme="retro"] .box{
+  border-color: var(--app-border);
+  background: var(--theme-surface);
+  color: var(--app-text);
+}
+
+:root[data-theme="neon"] h2,
+:root[data-theme="retro"] h2,
+:root[data-theme="neon"] h3,
+:root[data-theme="retro"] h3,
+:root[data-theme="neon"] .label,
+:root[data-theme="retro"] .label,
+:root[data-theme="neon"] .score,
+:root[data-theme="retro"] .score,
+:root[data-theme="neon"] .status,
+:root[data-theme="retro"] .status {
+  color: var(--app-text);
+}
+
+:root[data-theme="neon"] .status.is-over,
+:root[data-theme="retro"] .status.is-over {
+  background: var(--theme-muted);
+  color: var(--app-text);
+}
+
+:root[data-theme="neon"] .game-field.win,
+:root[data-theme="retro"] .game-field.win {
+  background: var(--app-tint);
+}
+
+:root[data-theme="neon"] .gcontainer.active .game-field[aria-disabled="false"]:hover,
+:root[data-theme="retro"] .gcontainer.active .game-field[aria-disabled="false"]:hover {
+  background: var(--app-hover-tint);
+}
+
+
+
+
+
+
+
+
+
+
+:root[data-theme="neon"] #play-again,
+:root[data-theme="retro"] #play-again,
+:root[data-theme="neon"] #play-again:hover,
+:root[data-theme="retro"] #play-again:hover {
+  border-color: var(--app-accent);
+  background: var(--app-accent);
+  color: var(--app-white);
+  -webkit-text-fill-color: var(--app-white);
+}
+
+
+:root[data-theme="neon"] #play-again:hover,
+:root[data-theme="retro"] #play-again:hover {
+  border-color: var(--app-accent-hover);
+  background: var(--app-accent-hover);
+}
+
+:root[data-theme="neon"] .maincta,
+:root[data-theme="retro"] .maincta,
+:root[data-theme="neon"] .box,
+:root[data-theme="retro"] .box,
+:root[data-theme="neon"] .linkbtn,
+:root[data-theme="retro"] .linkbtn{
+  color: var(--app-accent);
+}
+
+:root[data-theme="neon"] .maincta,
+:root[data-theme="retro"] .maincta {
+  color: var(--app-white);
+  -webkit-text-fill-color: var(--app-white);
+}
+
+
+
+/* Compact switches for settings with two choices. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --app-navy: #e0e6ef;
+  --app-header-bg: #171b22;
+  --app-header-fg: #e0e6ef;
+  --app-white: #222832;
+  --app-light: #14181e;
+  --app-border: #414b59;
+  --app-control: #8593a5;
+  --app-text: #e0e6ef;
+  --app-accent: #51b8dc;
+  --app-accent-hover: #3198bf;
+  --app-hover-tint: #273744;
+  --app-tint: #253947;
+  --ttt-x-orange: #f2ad69;
+  --ttt-o-green: #74c9ba;
+  --ttt-win-line: #ff7474;
+}
+
+
+:root[data-theme="dark"] .pageouter,
+:root[data-theme="dark"] body { background: var(--app-light); color: var(--app-text); }
+:root[data-theme="dark"] .gcontainer { background: var(--app-white); }
+
+:root[data-theme="dark"] #play-again,
+:root[data-theme="dark"] #play-again:hover,
+:root[data-theme="dark"] #play-again:focus-visible {
+  background: #17617e;
+  border-color: var(--app-accent);
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}
+:root[data-theme="dark"] .status.is-over { background: var(--app-tint); color: var(--app-text); }
+
+
+
+
+/* Soft green light along the CRT board edges. */
+:root[data-theme="retro"] .gcontainer {
+  border-color: #4a9c62;
+  box-shadow: 0 0 3px #4a9c62, 0 0 14px rgb(53 208 111 / 32%),
+    inset 0 0 4px rgb(53 208 111 / 45%);
+}
+:root[data-theme="retro"] .game-field:nth-child(n + 4) {
+  border-top: 0;
+  background-image: linear-gradient(to bottom, rgb(76 176 102 / 65%), transparent 4px);
+}
+:root[data-theme="retro"] .game-field:not(:nth-child(3n + 1)) {
+  border-left: 0;
+  background-image: linear-gradient(to right, rgb(76 176 102 / 65%), transparent 4px);
+}
+:root[data-theme="retro"] .game-field:nth-child(n + 4):not(:nth-child(3n + 1)) {
+  background-image: linear-gradient(to bottom, rgb(76 176 102 / 65%), transparent 4px),
+    linear-gradient(to right, rgb(76 176 102 / 65%), transparent 4px);
+}
+
+:root[data-theme="dark"] #top_bar > img {
+  filter: brightness(0) invert(0.88);
+}
+
+/* Highlight menu actions and piece choices in the Neon and Retro themes. */
+
+
+
+
+:root[data-theme="neon"] #navmenu .box:hover,
+:root[data-theme="neon"] #navmenu .box:focus-visible,
+:root[data-theme="retro"] #navmenu .box:hover,
+:root[data-theme="retro"] #navmenu .box:focus-visible {
+  border-color: var(--menu-hover-border);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--menu-hover-border) 45%, transparent);
+}
+
+/* Demo controls */
+
+
+
+
+
+.demo-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  margin: 1rem auto;
+  padding: 0.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  background: var(--app-white);
+  color: var(--app-text);
+}
+.demo-scores,
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+}
+.demo-scores strong { margin-left: 0.25rem; }
+.demo-controls { gap: 0.4rem; }
+.demo-controls button {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--app-control);
+  border-radius: 4px;
+  background: var(--app-light);
+  color: var(--app-text);
+  font: inherit;
+  cursor: pointer;
+}
+.demo-controls button:not(:disabled):hover,
+.demo-controls button:focus-visible {
+  border-color: var(--app-accent);
+  background: var(--app-hover-tint);
+}
+.demo-controls button:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+.demo-controls button:disabled { opacity: 0.55; cursor: default; }
+
+/* Keep demo scores legible on dark theme surfaces. */
+:root[data-theme="neon"] .demo-panel,
+:root[data-theme="retro"] .demo-panel {
+  background: var(--theme-surface);
+  border-color: var(--theme-line);
+  color: var(--app-text);
+}
+:root[data-theme="neon"] .demo-controls button,
+:root[data-theme="retro"] .demo-controls button {
+  background: var(--theme-board);
+  color: var(--app-text);
+}
+:root[data-theme="neon"] .demo-controls button:not(:disabled):hover,
+:root[data-theme="neon"] .demo-controls button:focus-visible,
+:root[data-theme="retro"] .demo-controls button:not(:disabled):hover,
+:root[data-theme="retro"] .demo-controls button:focus-visible {
+  border-color: var(--app-accent);
+  background: var(--app-hover-tint);
+}
+
+
+
+
+
+.demo-dialog-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+
+
+
+
+
+#demo-options {
+  width: min(320px, calc(100vw - 32px));
+  padding: 1.25rem;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  background: var(--app-white);
+  color: var(--app-text);
+  box-shadow: 0 12px 32px var(--app-shadow-dialog);
+}
+#demo-options::backdrop { background: var(--app-backdrop); }
+#demo-options label { display: block; margin-bottom: 0.4rem; }
+#demo-options select,
+#demo-options button {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--app-control);
+  border-radius: 4px;
+  background: var(--app-light);
+  color: var(--app-text);
+  font: inherit;
+}
+#demo-options select { width: 100%; }
+.demo-dialog-actions { justify-content: flex-end; margin-top: 1rem; }
+#demo-options button { cursor: pointer; }
+#demo-options button:hover,
+#demo-options button:focus-visible {
+  border-color: var(--app-accent);
+  background: var(--app-hover-tint);
+}
+#demo-options button:focus-visible,
+#demo-options select:focus-visible{
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+:root[data-theme="neon"] #demo-options,
+:root[data-theme="retro"] #demo-options {
+  background: var(--theme-surface);
+  border-color: var(--theme-line);
+}
+
+:root[data-theme="retro"] .piece.small {
+  --ttt-mark-stroke: 4px;
+}
+
+/* GlassTTY VT220 by Viacheslav Slavinsky, released to the public domain. */
+@font-face {
+  font-family: "GlassTTY VT220";
+  src: url("../assets/fonts/Glass_TTY_VT220.ttf") format("truetype");
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+}
+:root[data-theme="retro"] body,
+:root[data-theme="retro"] button,
+:root[data-theme="retro"] input,
+:root[data-theme="retro"] select,
+:root[data-theme="retro"] dialog {
+  font-family: "GlassTTY VT220", "Courier New", monospace;
+  font-synthesis: none;
+}
+:root[data-theme="retro"] body { font-size: 20px; }
+
+
+/* Consistent menu controls */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* About close button */
+
+
+
+
+
+
+/* Subtle borders around menu option groups. */
+
+
+
+
+
+
+
+
+
+/* Retro buttons and popups use square corners. Game pieces retain their shapes. */
+:root[data-theme="retro"] :is(button, .tool, .btn, #navmenu, #navmenu fieldset,
+  #navmenu .option-slider, #navmenu .radiobox, #navmenu .slider-track,
+  #navmenu .radiomark, dialog, .thinking-indicator, #rule-hint) {
+  border-radius: 0 !important;
+}
+:root[data-theme="retro"] #navmenu .slider-track::after,
+:root[data-theme="retro"] #navmenu .radiomark::after {
+  border-radius: 0 !important;
+}
+:root[data-theme="retro"] #navmenu input[type="range"]::-webkit-slider-thumb {
+  border-radius: 0;
+}
+:root[data-theme="retro"] #navmenu input[type="range"]::-moz-range-thumb {
+  border-radius: 0;
+}
+
+/* Fit the shared game to narrow screens and short landscape viewports. */
+html, body { min-width: 0; }
+.gcontainer {
+  width: min(100%, 620px, max(260px, 70vh));
+  width: min(100%, 620px, max(260px, 70dvh));
+}
+#navmenu > * { flex-shrink: 0; }
+#navmenu { overscroll-behavior: contain; }
+#navmenu .menu-game-actions { flex-wrap: wrap; }
+#navmenu .volume-control { min-width: 0; }
+#navmenu input[type="range"] { min-width: 0; }
+#navlogo { width: clamp(72px, 12vw, 100px); }
+#navlogo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+dialog { max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); overflow: auto; }
+@media (max-width: 400px) {
+  #navmenu { padding: 10px; }
+  #navmenu fieldset { padding: 6px; }
+  #navmenu .game-menu-action { padding: 8px; }
+}
+@media (max-height: 480px) {
+  .pageinner { padding-top: 8px; padding-bottom: 16px; }
+}
+
+#navlogo { background: transparent; }
+:root:is([data-theme="dark"], [data-theme="neon"], [data-theme="retro"]) #navlogo img {
+  filter: brightness(0) invert(1);
+}
+
+/* Fit the web board to the space left by the status and controls. */
+.web-layout .pageouter {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 340px;
+}
+.web-layout #top_bar { flex: 0 0 auto; }
+.web-layout .pageouter > .pageinner {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+  padding: 6px var(--app-gutter) max(6px, env(safe-area-inset-bottom));
+}
+.web-layout #mainsection {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  max-width: none;
+}
+.web-layout #mainsection > :not(.board-space) { flex-shrink: 0; }
+.web-layout .board-space {
+  display: grid;
+  place-items: center;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  container-type: size;
+}
+.web-layout .gcontainer {
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+  margin: 0;
+}
+.web-layout .notifications { width: min(100%, 760px); margin: 4px auto 0; }
+.web-layout .actions { margin: 4px auto; }
+@media (max-height: 520px) and (orientation: landscape) {
+  .web-layout .status { min-height: 0; margin: 0; padding: 4px 8px; }
+  .web-layout .notifications { padding: 4px; }
+}

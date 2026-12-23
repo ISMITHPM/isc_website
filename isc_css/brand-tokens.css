@@ -1,0 +1,13 @@
+/* Shared brand colours and typography for the site and games. */
+:root {
+  --isc-navy: #16283f;
+  --isc-white: #fff;
+  --isc-light: #f5f7f8;
+  --isc-border: #dce3e8;
+  --isc-control: #7b8a96;
+  --isc-text: #273441;
+  --isc-accent: #3f6e67;
+  --isc-tint: #e8f0ef;
+  --isc-linkedin: #0a66c2;
+  --isc-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}

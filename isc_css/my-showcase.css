@@ -30,6 +30,7 @@
 .status { display: inline-flex; align-items: center; gap: .25rem; padding: .22rem .55rem; border-radius: 99px; font-size: .73rem; font-weight: 800; white-space: nowrap; text-decoration: none; }
 .status-available { background: #e4f4e8; color: var(--showcase-green); }
 .status-available::before { content: "✓"; }
+.status-link { background: #e6eef7; color: var(--color-navy); text-decoration: underline; }
 .status-soon { background: #fff2d9; color: #805000; }
 .status-soon::before { content: "?"; }
 a.status:hover { box-shadow: 0 2px 7px rgb(22 40 63 / 16%); transform: translateY(-1px); }

@@ -1,0 +1,46 @@
+/* Shared footer for the website and games. */
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  flex-shrink: 0;
+  width: 100%;
+  margin-top: auto;
+  padding: 16px 20px;
+  background: var(--isc-navy);
+  color: var(--isc-white);
+  font-family: var(--isc-font);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: center;
+}
+.site-footer .footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.site-footer a { color: var(--isc-white); }
+.site-footer .linkedin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.site-footer .linkedin-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.site-footer .linkedin-icon {
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 3px;
+  background: var(--isc-linkedin);
+  color: var(--isc-white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.site-footer a:focus-visible { outline: 3px solid var(--isc-white); outline-offset: 3px; }

@@ -105,15 +105,23 @@
       row.append(svgIcon(type.id));
       const label = document.createElement("span");
       label.textContent = type.label;
-      const link = document.createElement("a");
+      const link = document.createElement(type.url ? "a" : "span");
       link.className = `status ${type.status === "available" ? "status-available" : "status-soon"}`;
-      link.href = type.url;
+      if (type.url) link.href = type.url;
       link.textContent = type.linkLabel;
-      if (/^https:\/\//i.test(type.url)) {
+      if (type.url && /^https:\/\//i.test(type.url)) {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
       }
       row.append(label, link);
+      if (type.downloadUrl) {
+        const download = document.createElement("a");
+        download.className = "status status-link";
+        download.href = type.downloadUrl;
+        download.download = "";
+        download.textContent = "Download .apk";
+        row.append(download);
+      }
       list.append(row);
     });
     return list;

@@ -1,28 +1,57 @@
 <!doctype html>
-<html lang="en-AU">
+<html lang="en-AU" class="web-layout">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
+        document.documentElement.classList.remove("web-layout");
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
-      content="Play Sudoku by Ian Smith Consulting: three levels, every puzzle has one solution."
-    />
+      content="Play Sudoku by Ian Smith Consulting: three levels, every puzzle has one solution."/>
     <title>Sudoku | Ian Smith Consulting</title>
-    <link rel="icon" href="../../isc_images/ISC-favicon.svg" type="image/svg+xml" />
-    <link href="./assets/sudoku.css" rel="stylesheet" />
-    <link href="../../isc_css/game-header.css" rel="stylesheet" />
+    <link rel="icon" href="./assets/images/myapp.svg" type="image/svg+xml" />
+    <link href="./css/myapp-header.css" rel="stylesheet" />
+    <link href="./css/myapp.css" rel="stylesheet" />
+    <script>
+      try {
+        var savedTheme = JSON.parse(localStorage.getItem("isc-sudoku-v1") || "{}").theme;
+        if (["standard", "neon", "dark", "retro"].indexOf(savedTheme) !== -1) {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (error) {}
+    </script>
   </head>
 
   <body>
+    <div
+      class="splash"
+      id="splash"
+      aria-label="Sudoku by Ian Smith Consulting"
+    >
+      <h1>Sudoku</h1>
+
+      <img
+        class="splash-game"
+        src="./assets/images/myapp.svg"
+        alt=""
+        aria-hidden="true"
+      />
+
+      <img
+        class="splash-logo"
+        src="./assets/images/isclogo-white.svg"
+        alt="ISC"
+      />
+      <p class="splash-company">&copy; 2026 Ian Smith Consulting</p>
+    </div>
+
     <div class="pageouter">
       <header id="top_bar">
-        <a
-          id="navlogo"
-          href="../../my-showcase.html"
-          aria-label="Go to My Showcase"
-        >
-          <img src="../../isc_images/ISC-logo.svg" alt="Ian Smith Consulting" />
-        </a>
+        <a id="navlogo" href="../../my-showcase.html" aria-label="Go to My Showcase"><img src="./assets/images/isclogo.svg" alt="Ian Smith Consulting" /></a>
+
         <div id="navtitle">Sudoku</div>
         <button
           id="navhamburger"
@@ -38,74 +67,195 @@
       </header>
 
       <div id="navoverlay" aria-hidden="true" style="display: none">
-        <nav id="navmenu" aria-label="Sudoku menu" style="display: none">
-          <h3>New Game</h3>
-
-          <fieldset>
+                <nav id="navmenu" aria-label="Sudoku menu" style="display: none">
+          <div class="menu-game-actions">
+            <button class="game-menu-action" id="menu-new-game" type="button" data-action="newGame">New game</button>
+            <button class="game-menu-action" id="menu-close-app" type="button">Exit App</button>
+          </div>
+          <h3>GAME OPTIONS</h3>
+          <fieldset class="level-settings">
             <legend>Level</legend>
-            <label class="opt">
-              <input type="radio" name="level" value="easy" /> Easy
-            </label>
-            <label class="opt">
-              <input type="radio" name="level" value="normal" /> Normal
-            </label>
-            <label class="opt">
-              <input type="radio" name="level" value="hard" /> Hard
-            </label>
-            <p class="hint">Applies when you press Start.</p>
+            <div class="level-options">
+              <label class="radiobox">Easy<input type="radio" name="level" value="easy" /><span class="radiomark"></span></label>
+              <label class="radiobox">Normal<input type="radio" name="level" value="normal" /><span class="radiomark"></span></label>
+              <label class="radiobox">Hard<input type="radio" name="level" value="hard" /><span class="radiomark"></span></label>
+            </div>
+            <p class="hint">Applies to the next game.</p>
           </fieldset>
-
           <hr />
-
           <fieldset>
-            <legend>Helpers</legend>
-            <label class="opt">
-              <input type="checkbox" id="opt-conflicts" /> Show conflicts
-            </label>
-            <label class="opt">
-              <input type="checkbox" id="opt-same" /> Show same
-            </label>
-            <label class="opt">
-              <input type="checkbox" id="opt-counts" /> Count used
-            </label>
-            <label class="opt">
-              <input type="checkbox" id="opt-sound" /> Sound
+            <legend>Training mode</legend>
+            <label class="option-slider checkbox-switch"><input type="checkbox" id="opt-conflicts" /><span class="slider-track" aria-hidden="true"></span><span class="slider-value">Show conflicts</span></label>
+            <label class="option-slider checkbox-switch"><input type="checkbox" id="opt-same" /><span class="slider-track" aria-hidden="true"></span><span class="slider-value">Show same</span></label>
+            <label class="option-slider checkbox-switch"><input type="checkbox" id="opt-counts" /><span class="slider-track" aria-hidden="true"></span><span class="slider-value">Count used</span></label>
+          </fieldset>
+          <hr />
+          <fieldset class="game-settings sound-settings">
+            <legend>Sound</legend>
+            <button type="button" id="opt-sound" class="option-slider" role="switch" aria-label="Sound" aria-checked="true" value="1">
+              <span class="slider-track" aria-hidden="true"></span><span class="slider-value" id="sound-label">On</span>
+            </button>
+            <label class="volume-control" for="sound-volume">
+              Volume <input id="sound-volume" type="range" min="0" max="100" step="1" value="100" />
+              <output id="volume-label" for="sound-volume">100%</output>
             </label>
           </fieldset>
-
           <hr />
-
-          <button class="game-menu-action" type="button" data-action="newGame">
-            Start
-          </button>
-          <button class="game-menu-action" type="button" data-action="about">
-            About Sudoku
-          </button>
+          <fieldset class="theme-settings">
+            <legend>Select theme</legend>
+            <label class="radiobox">Standard<input type="radio" name="theme" value="standard" checked /><span class="radiomark"></span></label>
+            <label class="radiobox">Neon<input type="radio" name="theme" value="neon" /><span class="radiomark"></span></label>
+            <label class="radiobox">Dark<input type="radio" name="theme" value="dark" /><span class="radiomark"></span></label>
+            <label class="radiobox">Retro<input type="radio" name="theme" value="retro" /><span class="radiomark"></span></label>
+          </fieldset>
+          <hr />
+          <div class="menu-footer-actions">
+            <button class="game-menu-action" type="button" data-action="about">About</button>
+            <button class="game-menu-action" id="menu-exit-app" type="button">Exit app</button>
+          </div>
+          <footer class="popup-footer">&copy; 2026 Ian Smith Consulting</footer>
         </nav>
       </div>
 
       <main class="pageinner">
         <div class="game">
-          <div class="selector" id="selector" role="group" aria-label="Number to place">
-            <button type="button" class="pick" data-pick="1" aria-pressed="false"><span class="digit">1</span><span class="count" aria-hidden="true">0</span></button>
-            <button type="button" class="pick" data-pick="2" aria-pressed="false"><span class="digit">2</span><span class="count" aria-hidden="true">0</span></button>
-            <button type="button" class="pick" data-pick="3" aria-pressed="false"><span class="digit">3</span><span class="count" aria-hidden="true">0</span></button>
-            <button type="button" class="pick" data-pick="4" aria-pressed="false"><span class="digit">4</span><span class="count" aria-hidden="true">0</span></button>
-            <button type="button" class="pick" data-pick="5" aria-pressed="false"><span class="digit">5</span><span class="count" aria-hidden="true">0</span></button>
-            <button type="button" class="pick" data-pick="6" aria-pressed="false"><span class="digit">6</span><span class="count" aria-hidden="true">0</span></button>
-            <button type="button" class="pick" data-pick="7" aria-pressed="false"><span class="digit">7</span><span class="count" aria-hidden="true">0</span></button>
-            <button type="button" class="pick" data-pick="8" aria-pressed="false"><span class="digit">8</span><span class="count" aria-hidden="true">0</span></button>
-            <button type="button" class="pick" data-pick="9" aria-pressed="false"><span class="digit">9</span><span class="count" aria-hidden="true">0</span></button>
+          <div
+            class="selector"
+            id="selector"
+            role="group"
+            aria-label="Number to place"
+          >
+            <button
+              type="button"
+              class="pick"
+              data-pick="1"
+              aria-pressed="false"
+            >
+              <span class="digit">1</span
+              ><span class="count" aria-hidden="true">0</span>
+            </button>
+            <button
+              type="button"
+              class="pick"
+              data-pick="2"
+              aria-pressed="false"
+            >
+              <span class="digit">2</span
+              ><span class="count" aria-hidden="true">0</span>
+            </button>
+            <button
+              type="button"
+              class="pick"
+              data-pick="3"
+              aria-pressed="false"
+            >
+              <span class="digit">3</span
+              ><span class="count" aria-hidden="true">0</span>
+            </button>
+            <button
+              type="button"
+              class="pick"
+              data-pick="4"
+              aria-pressed="false"
+            >
+              <span class="digit">4</span
+              ><span class="count" aria-hidden="true">0</span>
+            </button>
+            <button
+              type="button"
+              class="pick"
+              data-pick="5"
+              aria-pressed="false"
+            >
+              <span class="digit">5</span
+              ><span class="count" aria-hidden="true">0</span>
+            </button>
+            <button
+              type="button"
+              class="pick"
+              data-pick="6"
+              aria-pressed="false"
+            >
+              <span class="digit">6</span
+              ><span class="count" aria-hidden="true">0</span>
+            </button>
+            <button
+              type="button"
+              class="pick"
+              data-pick="7"
+              aria-pressed="false"
+            >
+              <span class="digit">7</span
+              ><span class="count" aria-hidden="true">0</span>
+            </button>
+            <button
+              type="button"
+              class="pick"
+              data-pick="8"
+              aria-pressed="false"
+            >
+              <span class="digit">8</span
+              ><span class="count" aria-hidden="true">0</span>
+            </button>
+            <button
+              type="button"
+              class="pick"
+              data-pick="9"
+              aria-pressed="false"
+            >
+              <span class="digit">9</span
+              ><span class="count" aria-hidden="true">0</span>
+            </button>
           </div>
 
-          <div class="board" id="board" role="grid" aria-label="Sudoku board"></div>
+          <div class="board-space">
+          <div
+            class="board"
+            id="board"
+            role="grid"
+            aria-label="Sudoku board"
+          ></div>
 
+          </div>
           <div class="actions">
-            <button type="button" class="tool" data-pick="clear" aria-pressed="false">Clear</button>
-            <button type="button" class="tool" id="undo" data-action="undo" disabled>Undo</button>
-            <button type="button" class="tool" id="redo" data-action="redo" disabled>Redo</button>
-            <button type="button" class="tool" id="eraseall" data-action="eraseAll" disabled>Erase all</button>
-            <button type="button" class="tool primary" data-action="newGame">New game</button>
+            <button type="button" class="tool primary" data-action="newGame">
+              New game
+            </button>
+            <button
+              type="button"
+              class="tool"
+              id="undo"
+              data-action="undo"
+              disabled
+            >
+              Undo
+            </button>
+            <button
+              type="button"
+              class="tool"
+              id="redo"
+              data-action="redo"
+              disabled
+            >
+              Redo
+            </button>
+            <button
+              type="button"
+              class="tool"
+              data-pick="clear"
+              aria-pressed="false"
+            >
+              Clear
+            </button>
+            <button
+              type="button"
+              class="tool"
+              id="restart"
+              data-action="restart"
+              disabled
+            >
+              Restart
+            </button>
           </div>
 
           <p class="levellabel" id="levellabel"></p>
@@ -115,76 +265,54 @@
         <dialog id="about" aria-labelledby="about-title">
           <div class="dialog-body">
             <form method="dialog">
-              <button class="close" aria-label="Close">&times;</button>
+              <button class="close" aria-label="Close"><span class="close-symbol" aria-hidden="true">&times;</span></button>
             </form>
 
             <h2 id="about-title">About Sudoku</h2>
             <p>
-              Fill every row, column and 3&times;3 box with the digits 1 to 9. Every puzzle has exactly one
-              solution, so you never need to guess.
+              Fill every row, column and 3&times;3 box with the digits 1 to 9.
+              Every puzzle has exactly one solution, so you never need to guess.
             </p>
             <p>
-              Pick a number, then tap squares to place it. Tap a square that already holds that number to
-              clear it, or press <strong>Clear</strong> and tap any square you want to empty. <strong>Undo</strong>
-              steps back one move at a time and <strong>Redo</strong> steps forward again. <strong>Erase all</strong>
-              removes every move you have made and restarts the same puzzle. On a keyboard, move with the arrow keys, type 1&ndash;9 to place a number, and press
-              Backspace to clear. Ctrl+Z undoes and Ctrl+Y redoes. Your game is saved automatically on this device, so you
+              Pick a number, then tap squares to place it. Tap a square that
+              already holds that number to clear it, or press
+              <strong>Clear</strong> and tap any square you want to empty.
+              <strong>Undo</strong> steps back one move at a time and
+              <strong>Redo</strong> steps forward again.
+              <strong>Restart</strong>
+              removes every move you have made and restarts the same puzzle. On
+              a keyboard, move with the arrow keys, type 1&ndash;9 to place a
+              number, and press Backspace to clear. Ctrl+Z undoes and Ctrl+Y
+              redoes. Your game is saved automatically on this device, so you
               can close the page and carry on later.
             </p>
 
             <details>
               <summary>Version history</summary>
               <ul>
-                <li>
-                  <strong>V0.8</strong>: Clear (pick a square to empty), Redo, and Erase all (restart the same
-                  puzzle).
-                </li>
-                <li>
-                  <strong>V0.7</strong>: A game in progress is saved and restored when you return. The menu
-                  opens only when there is no game to resume.
-                </li>
-                <li>
-                  <strong>V0.6</strong>: Rewritten without jQuery. Every puzzle now has a single solution.
-                  Conflicts are checked for every entry, and finishing a puzzle is detected and celebrated.
-                  Keyboard play, undo for all entries, and a lighter, faster page.
-                </li>
-                <li><strong>V0.5</strong>: Undo button; desktop layout fixes.</li>
-                <li><strong>V0.4</strong>: Optional helpers; options remembered on this device.</li>
-                <li><strong>V0.3</strong>: Count used and highlight same numbers.</li>
-                <li><strong>V0.2</strong>: Number picker buttons for touch screens.</li>
-                <li><strong>V0.1</strong>: First prototype, mobile first.</li>
+                <li><strong>V1.1.0</strong>: Added themes and simplified controls in menu.</li>
+                <li><strong>V1.0.2</strong>: Added sound and volume controls.</li>
+                <li><strong>V1.0.1</strong>: Added helper options (Training mode).</li>
+                <li><strong>V1.0.0</strong>: Working prototype with responsive design.</li>
               </ul>
             </details>
 
             <p>
-              A game by <a href="../../index.html">Ian Smith Consulting</a>.
+              A game by
+              <a href="https://iansmithconsulting.com.au/index.html" target="_blank" rel="noopener noreferrer"
+                >Ian Smith Consulting</a
+              >.
             </p>
+            <footer class="popup-footer">&copy; 2026 Ian Smith Consulting</footer>
           </div>
         </dialog>
       </main>
 
-      <footer class="site-footer">
-        <div>&copy; 2026 Ian Smith Consulting</div>
-        <div class="footer-contact">
-          <a
-            class="linkedin-link"
-            href="https://www.linkedin.com/in/iansmithpm/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Visit Ian Smith’s LinkedIn profile"
-          >
-            <span class="linkedin-icon" aria-hidden="true">in</span>
-            <span>LinkedIn</span>
-          </a>
-          <span>ABN: 77 437 740 187</span>
-        </div>
-      </footer>
     </div>
 
-    <script src="../../isc_js/game-menu.js"></script>
-    <script src="./assets/sudoku.js"></script>
+    <script src="./js/myapp-menu.js"></script>
+    <script src="./js/myapp.js"></script>
+    <script src="./js/startup.js"></script>
   </body>
 </html>
-
-
 

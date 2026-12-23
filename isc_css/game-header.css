@@ -9,18 +9,10 @@
                 > .pageinner   (the game)
                 > footer.site-footer
    ========================================================================== */
+@import url("brand-tokens.css");
+@import url("site-footer.css");
 
 :root {
-  /* Brand */
-  --isc-navy: #16283f;
-  --isc-white: #fff;
-  --isc-light: #f5f7f8;
-  --isc-border: #dce3e8;
-  --isc-control: #7b8a96;   /* borders of form controls (3:1 on white) */
-  --isc-text: #273441;
-  --isc-accent: #3f6e67;    /* 5.8:1 with white text */
-  --isc-tint: #e8f0ef;
-
   /* Layout, shared so header, footer and games line up */
   --isc-content-width: 1080px;
   --isc-gutter: 16px;
@@ -277,59 +269,5 @@ html {
   }
 }
 
-/* ---------- Footer ---------- */
-
-.site-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  box-sizing: border-box;
-  width: 100%;
-  padding: 16px 20px;
-  background: var(--isc-navy);
-  color: var(--isc-white);
-  font-size: 14px;
-  line-height: 1.6;
-  text-align: center;
-}
-
-.footer-contact {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-}
-
-.linkedin-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--isc-white);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.linkedin-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.linkedin-link:focus-visible {
-  outline: 3px solid var(--isc-white);
-  outline-offset: 3px;
-}
-
-.linkedin-icon {
-  display: inline-grid;
-  width: 20px;
-  height: 20px;
-  place-items: center;
-  border-radius: 3px;
-  background: #0a66c2; /* LinkedIn brand blue */
-  color: var(--isc-white);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-}
+/* The game footer shares the website footer styles. */
+.site-footer { font-size: 14px; }

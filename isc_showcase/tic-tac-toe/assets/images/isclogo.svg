@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="180"
+     height="90"
+     viewBox="0 0 180 90">
+
+  <text x="90"
+        y="45"
+        font-family="Segoe UI, Arial, sans-serif"
+        font-size="72"
+        font-weight="bold"
+        fill="#4A5A6A"
+        text-anchor="middle"
+        dominant-baseline="central">I S C</text>
+
+</svg>

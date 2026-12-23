@@ -1,4 +1,5 @@
-/* Shared header and footer, styled to match iansmithconsulting.com.au. */
+/* Shared website header and navigation. */
+@import url("site-footer.css");
 .skip-link {
   position: fixed;
   z-index: 1100;
@@ -7,7 +8,7 @@
   padding: 10px 16px;
   transform: translateY(-150%);
   border-radius: 4px;
-  background: #16283f;
+  background: var(--isc-navy);
   color: #fff;
 }
 .skip-link:focus { transform: translateY(0); }
@@ -16,9 +17,9 @@
   z-index: 1000;
   top: 0;
   padding: 14px 20px;
-  border-bottom: 1px solid #dce3e8;
+  border-bottom: 1px solid var(--isc-border);
   background: #fff;
-  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--isc-font);
 }
 .site-header .header-inner {
   display: flex;
@@ -36,7 +37,7 @@
 }
 .site-header .site-title {
   margin: 0;
-  color: #16283f;
+  color: var(--isc-navy);
   font-family: inherit;
   font-size: 2.25rem;
   font-weight: 700;
@@ -51,7 +52,7 @@
   gap: 20px;
 }
 .site-header .site-nav a {
-  color: #16283f;
+  color: var(--isc-navy);
   font-size: 0.95rem;
   font-weight: 700;
   text-decoration: none;
@@ -61,49 +62,54 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.site-footer {
-  flex-shrink: 0;
-  margin-top: auto;
-  padding: 16px 20px;
-  background: #16283f;
-  color: #fff;
-  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  text-align: center;
-}
-.site-footer .footer-contact {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-}
-.site-footer a { color: #fff; }
-.site-footer .linkedin-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  text-decoration: none;
-}
-.site-footer .linkedin-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.site-footer .linkedin-icon {
-  display: inline-grid;
-  width: 20px;
-  height: 20px;
-  place-items: center;
-  border-radius: 3px;
-  background: #0a66c2;
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1;
-}
-.site-header a:focus-visible, .site-footer a:focus-visible {
+.site-header a:focus-visible {
   outline: 3px solid #288875;
   outline-offset: 4px;
 }
+.showcase-menu { position: relative; }
+.showcase-menu summary {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--isc-navy);
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.showcase-menu summary::-webkit-details-marker { display: none; }
+.showcase-menu summary::after {
+  width: .45rem;
+  height: .45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  content: "";
+}
+.showcase-menu[open] summary::after { transform: rotate(225deg) translate(-1px, -1px); }
+.showcase-menu summary:hover, .showcase-menu .current-section {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.showcase-menu summary:focus-visible {
+  outline: 3px solid #288875;
+  outline-offset: 4px;
+}
+.showcase-menu-links {
+  position: absolute;
+  top: calc(100% + .65rem);
+  right: 0;
+  z-index: 1;
+  display: grid;
+  min-width: 13rem;
+  padding: .4rem;
+  border: 1px solid var(--isc-border);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(22 40 63 / 14%);
+}
+.site-header .showcase-menu-links a { padding: .55rem .7rem; border-radius: 5px; }
+.site-header .showcase-menu-links a:hover { background: var(--isc-light); }
 @media (max-width: 900px) {
   .site-header .site-nav { flex-basis: 100%; margin-left: 0; gap: 10px 18px; }
 }
@@ -112,4 +118,5 @@
   .site-header .header-inner { gap: 8px 12px; }
   .site-header .site-title { font-size: 1.5rem; }
   .site-header .site-nav a { font-size: 0.85rem; }
+  .showcase-menu summary { font-size: .85rem; }
 }
